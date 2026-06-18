@@ -1,0 +1,164 @@
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html, body {
+    height:100%;
+}
+
+/* ================= BODY ================= */
+body{
+    display:flex;
+    flex-direction:column;
+    font-family:'Poppins', sans-serif;
+    background:#11161b;   /* nền mặc định */
+}
+
+/* ================= HEADER (CHUNG 2 TRANG) ================= */
+header{
+    background:#11161b;
+    padding:30px 0;
+}
+
+.header-title{
+    font-family:'Playfair Display', serif;
+    font-size:30px;
+    font-weight:700;
+    letter-spacing:1px;
+    line-height:1.6;
+    color:#fdc409;
+}
+
+header .text-danger{
+    font-size:14px;
+    letter-spacing:2px;
+}
+/* ================= NAVBAR (MAIN) ================= */
+.navbar{
+    background:#ffc107 !important;
+    height:60px;
+    position:sticky;
+    top:0;
+    z-index:999;
+    margin-bottom:20px;
+}
+
+/* ================= MAIN CONTENT ================= */
+.main-content{
+    flex:1;
+    background:#dedbd2;
+    padding:60px 0;
+}
+
+
+/* ================= BANNER (MAIN) ================= */
+#bannerSlider{
+    width:100%;
+    height:520px;
+    margin-bottom:150px;
+    overflow:hidden;
+}
+
+#bannerSlider .carousel-inner,
+#bannerSlider .carousel-item{
+    width:100%;
+    height:520px;
+}
+
+#bannerSlider .carousel-item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+/* ================= ERA TITLE ================= */
+.era-title{
+    font-family:'Playfair Display', serif;
+    font-size:26px;
+    font-weight:700;
+    letter-spacing:3px;
+    padding-bottom:12px;
+    border-bottom:3px solid #caa437;
+    margin-bottom:60px;
+}
+
+/* ================= CHARACTER CARD ================= */
+.character-card{
+    border-radius:25px;
+    overflow:hidden;
+    background:#f8f8f8;
+    box-shadow:0 15px 35px rgba(0,0,0,0.15);
+    transition:0.3s ease;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+}
+
+
+.character-card img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+}
+
+.character-body{
+    padding:25px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+}
+
+.character-body h5{
+    font-family:'Playfair Display', serif;
+    font-size:22px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+.character-body p{
+    font-size:15px;
+    color:#555;
+    line-height:1.6;
+    flex:1;
+}
+
+.character-body .btn{
+    margin-top:20px;
+    padding:8px 30px;
+    border-radius:100px;
+    background:#11161b;
+    color:white;
+    font-weight:600;
+    letter-spacing:1px;
+}
+
+
+/* ================= FOOTER (CHUNG 2 TRANG) ================= */
+footer{
+    background:#1f2428;
+    font-family:'Poppins', sans-serif;
+    padding-top:60px;
+}
+
+.footer-title{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:18px;
+    letter-spacing:1px;
+    color:#fdc409;
+    margin-bottom:15px;
+}
+
+footer p,
+footer li,
+footer a{
+    font-size:14px;
+    color:#aaa !important;
+}
+
+footer hr{
+    border-color:#444;
+}
