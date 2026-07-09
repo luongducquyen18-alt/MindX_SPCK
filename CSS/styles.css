@@ -1,164 +1,430 @@
-
 *{
     margin:0;
     padding:0;
     box-sizing:border-box;
 }
 
-html, body {
+
+html, body{
     height:100%;
 }
 
-/* ================= BODY ================= */
+
 body{
     display:flex;
     flex-direction:column;
     font-family:'Poppins', sans-serif;
-    background:#11161b;   /* nền mặc định */
+    background:#11161b;
 }
 
-/* ================= HEADER (CHUNG 2 TRANG) ================= */
+
+
+/* ================= HEADER ================= */
+
 header{
-    background:#11161b;
-    padding:30px 0;
+    background:
+    linear-gradient(
+        180deg,
+        #0b0f13,
+        #11161b
+    );
+
+    padding:35px 0;
+
+    border-bottom:2px solid #ffc107;
 }
 
 .header-title{
-    font-family:'Playfair Display', serif;
-    font-size:30px;
+
+    font-family:'Playfair Display',serif;
+
+    font-size:38px;
+
     font-weight:700;
-    letter-spacing:1px;
-    line-height:1.6;
-    color:#fdc409;
+
+    letter-spacing:2px;
+
+    color:#ffc107;
+
+    text-transform:uppercase;
+
+    text-shadow:
+    0 3px 10px rgba(0,0,0,.5);
+
 }
+
 
 header .text-danger{
-    font-size:14px;
-    letter-spacing:2px;
+
+    margin-top:8px;
+
+    font-size:15px;
+
+    letter-spacing:4px;
+
+    color:#dc3545 !important;
+
+    font-weight:600;
+
 }
-/* ================= NAVBAR (MAIN) ================= */
+
+
+
+/* ================= NAVBAR ================= */
+
+/* ================= NAVBAR ================= */
+
 .navbar{
+
     background:#ffc107 !important;
-    height:60px;
+
+    min-height:65px;
+
     position:sticky;
+
     top:0;
+
     z-index:999;
-    margin-bottom:20px;
+
+    box-shadow:
+    0 5px 15px rgba(0,0,0,.25);
+
 }
 
-/* ================= MAIN CONTENT ================= */
+
+
+.navbar-brand{
+
+    font-family:'Playfair Display',serif;
+
+    font-weight:700;
+
+    font-size:22px;
+
+    color:#11161b !important;
+
+}
+
+
+
+.nav-link{
+
+    font-weight:600;
+
+    font-size:16px;
+
+    margin:0 10px;
+
+    color:#11161b !important;
+
+    transition:.3s;
+
+}
+
+
+
+.nav-link:hover{
+
+    color:white !important;
+
+    transform:translateY(-2px);
+
+}
+
+
+
+/* ================= MAIN ================= */
+
 .main-content{
+
     flex:1;
+
     background:#dedbd2;
-    padding:60px 0;
+
+    padding:50px 0;
+
 }
 
 
-/* ================= BANNER (MAIN) ================= */
+
+/* ================= BANNER ================= */
+
+/* ================= BANNER ================= */
+
 #bannerSlider{
+
     width:100%;
-    height:520px;
-    margin-bottom:150px;
+
+    height:430px;
+
+    margin-bottom:80px;
+
     overflow:hidden;
+
+    border-radius:0 0 25px 25px;
+
+    box-shadow:
+    0 15px 30px rgba(0,0,0,.25);
+
 }
+
+
 
 #bannerSlider .carousel-inner,
 #bannerSlider .carousel-item{
-    width:100%;
-    height:520px;
+
+    height:430px;
+
 }
+
+
 
 #bannerSlider .carousel-item img{
+
     width:100%;
+
     height:100%;
+
     object-fit:cover;
+
+    filter:brightness(.85);
+
 }
+
+
 
 /* ================= ERA TITLE ================= */
+
 .era-title{
+
     font-family:'Playfair Display', serif;
+
     font-size:26px;
+
     font-weight:700;
+
     letter-spacing:3px;
+
     padding-bottom:12px;
+
     border-bottom:3px solid #caa437;
-    margin-bottom:60px;
+
+    margin-bottom:50px;
+
 }
 
+
+
 /* ================= CHARACTER CARD ================= */
+
+
 .character-card{
+
     border-radius:25px;
+
     overflow:hidden;
+
     background:#f8f8f8;
+
     box-shadow:0 15px 35px rgba(0,0,0,0.15);
-    transition:0.3s ease;
+
+    transition:.3s ease;
+
     height:100%;
+
     display:flex;
+
     flex-direction:column;
+
 }
+
+
+.character-card:hover{
+
+    transform:translateY(-8px);
+
+    box-shadow:0 25px 45px rgba(0,0,0,.25);
+
+}
+
 
 
 .character-card img{
+
     width:100%;
+
     height:240px;
+
     object-fit:cover;
+
 }
+
+
 
 .character-body{
+
     padding:25px;
+
     flex:1;
+
     display:flex;
+
     flex-direction:column;
+
 }
+
+
 
 .character-body h5{
+
     font-family:'Playfair Display', serif;
+
     font-size:22px;
+
     font-weight:700;
+
     margin-bottom:10px;
+
 }
+
+
 
 .character-body p{
+
     font-size:15px;
+
     color:#555;
+
     line-height:1.6;
+
     flex:1;
+
 }
+
+
 
 .character-body .btn{
+
     margin-top:20px;
+
     padding:8px 30px;
+
     border-radius:100px;
+
     background:#11161b;
+
     color:white;
+
     font-weight:600;
+
     letter-spacing:1px;
+
+    transition:.3s;
+
 }
 
 
-/* ================= FOOTER (CHUNG 2 TRANG) ================= */
+.character-body .btn:hover{
+
+    background:#ffc107;
+
+    color:#11161b;
+
+}
+
+
+
+/* ================= FOOTER ================= */
+
+
 footer{
+
     background:#1f2428;
-    font-family:'Poppins', sans-serif;
+
+    font-family:'Poppins',sans-serif;
+
     padding-top:60px;
+
 }
+
+
 
 .footer-title{
-    font-family:'Playfair Display', serif;
+
+    font-family:'Playfair Display',serif;
+
     font-weight:700;
+
     font-size:18px;
+
     letter-spacing:1px;
+
     color:#fdc409;
+
     margin-bottom:15px;
+
 }
+
 
 footer p,
 footer li,
 footer a{
+
     font-size:14px;
+
     color:#aaa !important;
+
 }
 
+
 footer hr{
+
     border-color:#444;
+
+}
+
+
+
+/* ================= RESPONSIVE ================= */
+
+
+@media(max-width:768px){
+
+    .header-title{
+
+        font-size:25px;
+
+        text-align:center;
+
+    }
+
+
+    header .text-danger{
+
+        text-align:center;
+
+    }
+
+
+    #bannerSlider,
+    #bannerSlider .carousel-inner,
+    #bannerSlider .carousel-item{
+
+        height:300px;
+
+    }
+
+
+    .era-title{
+
+        font-size:22px;
+
+    }
+
+
+    .character-card img{
+
+        height:200px;
+
+    }
 }
