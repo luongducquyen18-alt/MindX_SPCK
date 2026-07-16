@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Góc Sách - Sử Việt Anh Hùng</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f1ea; 
+            color: #2b2b2b;
+            overflow-x: hidden;
+            scroll-behavior: smooth; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .main-content {
+            flex: 1 0 auto;
+            padding: 50px 0;
+        }
+
+        /* HEADER */
+        header {
+            height: 90px; 
+            background: #11161b;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            border-bottom: 2px solid #3a070d;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.4));
+        }
+
+        .logo-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffc107;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .logo-text p {
+            font-family: 'Playfair Display', serif;
+            color: #b0b5bc;
+            font-size: 12px;
+            margin: 0;
+            font-style: italic;
+        }
+
+        /* NAV */
+        .custom-navbar {
+            background: #3a070d; 
+            padding: 0;
+            position: sticky; 
+            top: 0;          
+            z-index: 1050;   
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .custom-navbar .navbar-nav {
+            width: 100%;
+            display: flex;
+            justify-content: center; 
+            gap: 5px;
+        }
+
+        .custom-navbar .nav-link {
+            color: #e2ded5 !important;
+            font-weight: 500;
+            font-size: 14.5px;
+            padding: 15px 20px !important; 
+            transition: all .3s ease;
+            display: flex !important;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-icon {
+            font-size: 18px; 
+            color: #ffc107;
+        }
+
+        .custom-navbar .nav-item:hover .nav-link,
+        .custom-navbar .nav-item.active .nav-link {
+            background: linear-gradient(180deg, #a81c24 0%, #700d12 100%);
+            color: #ffffff !important;
+        }
+
+        /* MEGA MENU */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            background: #ffffff;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            display: none;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            border-top: 4px solid #a81c24;
+        }
+
+        .nav-item-mega:hover .mega-menu {
+            display: grid;
+        }
+
+        .mega-col h4 {
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .mega-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mega-col ul li a {
+            color: #555;
+            text-decoration: none;
+            font-size: 13px;
+            display: block;
+            padding: 5px 0;
+            transition: .2s;
+        }
+
+        .mega-col ul li a:hover {
+            color: #a81c24;
+            padding-left: 5px;
+        }
+
+        /* MAIN */
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #3a070d;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .page-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 15px;
+            max-width: 600px;
+            margin: 0 auto 35px auto;
+            line-height: 1.6;
+        }
+
+        /* TÌM KIẾM ĐẸP HƠN */
+        .search-container {
+            max-width: 650px;
+            margin: 0 auto 50px auto;
+        }
+
+        .search-box-custom {
+            display: flex;
+            background: #ffffff;
+            padding: 6px;
+            border-radius: 30px;
+            box-shadow: 0 6px 20px rgba(58, 7, 13, 0.08);
+            border: 1px solid #e1dbcd;
+            transition: all 0.3s ease;
+        }
+
+        .search-box-custom:focus-within {
+            border-color: #a81c24;
+            box-shadow: 0 6px 20px rgba(168, 28, 36, 0.15);
+        }
+
+        .search-box-custom input {
+            border: none;
+            background: transparent;
+            padding: 10px 20px;
+            font-size: 14.5px;
+            width: 100%;
+            outline: none;
+            color: #2b2b2b;
+        }
+
+        .search-box-custom input::placeholder {
+            color: #999;
+        }
+
+        .search-box-custom button {
+            background: #3a070d;
+            color: #ffc107;
+            border: none;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box-custom button:hover {
+            background: #a81c24;
+            color: #ffffff;
+        }
+
+        /* DANH SÁCH SÁCH */
+        .book-card {
+            background: #ffffff;
+            border-radius: 16px;
+            border: 1px solid #e1dbcd;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .book-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(58, 7, 13, 0.1);
+            border-color: #c5bba8;
+        }
+
+        .book-img-box {
+            background: #faf8f5;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 240px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .book-img-box img {
+            max-height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+            transition: transform 0.3s;
+        }
+
+        .book-card:hover .book-img-box img {
+            transform: scale(1.05);
+        }
+
+        .book-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .book-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            color: #a81c24;
+            font-weight: 600;
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        .book-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 15.5px;
+            font-weight: 700;
+            color: #3a070d;
+            margin-bottom: 8px;
+            line-height: 1.4;
+            height: 44px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .book-author {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .book-footer {
+            margin-top: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 15px;
+            border-top: 1px dashed #eee;
+        }
+
+        .book-price {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            color: #a81c24;
+            font-size: 16px;
+        }
+
+        .btn-buy {
+            background: #3a070d;
+            color: #ffc107;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            border: 1.5px solid #ffc107;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn-buy:hover {
+            background: #a81c24;
+            color: #ffffff;
+            border-color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 10px rgba(168, 28, 36, 0.3);
+        }
+
+        /* FOOTER */
+        .footer-modern {
+            background: #11161b;
+            color: #a0a5ad;
+            padding: 80px 0 30px 0;
+            font-size: 14px;
+            border-top: 5px solid #3a070d;
+            flex-shrink: 0;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cinzel', serif;
+            color: #ffc107;
+            font-size: 22px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand p {
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .footer-links-col h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-links-col h5::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #a81c24;
+        }
+
+        .footer-links-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links-col ul li a {
+            color: #a0a5ad;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .footer-links-col ul li a:hover {
+            color: #ffc107;
+            padding-left: 5px;
+        }
+
+        .footer-subscribe h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .subscribe-form-box {
+            display: flex;
+            background: rgba(255,255,255,0.05);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .subscribe-form-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding-left: 10px;
+            width: 100%;
+        }
+
+        .subscribe-form-box input:focus {
+            outline: none;
+        }
+
+        .subscribe-form-box button {
+            background: #a81c24;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .subscribe-form-box button:hover {
+            background: #ffc107;
+            color: #3a070d;
+        }
+
+        .footer-bottom {
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media(max-width:991px) {
+            header { padding: 0 20px; height: auto; padding-top: 15px; padding-bottom: 15px; }
+            .logo img { width: 50px; height: 50px; }
+            .logo-text h1 { font-size: 20px; }
+            .custom-navbar .navbar-nav { flex-direction: column; padding: 10px 0; }
+            .nav-item-mega:hover .mega-menu { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="IMG/logo.png" alt="SVAH Logo">
+            <div class="logo-text">
+                <h1>SỬ VIỆT ANH HÙNG</h1>
+                <p>Khơi dậy niềm tự hào lịch sử dân tộc</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container">
+            <button class="navbar-toggler border-0 text-white my-2" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span style="font-size: 20px; color: #ffc107;">☰ Menu Sử Việt</span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><span class="nav-icon">🏠</span>Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gioithieu.html"><span class="nav-icon">📋</span>Giới thiệu</a>
+                    </li>
+                    <li class="nav-item nav-item-mega">
+                        <a class="nav-link" href="#"><span class="nav-icon">⏳</span>Thời Kỳ Lịch Sử <small>▾</small></a>
+                        <div class="mega-menu">
+                            <div class="mega-col">
+                                <h4>Thời dựng nước</h4>
+                                <ul>
+                                    <li><a href="main.html">Hồng Bàng & Văn Lang</a></li>
+                                    <li><a href="main.html">Nhà Thục & Âu Lạc</a></li>
+                                    <li><a href="main.html">Nam Việt hùng cứ</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <h4>Bắc thuộc</h4>
+                                <ul>
+                                    <li><a href="main.html">Hai Bà Trưng khởi nghĩa</a></li>
+                                    <li><a href="main.html">Bà Triệu ẩn danh</a></li>
+                                    <li><a href="main.html">Nước Vạn Xuân</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <h4>Phong kiến</h4>
+                                <ul>
+                                    <li><a href="main.html">Ngô Quyền đại phá quân Nam Hán</a></li>
+                                    <li><a href="main.html">Nhà Đinh - Lý - Trần - Lê rực rỡ</a></li>
+                                    <li><a href="main.html">Triều Tây Sơn hưng vong</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <h4>Hiện đại</h4>
+                                <ul>
+                                    <li><a href="main.html">Kháng chiến chống Pháp</a></li>
+                                    <li><a href="main.html">Kháng chiến chống Mỹ</a></li>
+                                    <li><a href="main.html">Thời kỳ Đổi Mới</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="toivaweb.html"><span class="nav-icon">👤</span>Tôi và Web</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html"><span class="nav-icon">🔑</span>Đăng nhập</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html"><span class="nav-icon">📝</span>Đăng ký</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#lien-he"><span class="nav-icon">✉</span>Liên hệ / Góp ý</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            
+            <h2 class="page-title">GÓC SÁCH LỊCH SỬ</h2>
+            <p class="page-subtitle">Khám phá kho tàng tri thức lịch sử hào hùng qua những trang sách cổ điển và hiện đại được tuyển chọn kỹ lưỡng.</p>
+
+            <div class="search-container">
+                <div class="search-box-custom">
+                    <input type="text" id="inputSearch" placeholder="Nhập tên sách, tác giả hoặc thời kỳ cần tìm...">
+                    <button type="button" id="btnSearch">Tìm Kiếm</button>
+                </div>
+            </div>
+
+            <div class="row g-4" id="bookContainer">
+                
+                <div class="col-lg-3 col-md-6 book-item" id="book-1">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach1.jpg" alt="Đại Việt Sử Ký Toàn Thư">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Chính sử</span>
+                            <h4 class="book-title" title="Đại Việt Sử Ký Toàn Thư">Đại Việt Sử Ký Toàn Thư</h4>
+                            <p class="book-author">Tác giả: Ngô Sĩ Liên</p>
+                            <div class="book-footer">
+                                <span class="book-price">350.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-1">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-2">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach2.jpg" alt="Lá Cờ Thêu Sáu Chữ Vàng">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Truyện ký</span>
+                            <h4 class="book-title" title="Lá Cờ Thêu Sáu Chữ Vàng">Lá Cờ Thêu Sáu Chữ Vàng</h4>
+                            <p class="book-author">Tác giả: Nguyễn Huy Tưởng</p>
+                            <div class="book-footer">
+                                <span class="book-price">100.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-2">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-3">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach3.jpg"alt="Lịch Sử Việt Nam Bằng Tranh">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Sách tranh</span>
+                            <h4 class="book-title" title="Lịch Sử Việt Nam Bằng Tranh">Lịch Sử Việt Nam Bằng Tranh</h4>
+                            <p class="book-author">Tác giả: Nhiều tác giả</p>
+                            <div class="book-footer">
+                                <span class="book-price">120.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-3">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-4">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach4.jpg" alt="Việt Nam Sử Lược">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Chính sử</span>
+                            <h4 class="book-title" title="Việt Nam Sử Lược">Việt Nam Sử Lược</h4>
+                            <p class="book-author">Tác giả: Trần Trọng Kim</p>
+                            <div class="book-footer">
+                                <span class="book-price">180.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-4">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-5">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach5.jpg"alt="Lịch Sử Việt Nam">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Chính sử</span>
+                            <h4 class="book-title" title="Lịch Sử Việt Nam từ nguồn gốc đến giữa thế kỷ XX">Lịch Sử Việt Nam</h4>
+                            <p class="book-author">Tác giả: Lê Thành Khôi</p>
+                            <div class="book-footer">
+                                <span class="book-price">290.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-5">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-6">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach6.jpg" alt="Truyện Thuyết Lịch Sử">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Truyện ký</span>
+                            <h4 class="book-title" title="Truyền Thuyết Hùng Vương">Truyền Thuyết Hùng Vương</h4>
+                            <p class="book-author">Tác giả: Nguyễn Khắc Xương</p>
+                            <div class="book-footer">
+                                <span class="book-price">150.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-6">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-7">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach7.jpg"alt="Lịch Sử Chữ Quốc Ngữ">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Nghiên cứu</span>
+                            <h4 class="book-title" title="Lịch Sử Chữ Quốc Ngữ (1615-1919)">Lịch Sử Chữ Quốc Ngữ</h4>
+                            <p class="book-author">Tác giả: Phạm Thị Kiều Ly</p>
+                            <div class="book-footer">
+                                <span class="book-price">165.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-7">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-8">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach8.jpg"alt="Bác Hồ Viết Di Chúc">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Hồi ký</span>
+                            <h4 class="book-title" title="Bác Hồ Viết Di Chúc Và Di Chúc Của Bác">Bác Hồ Viết Di Chúc</h4>
+                            <p class="book-author">Tác giả: Vũ Kỳ</p>
+                            <div class="book-footer">
+                                <span class="book-price">155.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-8">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-9">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach9.jpg"  alt="Tìm hiểu Lịch sử Nam Bộ">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Nghiên cứu</span>
+                            <h4 class="book-title" title="Lịch Sử Khai Phá Vùng Đất Nam Bộ">Khai Phá Đất Nam Bộ</h4>
+                            <p class="book-author">Tác giả: Huỳnh Lứa</p>
+                            <div class="book-footer">
+                                <span class="book-price">150.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-9">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-10">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach10.jpg"alt="Danh tướng Việt Nam">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Truyện ký</span>
+                            <h4 class="book-title" title="Danh Tướng Việt Nam Qua Các Triều Đại">Danh Tướng Việt Nam</h4>
+                            <p class="book-author">Tác giả: Nguyễn Khắc Thuần</p>
+                            <div class="book-footer">
+                                <span class="book-price">195.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-10">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-11">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach11.jpg" alt="Phủ Biên Tạp Lục">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Chính sử</span>
+                            <h4 class="book-title" title="Phủ Biên Tạp Lục">Phủ Biên Tạp Lục</h4>
+                            <p class="book-author">Tác giả: Lê Quý Đôn</p>
+                            <div class="book-footer">
+                                <span class="book-price">220.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-11">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-12">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach12.jpg"  alt="Khâm Định Việt Sử">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Chính sử</span>
+                            <h4 class="book-title" title="Khâm Định Việt Sử Thông Giám Cương Mục">Khâm Định Việt Sử</h4>
+                            <p class="book-author">Tác giả: Quốc Sử Quán Triều Nguyễn</p>
+                            <div class="book-footer">
+                                <span class="book-price">350.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-12">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-13">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach13.jpg" alt="Tây Sơn Bi Hùng Truyện">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Truyện ký</span>
+                            <h4 class="book-title" title="Tây Sơn Bi Hùng Truyện">Tây Sơn Bi Hùng Truyện</h4>
+                            <p class="book-author">Tác giả: Lê Đình Danh </p>
+                            <div class="book-footer">
+                                <span class="book-price">150.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-13">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-14">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach14.jpg" alt="Kể chuyện cuộc đời Lý Thường Kiệt">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Sách tranh</span>
+                            <h4 class="book-title" title="Anh Hùng Lý Thường Kiệt bằng tranh">Lý Thường Kiệt bằng tranh</h4>
+                            <p class="book-author">Tác giả: Nhiều tác giả</p>
+                            <div class="book-footer">
+                                <span class="book-price">125.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-14">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-15">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach15.jpg"alt="Hào kiệt Lam Sơn">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Truyện ký</span>
+                            <h4 class="book-title" title="Hào Kiệt Lam Sơn">Hào Kiệt Lam Sơn</h4>
+                            <p class="book-author">Tác giả: Vũ Ngọc Đĩnh</p>
+                            <div class="book-footer">
+                                <span class="book-price">159.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-15">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-16">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach16.jpg" alt="Điện Biên Phủ Điểm Hẹn Lịch Sử">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Hồi ký</span>
+                            <h4 class="book-title" title="Điện Biên Phủ - Điểm Hẹn Lịch Sử">Điện Biên Phủ điểm hẹn</h4>
+                            <p class="book-author">Tác giả: Võ Nguyên Giáp</p>
+                            <div class="book-footer">
+                                <span class="book-price">150.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-16">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-17">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach17.jpg"alt="Lịch Sử Vương Triều Lý-Trần">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Nghiên cứu</span>
+                            <h4 class="book-title" title="Điện Biên Phủ - Điểm Hẹn Lịch Sử">Vương Triều Trần</h4>
+                            <p class="book-author">Tác giả: Vũ Văn Quân</p>
+                            <div class="book-footer">
+                                <span class="book-price">210.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-17">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-18">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach18.webp" alt="Sự biến năm canh tí">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Khảo cổ & di sản</span>
+                            <h4 class="book-title" title="Sự Biến Năm Canh Tý 1940">Văn hóa dân gian Việt Nam</h4>
+                            <p class="book-author">Tác giả: Vũ Ngọc Khánh</p>
+                            <div class="book-footer">
+                                <span class="book-price">200.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-18">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-19">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach19.jpg" onerror="this.src='https://images.unsplash.com/photo-1543002588-bfa74002ed7e?q=80&w=200&auto=format&fit=crop'" alt="Tranh truyện lịch sử Hai Bà Trưng">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Truyện kí</span>
+                            <h4 class="book-title" title="Truyền Thuyết Hai Bà Trưng">Búp sen xanh</h4>
+                            <p class="book-author">Tác giả:Nguyễn Sơn Tùng</p>
+                            <div class="book-footer">
+                                <span class="book-price">250.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-19">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-3 col-md-6 book-item" id="book-20">
+                    <div class="book-card">
+                        <div class="book-img-box">
+                            <img src="IMG/sach20.jpg" onerror="this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=200&auto=format&fit=crop'" alt="Đại Nam Thực Lục">
+                        </div>
+                        <div class="book-info">
+                            <span class="book-tag">Chính sử</span>
+                            <h4 class="book-title" title="Đại Nam Thực Lục Toàn Tập">Đại Nam Thực Lục</h4>
+                            <p class="book-author">Tác giả: Quốc Sử Quán Triều Nguyễn</p>
+                            <div class="book-footer">
+                                <span class="book-price">420.000đ</span>
+                                <a href="#" class="btn-buy" id="btnBuy-20">🛒 Mua ngay</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="footer-modern">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-12 footer-brand">
+                    <h3>SỬ VIỆT ANH HÙNG</h3>
+                    <p class="pe-lg-4 text-secondary">Nền tảng số hóa dữ liệu lịch sử nước nhà, cầu nối thế hệ trẻ khám phá cội nguồn ngàn năm văn hiến bất khuất.</p>
+                </div>
+
+                <div class="col-lg-3 col-md-4 footer-links-col">
+                    <h5>Hệ Thống Triều Đại</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="main.html">Thời Kỳ Dựng Nước Văn Lang</a></li>
+                        <li><a href="main.html">Kỷ Nguyên Độc Lập Phong Kiến</a></li>
+                        <li><a href="main.html">Lịch Sử Cận Đại & Hiện Đại</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-4 footer-links-col">
+                    <h5>Liên kết nhanh</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="toivaweb.html">Tôi và Web</a></li>
+                        <li><a href="gioithieu.html">Giới thiệu</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <div class="footer-subscribe">
+                        <h5>Đăng Ký Nhận Bài Viết</h5>
+                        <div class="subscribe-form-box">
+                            <input type="email" placeholder="Email của bạn...">
+                            <button type="button">Gửi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom text-center text-secondary">
+                © 2026 Sử Việt Anh Hùng | Bảo lưu mọi quyền bản quyền tư liệu số.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

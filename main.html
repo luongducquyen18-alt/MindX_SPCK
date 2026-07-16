@@ -1,211 +1,484 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sử Việt Anh Hùng</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <!-- BOOTSTRAP CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- CSS riêng -->
-    <link rel="stylesheet" href="CSS/styles.css">
-
+    
     <!-- FONT -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
-        html,
-        body {
+        * {
             margin: 0;
             padding: 0;
-            height: 100%;
-            background-color: #dedbd2;
-            font-family: 'Poppins', sans-serif;
-            overflow-x: hidden;
-        }
-
-        /* ===== HEADER ===== */
-        header {
-            margin: 0;
-        }
-
-
-  
-        .main-content {
-            margin-top: 60px;
-        }
-
-        /* ===== MAIN===== */
-        .main-content {
-            flex: 1;
-        }
-
-        /* ===== BANNER===== */
-        #bannerSlider {
-            width: 100%;
-            height: 90vh;
-            /* overflow: hidden; */
-        }
-
-        #bannerSlider .carousel-inner,
-        #bannerSlider .carousel-item {
-            height: 90vh;
-        }
-
-        #bannerSlider .carousel-item img {
-            width: 100%;
-            height: 100%;
-             object-fit: cover; 
-
+            box-sizing: border-box;
         }
 
         
-
-        /* ===== FOOTER ===== */
-        footer {
-            background: #1f2428;
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f1ea; 
+            color: #2b2b2b;
+            overflow-x: hidden;
+            scroll-behavior: smooth; 
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
 
-        /* ===== WRAP ẢNH ===== */
+        .main-content {
+            flex: 1 0 auto;
+        }
+
+        /* ================= HEADER  ================= */
+        header {
+            height: 90px; 
+            background: #11161b;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            border-bottom: 2px solid #3a070d;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.4));
+        }
+
+        .logo-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffc107;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .logo-text p {
+            font-family: 'Playfair Display', serif;
+            color: #b0b5bc;
+            font-size: 12px;
+            margin: 0;
+            font-style: italic;
+        }
+
+        /* ================= NAV BAR================= */
+        .custom-navbar {
+            background: #3a070d; 
+            padding: 0;
+            position: sticky;
+            top: 0;          
+            z-index: 1050;   
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .custom-navbar .navbar-nav {
+            width: 100%;
+            display: flex;
+            justify-content: center; 
+            gap: 5px;
+        }
+
+        .custom-navbar .nav-link {
+            color: #e2ded5 !important;
+            font-weight: 500;
+            font-size: 14.5px;
+            padding: 15px 20px !important; 
+            transition: all .3s ease;
+            display: flex !important;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-icon {
+            font-size: 18px; 
+            color: #ffc107;
+        }
+
+        .custom-navbar .nav-item {
+            position: relative;
+        }
+
+        .custom-navbar .nav-item:hover .nav-link,
+        .custom-navbar .nav-item.active .nav-link {
+            background: linear-gradient(180deg, #a81c24 0%, #700d12 100%);
+            color: #ffffff !important;
+        }
+
+        /* MENU  */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            background: #ffffff;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            display: none;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            border-top: 4px solid #a81c24;
+        }
+
+        .nav-item-mega:hover .mega-menu {
+            display: grid;
+        }
+
+        .mega-col h4 {
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .mega-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mega-col ul li a {
+            color: #555;
+            text-decoration: none;
+            font-size: 13px;
+            display: block;
+            padding: 5px 0;
+            transition: .2s;
+        }
+
+        .mega-col ul li a:hover {
+            color: #a81c24;
+            padding-left: 5px;
+        }
+
+        /* ================= CARDS & CONTENT================= */
+        .era-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #11161b;
+            border-bottom: 2px solid #8b0000;
+            padding-bottom: 10px;
+            margin-top: 40px;
+            margin-bottom: 25px;
+        }
+
+        .character-card {
+            background: #11161b;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
+            transition: .3s;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .character-card:hover {
+            transform: translateY(-8px);
+        }
+
         .image-wrapper {
             position: relative;
             overflow: hidden;
+            padding-top: 130%; 
         }
 
-        /* ===== NÚT YOUTUBE ===== */
+        .image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .character-body {
+            padding: 20px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .character-body h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffc107;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .character-body p {
+            font-size: 13px;
+            color: #ccc;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+
+        /* NÚT YOUTUBE */
         .youtube-btn {
             position: absolute;
             top: 50%;
             left: 50%;
-            transform: translate(-50%, -50%); 
-            width: 65px;
-            height: 65px;
+            transform: translate(-50%, -50%);
+            width: 55px;
+            height: 55px;
             background: #ff0000;
-            color: white;
+            color: white !important;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 26px;
+            font-size: 20px;
             text-decoration: none;
-           
-        
+            transition: .3s;
+            z-index: 5;
         }
 
-    </style>
+        .youtube-btn:hover {
+            background: #cc0000;
+            transform: translate(-50%, -50%) scale(1.1);
+        }
 
+        /* ================= FOOTER ================= */
+        .footer-modern {
+            background: #11161b;
+            color: #a0a5ad;
+            padding: 80px 0 30px 0;
+            font-size: 14px;
+            border-top: 5px solid #3a070d;
+            flex-shrink: 0;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cinzel', serif;
+            color: #ffc107;
+            font-size: 22px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand p {
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .footer-links-col h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-links-col h5::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #a81c24;
+        }
+
+        .footer-links-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links-col ul li a {
+            color: #a0a5ad;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .footer-links-col ul li a:hover {
+            color: #ffc107;
+            padding-left: 5px;
+        }
+
+        .footer-subscribe h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .subscribe-form-box {
+            display: flex;
+            background: rgba(255,255,255,0.05);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .subscribe-form-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding-left: 10px;
+            width: 100%;
+        }
+
+        .subscribe-form-box input:focus {
+            outline: none;
+        }
+
+        .subscribe-form-box button {
+            background: #a81c24;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .subscribe-form-box button:hover {
+            background: #ffc107;
+            color: #3a070d;
+        }
+
+        .footer-bottom {
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE THÍCH ỨNG */
+        @media(max-width:991px) {
+            header { padding: 0 20px; height: auto; padding-top: 15px; padding-bottom: 15px; }
+            .logo img { width: 50px; height: 50px; }
+            .logo-text h1 { font-size: 20px; }
+            .custom-navbar .navbar-nav { flex-direction: column; padding: 10px 0; }
+            .nav-item-mega:hover .mega-menu { display: none; }
+        }
+    </style>
 </head>
 
 <body>
 
-
-
-
-    <!-- HEADER -->
-
+    <!-- 1. HEADER  -->
     <header>
-        <div class="container-fluid d-flex align-items-center justify-content-between px-5">
-            <div class="container d-flex align-items-center justify-content-between">
-                <img src="IMG/logo.png" alt="Logo" style="height:150px">
-
-                <div class="text-center flex-grow-1">
-                    <h1 class="header-title">
-                        Dân ta phải biết sử ta<br>
-                        Cho tường gốc tích nước nhà Việt Nam !!!
-                    </h1>
-                    <div class="text-danger fw-bold">— Chủ tịch Hồ Chí Minh —</div>
-                </div>
+        <div class="logo">
+            <img src="IMG/logo.png" alt="SVAH Logo">
+            <div class="logo-text">
+                <h1>SỬ VIỆT ANH HÙNG</h1>
+                <p>Khơi dậy niềm tự hào lịch sử dân tộc</p>
             </div>
+        </div>
     </header>
-    <!-- NAV -->
-    <nav class="navbar navbar-expand-lg border-bottom">
-        <div class="container-fluid px-5">
 
-            <ul class="navbar-nav gap-4">
-                <li class="nav-item">
-                    <a href="login.html" class="btn btn-outline-dark">← Trang trước</a>
-                    <a href="toivaweb.html" class="btn btn-outline-dark">Tôi & Web</a>
-                    <a href="noibat.html" class="btn btn-outline-dark">Danh sách nổi bật</a>
-                </li>
-            </ul>
-
-            <form class="d-flex gap-2">
-                <input class="form-control form-control-sm" type="search" placeholder="Tìm kiếm thông tin..."
-                    style="width:220px">
-                <button class="btn btn-dark btn-sm fw-semibold">Tìm</button>
-            </form>
-
+    <!-- 2. NAVBAR\-->
+    <nav class="navbar navbar-expand-lg custom-navbar">
+        <div class="container">
+            <button class="navbar-toggler border-0 text-white my-2" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span style="font-size: 20px; color: #ffc107;">☰ Menu Sử Việt</span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html"><span class="nav-icon">🏠</span>Trang chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="gioithieu.html"><span class="nav-icon">📋</span>Giới thiệu</a>
+                    </li>
+                    <li class="nav-item nav-item-mega active">
+                        <a class="nav-link" href="#"><span class="nav-icon">⏳</span>Thời Kỳ Lịch Sử <small>▾</small></a>
+                        <div class="mega-menu">
+                            <div class="mega-col">
+                                <h4>Thời dựng nước</h4>
+                                <ul>
+                                    <li><a href="#">Hồng Bàng & Văn Lang</a></li>
+                                    <li><a href="#">Nhà Thục & Âu Lạc</a></li>
+                                    <li><a href="#">Nam Việt hùng cứ</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <h4>Bắc thuộc</h4>
+                                <ul>
+                                    <li><a href="#">Hai Bà Trưng khởi nghĩa</a></li>
+                                    <li><a href="#">Bà Triệu ẩn danh</a></li>
+                                    <li><a href="#">Nước Vạn Xuân</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <h4>Phong kiến</h4>
+                                <ul>
+                                    <li><a href="#">Ngô Quyền đại phá quân Nam Hán</a></li>
+                                    <li><a href="#">Nhà Đinh - Lý - Trần - Lê rực rỡ</a></li>
+                                    <li><a href="#">Triều Tây Sơn hưng vong</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <h4>Hiện đại</h4>
+                                <ul>
+                                    <li><a href="#">Kháng chiến chống Pháp</a></li>
+                                    <li><a href="#">Kháng chiến chống Mỹ</a></li>
+                                    <li><a href="#">Thời kỳ Đổi Mới</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="toivaweb.html"><span class="nav-icon">👤</span>Tôi và Web</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="login.html"><span class="nav-icon">🔑</span>Đăng nhập</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="register.html"><span class="nav-icon">📝</span>Đăng ký</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#lien-he"><span class="nav-icon">✉</span>Liên hệ / Góp ý</a>
+                    </li>
+                </ul>
+            </div>
         </div>
     </nav>
 
-    <div class="main-content">
-        <!-- BANNER -->
-        <div id="bannerSlider" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
-            <div class="carousel-inner">
-
-                <div class="carousel-item active">
-                    <img src="IMG/123.png">
-                </div>
-
-                <div class="carousel-item">
-                    <img src="IMG/cbd.jpg">
-                </div>
-
-                <div class="carousel-item">
-                    <img src="IMG/bbg.png">
-                </div>
-
-                <div class="carousel-item">
-                    <img src="IMG/mpp.jpg">
-                </div>
-
-            </div>
-
-            <button class="carousel-control-prev" type="button" data-bs-target="#bannerSlider" data-bs-slide="prev">
-                <span class="carousel-control-prev-icon"></span>
-            </button>
-
-            <button class="carousel-control-next" type="button" data-bs-target="#bannerSlider" data-bs-slide="next">
-                <span class="carousel-control-next-icon"></span>
-            </button>
-        </div>
-
-        <div class="container">
-
-
+    <!-- 3. PHẦN CHÍNH (MAIN CONTENT) -->
+    <main class="main-content">
+        <div class="container pb-5">
 
             <!-- ===== THỜI KÌ 1 ===== -->
             <div class="era-title">
-                THỜI KÌ : 2879 TCN - 1 SCN
+                THỜI KÌ DỰNG NƯỚC
             </div>
 
             <div class="row g-4">
-
                 <!-- KINH DƯƠNG VƯƠNG -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/kinh-duong-vuong-1.jpg" alt="Kinh Dương Vương">
-                            <a href="https://www.youtube.com/watch?v=Td0mQuWAa7U" target="_blank" class="youtube-btn">
-                                ▶
-                            </a>
+                            <a href="https://www.youtube.com/watch?v=Td0mQuWAa7U" target="_blank" class="youtube-btn">▶</a>
                         </div>
-
                         <div class="character-body">
                             <h5>Kinh Dương Vương</h5>
-                            <p>
-                                Thủy tổ của dân tộc Việt Nam, người đặt nền móng đầu tiên
-                                cho thời đại dựng nước và mở ra dòng dõi Lạc Long Quân.
-                            </p>
-                            <a href="COTLOI/1kinhduongvuong.html" class="btn btn-outline-light">
-                                XEM THÊM
-                            </a>
+                            <p>Thủy tổ của dân tộc Việt Nam, người đặt nền móng đầu tiên cho thời đại dựng nước và mở ra dòng dõi Lạc Long Quân.</p>
+                            <a href="COTLOI/1kinhduongvuong.html" class="btn btn-outline-light w-100">XEM THÊM</a>
                         </div>
-
                     </div>
                 </div>
 
@@ -214,16 +487,12 @@
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/VVVV.jpg" alt="Vua Hùng">
-                            <a href="https://www.youtube.com/watch?v=qvObPQcSCPY&t=8s" target="_blank"
-                                class="youtube-btn">▶</a>
+                            <a href="https://www.youtube.com/watch?v=qvObPQcSCPY&t=8s" target="_blank" class="youtube-btn">▶</a>
                         </div>
                         <div class="character-body">
                             <h5>Vua Hùng</h5>
-                            <p>
-                                Các vị vua đầu tiên của nước Văn Lang,
-                                xây dựng nền văn minh lúa nước và truyền thống dựng nước.
-                            </p>
-                            <a href="COTLOI/1vuahung.html" class="btn btn-outline-light">XEM THÊM</a>
+                            <p>Các vị vua đầu tiên của nước Văn Lang, xây dựng nền văn minh lúa nước và truyền thống dựng nước.</p>
+                            <a href="COTLOI/1vuahung.html" class="btn btn-outline-light w-100">XEM THÊM</a>
                         </div>
                     </div>
                 </div>
@@ -233,16 +502,12 @@
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/ADV.jpg" alt="An Dương Vương">
-                            <a href="https://www.youtube.com/watch?v=JrNE0164Q8g" target="_blank"
-                                class="youtube-btn">▶</a>
+                            <a href="https://www.youtube.com/watch?v=JrNE0164Q8g" target="_blank" class="youtube-btn">▶</a>
                         </div>
                         <div class="character-body">
                             <h5>An Dương Vương</h5>
-                            <p>
-                                Vị vua lập nước Âu Lạc, xây thành Cổ Loa và
-                                nổi tiếng với truyền thuyết nỏ thần Kim Quy.
-                            </p>
-                            <a href="COTLOI/1ADV.html" class="btn btn-outline-light">XEM THÊM</a>
+                            <p>Vị vua lập nước Âu Lạc, xây thành Cổ Loa và nổi tiếng với truyền thuyết nỏ thần Kim Quy.</p>
+                            <a href="COTLOI/1ADV.html" class="btn btn-outline-light w-100">XEM THÊM</a>
                         </div>
                     </div>
                 </div>
@@ -252,480 +517,387 @@
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/td.jpg" alt="Triệu Đà">
-                            <a href="https://www.youtube.com/watch?v=Ww11vTVYywc" target="_blank"
-                                class="youtube-btn">▶</a>
+                            <a href="https://www.youtube.com/watch?v=Ww11vTVYywc" target="_blank" class="youtube-btn">▶</a>
                         </div>
                         <div class="character-body">
                             <h5>Triệu Đà</h5>
-                            <p>
-                                Người sáng lập nước Nam Việt,
-                                có ảnh hưởng lớn trong giai đoạn giao thời giữa Âu Lạc và Bắc thuộc.
-                            </p>
-                            <a href="COTLOI/1TD.html" class="btn btn-outline-light">XEM THÊM</a>
+                            <p>Người sáng lập nước Nam Việt, có ảnh hưởng lớn trong giai đoạn giao thời giữa Âu Lạc và Bắc thuộc.</p>
+                            <a href="COTLOI/1TD.html" class="btn btn-outline-light w-100">XEM THÊM</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- ===== THỜI KÌ 2 ===== -->
-                <div class="era-title mt-5">
-                    THỜI KÌ : 1 - 938 SCN
-                </div>
-
-                <div class="row g-4">
-
-                    <!-- HAI BÀ TRƯNG -->
-                    <div class="col-lg-3 col-md-6">
-                        <div class="character-card">
-                            <div class="image-wrapper">
-                                <img src="IMG/HBT.jpg" alt="Hai Bà Trưng">
-                                <a href="https://www.youtube.com/watch?v=FC5Rf5daGz0" target="_blank"
-                                    class="youtube-btn">▶</a>
-                            </div>
-                            <div class="character-body">
-                                <h5>Hai Bà Trưng</h5>
-                                <p>
-                                    Hai nữ anh hùng Trưng Trắc – Trưng Nhị lãnh đạo cuộc khởi nghĩa
-                                    năm 40, giành lại độc lập cho dân tộc sau hơn 200 năm Bắc thuộc.
-                                </p>
-                                <a href="COTLOI/2HBT.html" class="btn btn-outline-light">XEM THÊM</a>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- BÀ TRIỆU -->
-                    <div class="col-lg-3 col-md-6">
-                        <div class="character-card">
-                            <div class="image-wrapper">
-                                <img src="IMG/BT.jpg" alt="Bà Triệu">
-                                <a href="https://www.youtube.com/watch?v=6SVQ12dXV3c" target="_blank"
-                                    class="youtube-btn">▶</a>
-                            </div>
-                            <div class="character-body">
-                                <h5>Bà Triệu</h5>
-                                <p>
-                                    Nữ anh hùng Triệu Thị Trinh lãnh đạo khởi nghĩa năm 248,
-                                    nổi tiếng với câu nói “Tôi muốn cưỡi cơn gió mạnh…”.
-                                </p>
-                                <a href="COTLOI/2BT.html" class="btn btn-outline-light">XEM THÊM</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- LÝ NAM ĐẾ -->
-                    <div class="col-lg-3 col-md-6">
-                        <div class="character-card">
-                            <div class="image-wrapper">
-                                <img src="IMG/lynamde.jpg" alt="Lý Nam Đế">
-                                <a href="https://www.youtube.com/watch?v=M_sVTmiOfuU" target="_blank"
-                                    class="youtube-btn">▶</a>
-                            </div>
-                            <div class="character-body">
-                                <h5>Lý Nam Đế</h5>
-                                <p>
-                                    Người lập nước Vạn Xuân năm 544,
-                                    khẳng định ý chí độc lập đầu tiên sau thời Bắc thuộc.
-                                </p>
-                                <a href="COTLOI/2LND.html" class="btn btn-outline-light">XEM THÊM</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- TRIỆU QUANG PHỤC -->
-                    <div class="col-lg-3 col-md-6">
-                        <div class="character-card">
-                            <div class="image-wrapper">
-                                <img src="IMG/trieuquangphuc.jpg" alt="Triệu Quang Phục">
-                                <a href="https://www.youtube.com/watch?v=9eP-kUslraA" target="_blank"
-                                    class="youtube-btn">▶</a>
-                            </div>
-                            <div class="character-body">
-                                <h5>Triệu Quang Phục</h5>
-                                <p>
-                                    Danh tướng thời Vạn Xuân, nổi tiếng với chiến thuật
-                                    đánh du kích ở đầm Dạ Trạch.
-                                </p>
-                                <a href="COTLOI/2TQP.html" class="btn btn-outline-light">XEM THÊM</a>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- NGÔ QUYỀN -->
-                    <div class="col-lg-3 col-md-6">
-                        <div class="character-card">
-                            <div class="image-wrapper">
-                                <img src="IMG/ngoquyen.jpg" alt="Ngô Quyền">
-                                <a href="https://www.youtube.com/watch?v=EOXIbp5ux4w" target="_blank"
-                                    class="youtube-btn">▶</a>
-                            </div>
-                            <div class="character-body">
-                                <h5>Ngô Quyền</h5>
-                                <p>
-                                    Người chiến thắng quân Nam Hán trên sông Bạch Đằng năm 938,
-                                    mở ra kỷ nguyên độc lập lâu dài cho dân tộc.
-                                </p>
-                                <a href="COTLOI/2NQ.html" class="btn btn-outline-light">XEM THÊM</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="era-title mt-5">
-                        THỜI KÌ : 938 - 1858
-                    </div>
-
-                    <div class="row g-4">
-                        <!-- ĐINH BỘ LĨNH -->
-                        <div class="col-lg-3 col-md-6">
-                            <div class="character-card">
-                                <div class="image-wrapper">
-                                    <img src="IMG/dinhbolinh2.jpg" alt="Đinh Bộ Lĩnh">
-                                    <a href="https://www.youtube.com/watch?v=NLRYvB5VFYk" target="_blank"
-                                        class="youtube-btn">▶</a>
-                                </div>
-                                <div class="character-body">
-                                    <h5>Đinh Bộ Lĩnh</h5>
-                                    <p>
-                                        Dẹp loạn 12 sứ quân, thống nhất đất nước
-                                        và lập ra nhà Đinh năm 968.
-                                    </p>
-                                    <a href="COTLOI/3DBL.html" class="btn btn-outline-light">XEM THÊM</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- LÝ THƯỜNG KIỆT -->
-                        <div class="col-lg-3 col-md-6">
-                            <div class="character-card">
-                                <div class="image-wrapper">
-                                    <img src="IMG/lythuongkiet.webp" alt="Lý Thường Kiệt">
-                                    <a href="https://www.youtube.com/watch?v=qe7VTipMGTg" target="_blank"
-                                        class="youtube-btn">▶</a>
-                                </div>
-                                <div class="character-body">
-                                    <h5>Lý Thường Kiệt</h5>
-                                    <p>
-                                        Danh tướng nhà Lý, nổi tiếng với bài thơ
-                                        “Nam quốc sơn hà” và chiến thắng chống Tống.
-                                    </p>
-                                    <a href="COTLOI/3LTK.html" class="btn btn-outline-light">XEM THÊM</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- TRẦN HƯNG ĐẠO -->
-                        <div class="col-lg-3 col-md-6">
-                            <div class="character-card">
-                                <div class="image-wrapper">
-                                    <img src="IMG/tranhungdao.jpg" alt="Trần Hưng Đạo">
-                                    <a href="https://www.youtube.com/watch?v=G18c1CZdyFk&t=294s" target="_blank"
-                                        class="youtube-btn">▶</a>
-                                </div>
-                                <div class="character-body">
-                                    <h5>Trần Hưng Đạo</h5>
-                                    <p>
-                                        Vị anh hùng dân tộc ba lần đánh bại quân Nguyên Mông,
-                                        bảo vệ vững chắc Đại Việt.
-                                    </p>
-                                    <a href="COTLOI/3THD.html" class="btn btn-outline-light">XEM THÊM</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- LÊ LỢI -->
-                        <div class="col-lg-3 col-md-6">
-                            <div class="character-card">
-                                <div class="image-wrapper">
-                                    <img src="IMG/leloi.jpg" alt="Lê Lợi">
-                                    <a href="https://www.youtube.com/watch?v=LLYz9UrC2JM" target="_blank"
-                                        class="youtube-btn">▶</a>
-                                </div>
-                                <div class="character-body">
-                                    <h5>Lê Lợi</h5>
-                                    <p>
-                                        Lãnh đạo khởi nghĩa Lam Sơn,
-                                        đánh đuổi quân Minh và lập ra triều Hậu Lê.
-                                    </p>
-                                    <a href="COTLOI/3LL.html" class="btn btn-outline-light">XEM THÊM</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- QUANG TRUNG -->
-                        <div class="col-lg-3 col-md-6">
-                            <div class="character-card">
-                                <div class="image-wrapper">
-                                    <img src="IMG/quangtrung.webp" alt="Quang Trung">
-                                    <a href="https://www.youtube.com/watch?v=VWfgyq3l1_Y" target="_blank"
-                                        class="youtube-btn">▶</a>
-                                </div>
-                                <div class="character-body">
-                                    <h5>Quang Trung - Nguyễn Huệ</h5>
-                                    <p>
-                                        Hoàng đế Tây Sơn, đại phá quân Thanh năm 1789,
-                                        làm rạng danh dân tộc Việt Nam.
-                                    </p>
-                                    <a href="COTLOI/3QT.html" class="btn btn-outline-light">XEM THÊM</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="era-title mt-5">
-                            THỜI KÌ : 1858 - 1945
-                        </div>
-
-                        <div class="row g-4">
-                            <!-- TRƯƠNG ĐỊNH -->
-                            <div class="col-lg-3 col-md-6">
-                                <div class="character-card">
-                                    <div class="image-wrapper">
-                                        <img src="IMG/truongdinh.webp" alt="Trương Định">
-                                        <a href="https://www.youtube.com/watch?v=JozklAKg1qA" target="_blank"
-                                            class="youtube-btn">▶</a>
-                                    </div>
-                                    <div class="character-body">
-                                        <h5>Trương Định</h5>
-                                        <p>
-                                            Lãnh tụ kháng Pháp ở Nam Kỳ,
-                                            kiên quyết chống lại thực dân dù triều đình đầu hàng.
-                                        </p>
-                                        <a href="COTLOI/4TrD.html" class="btn btn-outline-light">XEM THÊM</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- PHAN BỘI CHÂU -->
-                            <div class="col-lg-3 col-md-6">
-                                <div class="character-card">
-                                    <div class="image-wrapper">
-                                        <img src="IMG/phanboichau.jpg" alt="Phan Bội Châu">
-                                        <a href="https://www.youtube.com/watch?v=cIIeezm-zVY" target="_blank"
-                                            class="youtube-btn">▶</a>
-                                    </div>
-                                    <div class="character-body">
-                                        <h5>Phan Bội Châu</h5>
-                                        <p>
-                                            Nhà yêu nước lớn đầu thế kỷ XX,
-                                            khởi xướng phong trào Đông Du.
-                                        </p>
-                                        <a href="COTLOI/4PBC.html" class="btn btn-outline-light">XEM THÊM</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- PHAN CHÂU TRINH -->
-                            <div class="col-lg-3 col-md-6">
-                                <div class="character-card">
-                                    <div class="image-wrapper">
-                                        <img src="IMG/phanchautrinh.jpg" alt="Phan Châu Trinh">
-                                        <a href="https://www.youtube.com/watch?v=mNEkSC795yg" target="_blank"
-                                            class="youtube-btn">▶</a>
-                                    </div>
-                                    <div class="character-body">
-                                        <h5>Phan Châu Trinh</h5>
-                                        <p>
-                                            Nhà cải cách tiêu biểu, chủ trương nâng cao dân trí
-                                            và cải cách xã hội để giành độc lập.
-                                        </p>
-                                        <a href="COTLOI/4PCT.html" class="btn btn-outline-light">XEM THÊM</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- HOÀNG HOA THÁM -->
-                            <div class="col-lg-3 col-md-6">
-                                <div class="character-card">
-                                    <div class="image-wrapper">
-                                        <img src="IMG/hoanghoatham.jpg" alt="Hoàng Hoa Thám">
-                                        <a href="https://www.youtube.com/watch?v=6tzccznxoxg" target="_blank"
-                                            class="youtube-btn">▶</a>
-                                    </div>
-                                    <div class="character-body">
-                                        <h5>Hoàng Hoa Thám</h5>
-                                        <p>
-                                            Thủ lĩnh nghĩa quân Yên Thế,
-                                            chiến đấu chống Pháp suốt gần 30 năm.
-                                        </p>
-                                        <a href="COTLOI/4HHT.html" class="btn btn-outline-light">XEM THÊM</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- HỒ CHÍ MINH -->
-                            <div class="col-lg-3 col-md-6">
-                                <div class="character-card">
-                                    <div class="image-wrapper">
-                                        <img src="IMG/hochiminh.jpg" alt="Hồ Chí Minh">
-                                        <a href="https://www.youtube.com/watch?v=R2hUzIzWYZE" target="_blank"
-                                            class="youtube-btn">▶</a>
-                                    </div>
-                                    <div class="character-body">
-                                        <h5>Chủ tịch Hồ Chí Minh</h5>
-                                        <p>
-                                            Lãnh tụ vĩ đại của dân tộc,
-                                            người khai sinh nước Việt Nam Dân chủ Cộng hòa năm 1945.
-                                        </p>
-                                        <a href="COTLOI/4HCM.html" class="btn btn-outline-light">XEM THÊM</a>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="era-title mt-5">
-                                THỜI KÌ : 1945 - 1975
-                            </div>
-
-                            <div class="row g-4">
-                                <!-- VÕ NGUYÊN GIÁP -->
-                                <div class="col-lg-3 col-md-6">
-                                    <div class="character-card">
-                                        <div class="image-wrapper">
-                                            <img src="IMG/vonguyengiap.jpg" alt="Võ Nguyên Giáp">
-                                            <a href="https://www.youtube.com/watch?v=0zSCp9xYacg" target="_blank"
-                                                class="youtube-btn">▶</a>
-                                        </div>
-                                        <div class="character-body">
-                                            <h5>Võ Nguyên Giáp</h5>
-                                            <p>
-                                                Đại tướng huyền thoại,
-                                                chỉ huy chiến thắng Điện Biên Phủ năm 1954.
-                                            </p>
-                                            <a href="COTLOI/5VNG.html" class="btn btn-outline-light">XEM THÊM</a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- NGUYỄN VĂN TRỖI -->
-                                <div class="col-lg-3 col-md-6">
-                                    <div class="character-card">
-                                        <div class="image-wrapper">
-                                            <img src="IMG/nguyenvantroi.jpg" alt="Nguyễn Văn Trỗi">
-                                            <a href="https://www.youtube.com/watch?v=UhiAlT4Xx4Q" target="_blank"
-                                                class="youtube-btn">▶</a>
-                                        </div>
-                                        <div class="character-body">
-                                            <h5>Nguyễn Văn Trỗi</h5>
-                                            <p>
-                                                Anh hùng liệt sĩ tiêu biểu của phong trào chống Mỹ,
-                                                biểu tượng của lòng yêu nước tuổi trẻ.
-                                            </p>
-                                            <a href="COTLOI/5NVT.html" class="btn btn-outline-light">XEM THÊM</a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- TÔ VĨNH DIỆN -->
-                                <div class="col-lg-3 col-md-6">
-                                    <div class="character-card">
-                                        <div class="image-wrapper">
-                                            <img src="IMG/tovinhdien.jpg" alt="Tô Vĩnh Diện">
-                                            <a href="https://www.youtube.com/watch?v=DLWXoin2IuY" target="_blank"
-                                                class="youtube-btn">▶</a>
-                                        </div>
-                                        <div class="character-body">
-                                            <h5>Tô Vĩnh Diện</h5>
-                                            <p>
-                                                Lấy thân mình chèn pháo trong chiến dịch Điện Biên Phủ,
-                                                tấm gương hy sinh anh dũng.
-                                            </p>
-                                            <a href="COTLOI/5TVD.html" class="btn btn-outline-light">XEM THÊM</a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- NGUYỄN THỊ ĐỊNH -->
-                                <div class="col-lg-3 col-md-6">
-                                    <div class="character-card">
-                                        <div class="image-wrapper">
-                                            <img src="IMG/nguyenthidinh.jpg" alt="Nguyễn Thị Định">
-                                            <a href="https://www.youtube.com/watch?v=GUDuGotjPHI" target="_blank"
-                                                class="youtube-btn">▶</a>
-                                        </div>
-                                        <div class="character-body">
-                                            <h5>Nguyễn Thị Định</h5>
-                                            <p>
-                                                Nữ tướng anh hùng, lãnh đạo phong trào Đồng Khởi
-                                                ở miền Nam thời kháng chiến chống Mỹ.
-                                            </p>
-                                            <a href="COTLOI/5.NTD.html" class="btn btn-outline-light">XEM THÊM</a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- PHAN ĐÌNH GIÓT -->
-                                <div class="col-lg-3 col-md-6">
-                                    <div class="character-card">
-                                        <div class="image-wrapper">
-                                            <img src="IMG/phandinhgiot.png" alt="Phan Đình Giót">
-                                            <a href="https://www.youtube.com/watch?v=Bd0uPEEXjsI" target="_blank"
-                                                class="youtube-btn">▶</a>
-                                        </div>
-                                        <div class="character-body">
-                                            <h5>Phan Đình Giót</h5>
-                                            <p>
-                                                Anh hùng lấy thân mình lấp lỗ châu mai
-                                                trong chiến dịch Điện Biên Phủ.
-                                            </p>
-                                            <a href="COTLOI/5PDG.html" class="btn btn-outline-light">XEM THÊM</a>
-                                        </div>
-                                    </div>
-                                </div>
-
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-
-
             </div>
-        </div>
-    </div>
-    <!-- ================= FOOTER (TÍT DƯỚI) ================= -->
-    <footer class="text-light pt-5">
-        <div class="container">
+
+            <!-- ===== THỜI KÌ 2 ===== -->
+            <div class="era-title">
+                THỜI KÌ BẮC THUỘC
+            </div>
+
             <div class="row g-4">
-
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="footer-title">DÂN TA PHẢI BIẾT SỬ TA</h5>
-                    <p class="text-secondary">
-                        Website giới thiệu lịch sử Việt Nam qua từng thời kỳ.
-                    </p>
+                <!-- HAI BÀ TRƯNG -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/HBT.jpg" alt="Hai Bà Trưng">
+                            <a href="https://www.youtube.com/watch?v=FC5Rf5daGz0" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Hai Bà Trưng</h5>
+                            <p>Hai nữ anh hùng Trưng Trắc – Trưng Nhị lãnh đạo cuộc khởi nghĩa năm 40, giành lại độc lập cho dân tộc sau hơn 200 năm Bắc thuộc.</p>
+                            <a href="COTLOI/2HBT.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="footer-title">LIÊN HỆ</h5>
-                    <ul class="list-unstyled text-secondary">
-                        <li>📍 Việt Nam</li>
-                        <li>📧 contact@dantaphaibietsuta.vn</li>
-                        <li>📞 0793 200 222</li>
-                    </ul>
+                <!-- BÀ TRIỆU -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/BT.jpg" alt="Bà Triệu">
+                            <a href="https://www.youtube.com/watch?v=6SVQ12dXV3c" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Bà Triệu</h5>
+                            <p>Nữ anh hùng Triệu Thị Trinh lãnh đạo khởi nghĩa năm 248, nổi tiếng với câu nói “Tôi muốn cưỡi cơn gió mạnh…”.</p>
+                            <a href="COTLOI/2BT.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="footer-title">THỜI KỲ</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#" class="text-secondary text-decoration-none">Thời dựng nước</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Bắc thuộc</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Phong kiến</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Hiện đại</a></li>
-                    </ul>
+                <!-- LÝ NAM ĐẾ -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/lynamde.jpg" alt="Lý Nam Đế">
+                            <a href="https://www.youtube.com/watch?v=M_sVTmiOfuU" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Lý Nam Đế</h5>
+                            <p>Người lập nước Vạn Xuân năm 544, khẳng định ý chí độc lập đầu tiên sau thời Bắc thuộc.</p>
+                            <a href="COTLOI/2LND.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
                 </div>
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="footer-title">NHẬN TIN</h5>
-                    <div class="input-group">
-                        <input type="email" class="form-control" placeholder="Email của bạn">
-                        <button class="btn btn-warning fw-bold">GỬI</button>
+
+                <!-- TRIỆU QUANG PHỤC -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/trieuquangphuc.jpg" alt="Triệu Quang Phục">
+                            <a href="https://www.youtube.com/watch?v=9eP-kUslraA" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Triệu Quang Phục</h5>
+                            <p>Danh tướng thời Vạn Xuân, nổi tiếng với chiến thuật đánh du kích ở đầm Dạ Trạch.</p>
+                            <a href="COTLOI/2TQP.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <hr class="border-secondary my-4">
+            <!-- ===== THỜI KÌ 3 ===== -->
+            <div class="era-title">
+                THỜI KÌ PHONG KIẾN
+            </div>
 
-            <div class="text-center text-secondary pb-3">
-                © 2026 Dân ta phải biết sử ta | Lịch sử Việt Nam
+            <div class="row g-4">
+                <!-- NGÔ QUYỀN -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/ngoquyen.jpg" alt="Ngô Quyền">
+                            <a href="https://www.youtube.com/watch?v=EOXIbp5ux4w" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Ngô Quyền</h5>
+                            <p>Người chiến thắng quân Nam Hán trên sông Bạch Đằng năm 938, mở ra kỷ nguyên độc lập lâu dài cho dân tộc.</p>
+                            <a href="COTLOI/2NQ.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ĐINH BỘ LĨNH -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/dinhbolinh2.jpg" alt="Đinh Bộ Lĩnh">
+                            <a href="https://www.youtube.com/watch?v=NLRYvB5VFYk" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Đinh Bộ Lĩnh</h5>
+                            <p>Dẹp loạn 12 sứ quân, thống nhất đất nước và lập ra nhà Đinh năm 968.</p>
+                            <a href="COTLOI/3DBL.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LÝ THƯỜNG KIỆT -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/lythuongkiet.webp" alt="Lý Thường Kiệt">
+                            <a href="https://www.youtube.com/watch?v=qe7VTipMGTg" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Lý Thường Kiệt</h5>
+                            <p>Danh tướng nhà Lý, nổi tiếng với bài thơ “Nam quốc sơn hà” và chiến thắng chống Tống.</p>
+                            <a href="COTLOI/3LTK.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TRẦN HƯNG ĐẠO -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/tranhungdao.jpg" alt="Trần Hưng Đạo">
+                            <a href="https://www.youtube.com/watch?v=G18c1CZdyFk&t=294s" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Trần Hưng Đạo</h5>
+                            <p>Vị anh hùng dân tộc ba lần đánh bại quân Nguyên Mông, bảo vệ vững chắc Đại Việt.</p>
+                            <a href="COTLOI/3THD.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LÊ LỢI -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/leloi.jpg" alt="Lê Lợi">
+                            <a href="https://www.youtube.com/watch?v=LLYz9UrC2JM" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Lê Lợi</h5>
+                            <p>Lãnh đạo khởi nghĩa Lam Sơn, đánh đuổi quân Minh và lập ra triều Hậu Lê.</p>
+                            <a href="COTLOI/3LL.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- QUANG TRUNG -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/quangtrung.webp" alt="Quang Trung">
+                            <a href="https://www.youtube.com/watch?v=VWfgyq3l1_Y" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Quang Trung - Nguyễn Huệ</h5>
+                            <p>Hoàng đế Tây Sơn, đại phá quân Thanh năm 1789, làm rạng danh dân tộc Việt Nam.</p>
+                            <a href="COTLOI/3QT.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== THỜI KÌ 4 ===== -->
+            <div class="era-title">
+                THỜI KÌ CHỐNG PHÁP - MỸ
+            </div>
+
+            <div class="row g-4">
+                <!-- TRƯƠNG ĐỊNH -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/truongdinh.webp" alt="Trương Định">
+                            <a href="https://www.youtube.com/watch?v=JozklAKg1qA" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Trương Định</h5>
+                            <p>Lãnh tụ kháng Pháp ở Nam Kỳ, kiên quyết chống lại thực dân dù triều đình đầu hàng.</p>
+                            <a href="COTLOI/4TrD.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHAN BỘI CHÂU -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/phanboichau.jpg" alt="Phan Bội Châu">
+                            <a href="https://www.youtube.com/watch?v=cIIeezm-zVY" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Phan Bội Châu</h5>
+                            <p>Nhà yêu nước lớn đầu thế kỷ XX, khởi xướng phong trào Đông Du.</p>
+                            <a href="COTLOI/4PBC.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHAN CHÂU TRINH -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/phanchautrinh.jpg" alt="Phan Châu Trinh">
+                            <a href="https://www.youtube.com/watch?v=mNEkSC795yg" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Phan Châu Trinh</h5>
+                            <p>Nhà cải cách tiêu biểu, chủ trương nâng cao dân trí và cải cách xã hội để giành độc lập.</p>
+                            <a href="COTLOI/4PCT.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOÀNG HOA THÁM -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/hoanghoatham.jpg" alt="Hoàng Hoa Thám">
+                            <a href="https://www.youtube.com/watch?v=6tzccznxoxg" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Hoàng Hoa Thám</h5>
+                            <p>Thủ lĩnh nghĩa quân Yên Thế, chiến đấu chống Pháp suốt gần 30 năm.</p>
+                            <a href="COTLOI/4HHT.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HỒ CHÍ MINH -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/hochiminh.jpg" alt="Hồ Chí Minh">
+                            <a href="https://www.youtube.com/watch?v=R2hUzIzWYZE" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Chủ tịch Hồ Chí Minh</h5>
+                            <p>Lãnh tụ vĩ đại của dân tộc, người khai sinh nước Việt Nam Dân chủ Cộng hòa năm 1945.</p>
+                            <a href="COTLOI/4HCM.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- VÕ NGUYÊN GIÁP -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/vonguyengiap.jpg" alt="Võ Nguyen Giáp">
+                            <a href="https://www.youtube.com/watch?v=0zSCp9xYacg" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Võ Nguyên Giáp</h5>
+                            <p>Đại tướng huyền thoại, chỉ huy chiến thắng Điện Biên Phủ năm 1954.</p>
+                            <a href="COTLOI/5VNG.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NGUYỄN VĂN TRỖI -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/nguyenvantroi.jpg" alt="Nguyễn Văn Trỗi">
+                            <a href="https://www.youtube.com/watch?v=UhiAlT4Xx4Q" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Nguyễn Văn Trỗi</h5>
+                            <p>Anh hùng liệt sĩ tiêu biểu của phong trào chống Mỹ, biểu tượng của lòng yêu nước tuổi trẻ.</p>
+                            <a href="COTLOI/5NVT.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TÔ VĨNH DIỆN -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/tovinhdien.jpg" alt="Tô Vĩnh Diện">
+                            <a href="https://www.youtube.com/watch?v=DLWXoin2IuY" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Tô Vĩnh Diện</h5>
+                            <p>Lấy thân mình chèn pháo trong chiến dịch Điện Biên Phủ, tấm gương hy sinh anh dũng.</p>
+                            <a href="COTLOI/5TVD.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- NGUYỄN THỊ ĐỊNH -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/nguyenthidinh.jpg" alt="Nguyễn Thị Định">
+                            <a href="https://www.youtube.com/watch?v=GUDuGotjPHI" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Nguyễn Thị Định</h5>
+                            <p>Nữ tướng anh hùng, lãnh đạo phong trào Đồng Khởi ở miền Nam thời kháng chiến chống Mỹ.</p>
+                            <a href="COTLOI/5.NTD.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PHAN ĐÌNH GIÓT -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="character-card">
+                        <div class="image-wrapper">
+                            <img src="IMG/phandinhgiot.png" alt="Phan Đình Giót">
+                            <a href="https://www.youtube.com/watch?v=Bd0uPEEXjsI" target="_blank" class="youtube-btn">▶</a>
+                        </div>
+                        <div class="character-body">
+                            <h5>Phan Đình Giót</h5>
+                            <p>Anh hùng lấy thân mình lấp lỗ châu mai trong chiến dịch Điện Biên Phủ.</p>
+                            <a href="COTLOI/5PDG.html" class="btn btn-outline-light w-100">XEM THÊM</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 4. FOOTER -->
+    <footer class="footer-modern">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-12 footer-brand">
+                    <h3>SỬ VIỆT ANH HÙNG</h3>
+                    <p class="pe-lg-4 text-secondary">Nền tảng số hóa dữ liệu lịch sử nước nhà, cầu nối thế hệ trẻ khám phá cội nguồn ngàn năm văn hiến bất khuất.</p>
+                </div>
+
+                <div class="col-lg-3 col-md-4 footer-links-col">
+                    <h5>Hệ Thống Triều Đại</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Thời Kỳ Dựng Nước Văn Lang</a></li>
+                        <li><a href="#">Kỷ Nguyên Độc Lập Phong Kiến</a></li>
+                        <li><a href="#">Lịch Sử Cận Đại & Hiện Đại</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-4 footer-links-col">
+                    <h5>Liên kết nhanh</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="toivaweb.html">Tôi và Web</a></li>
+                        <li><a href="toivaweb.html">Giới thiệu</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <div class="footer-subscribe">
+                        <h5>Đăng Ký Nhận Bài Viết</h5>
+                        <div class="subscribe-form-box">
+                            <input type="email" placeholder="Email của bạn...">
+                            <button type="button">Gửi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom text-center text-secondary">
+                © 2026 Sử Việt Anh Hùng | Bảo lưu mọi quyền bản quyền tư liệu số.
             </div>
         </div>
     </footer>
 
-    <!-- BOOTSTRAP JS (BẮT BUỘC) -->
+    <!-- BOOTSTRAP SCRIPT -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
 </body>
 
 </html>

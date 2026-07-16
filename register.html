@@ -2,157 +2,494 @@
 <html lang="vi">
 
 <head>
-  <meta charset="UTF-8">
-  <title>Đăng ký | Sử Việt Anh Hùng</title>
-  <link rel="stylesheet" href="CSS/styless.css">
-  <link rel="stylesheet" href="CSS/styles.css">
-  <!-- BOOTSTRAP CSS -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- FONT -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500&display=swap"
-    rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký | Sử Việt Anh Hùng</title>
+ 
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- FONT-->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f4f1ea; 
+            color: #2b2b2b;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* ================= HEADER ================= */
+        header {
+            height: 90px; 
+            background: #11161b;
+            display: flex;
+            align-items: center;
+            padding: 0 60px;
+            border-bottom: 2px solid #3a070d;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.4));
+        }
+
+        .logo-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffc107;
+            margin: 0;
+            letter-spacing: 1px;
+        }
+
+        .logo-text p {
+            font-family: 'Playfair Display', serif;
+            color: #b0b5bc;
+            font-size: 12px;
+            margin: 0;
+            font-style: italic;
+        }
+
+        /* ================= MAIN (REGISTER) ================= */
+        .auth-main {
+            flex: 1 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 60px 20px;
+        }
+
+        .register-split {
+            display: flex;
+            max-width: 1100px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+            border: 1px solid #e2ded5;
+        }
+
+        .register-image {
+            flex: 1;
+            background-image: url("IMG/1o.png"); 
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            background-color: #8b0000;
+        }
+
+        .register-image .overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(135deg, rgba(178, 34, 34, 0.9), rgba(139, 0, 0, 0.95));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .auth-box {
+            flex: 1.2;
+            padding: 45px;
+            background: #ffffff;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        .form-col label {
+            font-weight: 600;
+            color: #8b0000;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-control {
+            background-color: #fcfbfa !important;
+            border: 1px solid #ced4da !important;
+            color: #333 !important;
+            border-radius: 10px !important;
+            padding: 12px 16px !important;
+            transition: .3s;
+        }
+
+        .form-control::placeholder {
+            color: #adb5bd;
+        }
+
+        .form-control:focus {
+            background-color: #fff !important;
+            border-color: #b22222 !important;
+            box-shadow: 0 0 10px rgba(178,34,34,0.15) !important;
+        }
+
+        .gender-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .gender-group label {
+            flex: 1;
+            background: #fcfbfa;
+            border: 1px solid #ced4da;
+            border-radius: 10px;
+            text-align: center;
+            padding: 12px;
+            cursor: pointer;
+            color: #555;
+            transition: .3s;
+            font-weight: normal;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .gender-group label input[type="radio"] {
+            accent-color: #b22222;
+        }
+
+        .gender-group label:hover {
+            background: #fff5f5;
+            border-color: #b22222;
+            color: #b22222;
+        }
+
+        #registerBtn {
+            grid-column: 1 / 3;
+            background: linear-gradient(90deg, #b22222, #8b0000);
+            color: #fff;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            transition: .3s;
+            box-shadow: 0 4px 15px rgba(178, 34, 34, 0.2);
+        }
+
+        #registerBtn:hover {
+            background: linear-gradient(90deg, #d32f2f, #b22222);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(178, 34, 34, 0.35);
+        }
+
+        .switch {
+            margin-top: 20px !important;
+            grid-column: 1 / 3;
+        }
+
+        .switch a {
+            color: #b22222;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .switch a:hover {
+            color: #d32f2f;
+            text-decoration: underline;
+        }
+
+        .btn-home {
+            display: inline-block;
+            background: transparent;
+            border: 1px solid #b22222;
+            color: #b22222 !important;
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none !important;
+            font-weight: 600;
+            margin-top: 10px;
+            transition: .3s;
+        }
+
+        .btn-home:hover {
+            background: #b22222;
+            color: #ffffff !important;
+            transform: translateY(-2px);
+        }
+
+        /* ================= FOOTER MODERN ================= */
+        .footer-modern {
+            background: #11161b;
+            color: #a0a5ad;
+            padding: 80px 0 30px 0;
+            font-size: 14px;
+            border-top: 5px solid #3a070d;
+            flex-shrink: 0;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cinzel', serif;
+            color: #ffc107;
+            font-size: 22px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand p {
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .footer-links-col h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-links-col h5::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #a81c24;
+        }
+
+        .footer-links-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links-col ul li a {
+            color: #a0a5ad;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .footer-links-col ul li a:hover {
+            color: #ffc107;
+            padding-left: 5px;
+        }
+
+        .footer-subscribe h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .subscribe-form-box {
+            display: flex;
+            background: rgba(255,255,255,0.05);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .subscribe-form-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding-left: 10px;
+            width: 100%;
+        }
+
+        .subscribe-form-box input:focus {
+            outline: none;
+        }
+
+        .subscribe-form-box button {
+            background: #a81c24;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .subscribe-form-box button:hover {
+            background: #ffc107;
+            color: #3a070d;
+        }
+
+        .footer-bottom {
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 13px;
+        }
+
+        @media(max-width:991px) {
+            header { padding: 0 20px; }
+        }
+
+        @media(max-width:992px){
+            .register-split {
+                flex-direction: column;
+                max-width: 600px;
+            }
+            .register-image {
+                padding: 60px 20px;
+            }
+            .auth-box {
+                padding: 30px;
+            }
+        }
+
+        @media(max-width:576px){
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            #registerBtn, .switch {
+                grid-column: auto;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-  <!-- HEADER -->
-  <header class="bg-dark py-3 m-0">
-    <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
-      <img src="IMG/logo.png" style="height:110px">
-
-      <div class="text-center flex-grow-1">
-        <h1
-          style="font-family:'Playfair Display'; font-size:46px; font-weight:700; color:#d4af37; margin:0;text-align: left;">
-          ĐĂNG KÍ
-        </h1>
-      </div>
-    </div>
-  </header>
-  <!-- MAIN -->
-  <main class="auth-main">
-    <div class="auth-box wide register">
-
-      <div class="form-grid">
-
-        <!-- CỘT TRÁI -->
-        <div class="form-col">
-
-          <label for="fullName">Họ và tên</label>
-          <input type="text" id="fullName" class="form-control" placeholder="Nhập họ và tên">
-
-          <label for="age" class="mt-3">Tuổi</label>
-          <input type="number" id="age" class="form-control" placeholder="Nhập tuổi">
-
-          <label class="mt-3">Giới tính</label>
-          <div class="gender-group">
-
-            <label>
-              <input type="radio" name="gender" value="Nam">
-              Nam
-            </label>
-
-            <label>
-              <input type="radio" name="gender" value="Nữ">
-              Nữ
-            </label>
-
-            <label>
-              <input type="radio" name="gender" value="Khác">
-              Khác
-            </label>
-
-          </div>
-
+    <!-- 1. HEADER -->
+    <header>
+        <div class="logo">
+            <img src="IMG/logo.png" alt="SVAH Logo">
+            <div class="logo-text">
+                <h1>SỬ VIỆT ANH HÙNG</h1>
+                <p>Khơi dậy niềm tự hào lịch sử dân tộc</p>
+            </div>
         </div>
+    </header>
 
-        <!-- CỘT PHẢI -->
-        <div class="form-col">
+    <!-- MAIN (FORM ĐĂNG KÝ) -->
+    <main class="auth-main">
+        <div class="register-split">
+            <div class="register-image"> 
+                <div class="overlay"> 
+                </div> 
+            </div> 
+            
+            <div class="auth-box">
+                <form class="form-grid">
+                    <div class="form-col">
+                        <label for="fullName">Họ và tên</label>
+                        <input type="text" id="fullName" class="form-control" placeholder="Nhập họ và tên">
 
-          <label for="registerEmail">Email</label>
-          <input type="email" id="registerEmail" class="form-control" placeholder="Nhập email">
+                        <label for="age" class="mt-3">Tuổi</label>
+                        <input type="number" id="age" class="form-control" placeholder="Nhập tuổi">
 
-          <label for="registerPassword" class="mt-3">Mật khẩu</label>
-          <div class="input-group">
+                        <label class="mt-3">Giới tính</label>
+                        <div class="gender-group">
+                            <label><input type="radio" name="gender" value="Nam"> Nam</label>
+                            <label><input type="radio" name="gender" value="Nữ"> Nữ</label>
+                            <label><input type="radio" name="gender" value="Khác"> Khác</label>
+                        </div>
+                    </div>
 
-            <input type="password" id="registerPassword" class="form-control" placeholder="Nhập mật khẩu">
+                    <div class="form-col">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" class="form-control" placeholder="Nhập email">
 
-          </div>
+                        <label for="registerPassword" class="mt-3">Mật khẩu</label>
+                        <input type="password" id="registerPassword" class="form-control" placeholder="Nhập mật khẩu">
 
-          <label for="phone" class="mt-3">Số điện thoại (nếu có)</label>
-          <input type="text" id="phone" class="form-control" placeholder="Nhập số điện thoại">
+                        <label for="phone" class="mt-3">Số điện thoại (nếu có)</label>
+                        <input type="text" id="phone" class="form-control" placeholder="Nhập số điện thoại">
 
-          <label for="confirmPassword" class="mt-3">Xác nhận mật khẩu</label>
-          <input type="password" id="confirmPassword" class="form-control" placeholder="Nhập lại mật khẩu">
+                        <label for="confirmPassword" class="mt-3">Xác nhận mật khẩu</label>
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="Nhập lại mật khẩu">
+                    </div>
 
+                    <button type="button" id="registerBtn">📝 Đăng ký tài khoản</button>
+
+                    <div class="switch text-center">
+                        <p class="mb-2">Đã có tài khoản? <a href="login.html">Quay lại đăng nhập</a></p>
+                        <a href="index.html" class="btn-home">🏠 Trang chủ</a>
+                    </div>
+                </form>
+            </div>
         </div>
+    </main>
 
-        <!-- NÚT -->
-        <button type="button" id="registerBtn" class="btn btn-primary w-100 mt-4">
-          REGISTER
-        </button>
+    <!-- 6. FOOTER -->
+    <footer class="footer-modern">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-12 footer-brand">
+                    <h3>SỬ VIỆT ANH HÙNG</h3>
+                    <p class="pe-lg-4 text-secondary">Nền tảng số hóa dữ liệu lịch sử nước nhà, cầu nối thế hệ trẻ khám phá cội nguồn ngàn năm văn hiến bất khuất.</p>
+                </div>
 
-      </div>
+                <div class="col-lg-3 col-md-4 footer-links-col">
+                    <h5>Hệ Thống Triều Đại</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Thời Kỳ Dựng Nước Văn Lang</a></li>
+                        <li><a href="#">Kỷ Nguyên Độc Lập Phong Kiến</a></li>
+                        <li><a href="#">Lịch Sử Cận Đại & Hiện Đại</a></li>
+                    </ul>
+                </div>
 
-      <p class="switch mt-3 text-center">
-        <a href="login.html">Quay lại đăng nhập</a>
-      </p>
+                <div class="col-lg-2 col-md-4 footer-links-col">
+                    <h5>Liên kết nhanh</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="toivaweb.html">Tôi và Web</a></li>
+                        <li><a href="toivaweb.html">Giới thiệu</a></li>
+                    </ul>
+                </div>
 
-    </div>
-  </main>
+                <div class="col-lg-3 col-md-4">
+                    <div class="footer-subscribe">
+                        <h5>Đăng Ký Nhận Bài Viết</h5>
+                        <div class="subscribe-form-box">
+                            <input type="email" placeholder="Email của bạn...">
+                            <button type="button">Gửi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-  <!-- ================= FOOTER ================= -->
-  <!-- ================= FOOTER (TÍT DƯỚI) ================= -->
-  <footer class="text-light pt-5">
-    <div class="container">
-      <div class="row g-4">
-
-        <div class="col-lg-4 col-md-6">
-          <h5 class="footer-title">DÂN TA PHẢI BIẾT SỬ TA</h5>
-          <p class="text-secondary">
-            Website giới thiệu lịch sử Việt Nam qua từng thời kỳ.
-          </p>
+            <div class="footer-bottom text-center text-secondary">
+                © 2026 Sử Việt Anh Hùng | Bảo lưu mọi quyền bản quyền tư liệu số.
+            </div>
         </div>
-
-        <div class="col-lg-4 col-md-6">
-          <h5 class="footer-title">LIÊN HỆ</h5>
-          <ul class="list-unstyled text-secondary">
-            <li>📍 Việt Nam</li>
-            <li>📧 contact@dantaphaibietsuta.vn</li>
-            <li>📞 0793 200 222</li>
-          </ul>
-        </div>
-
-        <div class="col-lg-2 col-md-6">
-          <h5 class="footer-title">THỜI KỲ</h5>
-          <ul class="list-unstyled">
-            <li><a href="#" class="text-secondary text-decoration-none">Thời dựng nước</a></li>
-            <li><a href="#" class="text-secondary text-decoration-none">Bắc thuộc</a></li>
-            <li><a href="#" class="text-secondary text-decoration-none">Phong kiến</a></li>
-            <li><a href="#" class="text-secondary text-decoration-none">Hiện đại</a></li>
-          </ul>
-        </div>
-        <div class="col-lg-2 col-md-6">
-          <h5 class="footer-title">NHẬN TIN</h5>
-          <div class="input-group">
-            <input type="email" class="form-control" placeholder="Email của bạn">
-            <button class="btn btn-warning fw-bold">GỬI</button>
-          </div>
-        </div>
-      </div>
-
-      <hr class="border-secondary my-4">
-
-      <div class="text-center text-secondary pb-3">
-        © 2026 Dân ta phải biết sử ta | Lịch sử Việt Nam
-      </div>
-    </div>
-  </footer>
-
-  <!-- BOOTSTRAP JS (BẮT BUỘC) -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-  <script src="JS/register.js"></script>
+    </footer>
+    <!-- BOOTSTRAP JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="JS/register.js"></script>
 </body>
 
 </html>

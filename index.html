@@ -4,16 +4,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Sử Việt Anh Hùng</title>
 
-    <!-- Bootstrap -->
+    <!-- BOOTSTRAP CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
-    <!-- Font -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap"
-        rel="stylesheet">
+    
+    <!-- FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -22,317 +19,669 @@
             box-sizing: border-box;
         }
 
-
         body {
-
             font-family: 'Poppins', sans-serif;
+            background: #f4f1ea; 
+            color: #2b2b2b;
+            overflow-x: hidden;
+            scroll-behavior: smooth; 
+        }
 
-            background: #dedbd2;}
-
- /* ================= HEADER ================= */
+        /* ================= HEADER================= */
         header {
-
-            height: 90px;
-
+            height: 90px; 
             background: #11161b;
-
             display: flex;
-
             align-items: center;
-
-            padding: 0 70px;
-
+            padding: 0 60px;
+            border-bottom: 2px solid #3a070d;
         }
+
         .logo {
-
             display: flex;
-
             align-items: center;
-
             gap: 15px;
-
         }
-          .logo img {
 
+        .logo img {
             width: 55px;
-
             height: 55px;
-
             object-fit: contain;
-
-        }
-        .logo h1 {
-
-            font-family: 'Playfair Display', serif;
-
-            font-size: 28px;
-
-            color: #ffc107;
-
-            margin: 0;
-
-            letter-spacing: 1px;
-
-        }
-        .logo p {
-
-            color: #ddd;
-
-            font-size: 12px;
-
-            margin: 0;
-
+            filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.4));
         }
 
-        /* ================= NAVBAR ================= */
-
-        .navbar {
-
-            background: #ffc107 !important;
-
-            padding: 0;
-
-            height: 55px;
-
-        }
-        .navbar-nav {
-
-            margin: auto;
-
-        }
-
-        .nav-link {
-
-            color: #11161b !important;
-
-            font-weight: 600;
-
-            margin: 0 15px;
-
-            transition: .3s;
-
-        }
-
-        .nav-link:hover {
-
-            color: white !important;
-
-        }
-        /* ================= BANNER ================= */
-        #bannerSlider {
-
-            height: 280px;
-
-            overflow: hidden;
-
-        }
-
-        #bannerSlider img {
-
-            width: 100%;
-
-            height: 280px;
-
-            object-fit: cover;
-
-        }
-        /* ================= TWO BUTTON ================= */
-        .explore {
-
-            text-align: center;
-
-            padding: 45px 0;
-
-        }
-
-
-        .explore h2 {
-
-            font-family: 'Playfair Display', serif;
-
-            font-size: 30px;
-
+        .logo-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
             font-weight: 700;
-
-            margin-bottom: 35px;
-
-            color: #11161b;
-
+            color: #ffc107;
+            margin: 0;
+            letter-spacing: 1px;
         }
 
-        .explore-card {
-            height: 200px;
-            background: #11161b;
-            border-radius: 20px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            color: white;
-            text-decoration: none;
-            transition: .3s;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, .2);
-        }
-        .explore-card:hover {
-
-            transform: translateY(-8px);
-
-            background: #ffc107;
-
-            color: #11161b;
-
-        }
-        .explore-card span {
-
-            font-size: 45px;
-
-        }
-        .explore-card h3 {
-
+        .logo-text p {
             font-family: 'Playfair Display', serif;
-
-            margin-top: 15px;
-
+            color: #b0b5bc;
+            font-size: 12px;
+            margin: 0;
+            font-style: italic;
         }
-        /* ================= FOOTER ================= */
-        footer {
 
+        /* ================= NAV BAR: ================= */
+        .custom-navbar {
+            background: #3a070d; 
+            padding: 0;
+            position: sticky; 
+            top: 0;           
+            z-index: 1050;    
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .custom-navbar .navbar-nav {
+            width: 100%;
+            display: flex;
+            justify-content: center; 
+            gap: 5px;
+        }
+
+        .custom-navbar .nav-link {
+            color: #e2ded5 !important;
+            font-weight: 500;
+            font-size: 14.5px;
+            padding: 15px 20px !important; 
+            transition: all .3s ease;
+            display: flex !important;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-icon {
+            font-size: 18px; 
+            color: #ffc107;
+        }
+
+        .custom-navbar .nav-item:hover .nav-link,
+        .custom-navbar .nav-item.active .nav-link {
+            background: linear-gradient(180deg, #a81c24 0%, #700d12 100%);
+            color: #ffffff !important;
+        }
+
+        /*  MENU */
+        .mega-menu {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 900px;
+            background: #ffffff;
+            border-radius: 0 0 16px 16px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            padding: 25px;
+            display: none;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            border-top: 4px solid #a81c24;
+        }
+
+        .nav-item-mega:hover .mega-menu {
+            display: grid;
+        }
+
+        .mega-col h4 {
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        .mega-col ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .mega-col ul li a {
+            color: #555;
+            text-decoration: none;
+            font-size: 13px;
+            display: block;
+            padding: 5px 0;
+            transition: .2s;
+        }
+
+        .mega-col ul li a:hover {
+            color: #a81c24;
+            padding-left: 5px;
+        }
+
+        /* =================  BANNER ================= */
+        .hero-section-modern {
+            position: relative;
+            width: 100%;
+            height: 580px; 
+            overflow: hidden;
             background: #11161b;
-
-            color: #aaa;
-
-            text-align: center;
-
-            padding: 20px;
-
         }
 
-        @media(max-width:768px) {
-            header {
-                padding: 0 20px;
+        .hero-bg-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
 
-            }
-             .logo h1 {
+        .hero-bg-slider .carousel-inner, 
+        .hero-bg-slider .carousel-item, 
+        .hero-bg-slider img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
 
-                font-size: 20px;
-            }
-            #bannerSlider,
-            #bannerSlider img {
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(17, 22, 27, 0.9) 30%, rgba(17, 22, 27, 0.4) 70%, transparent 100%);
+            z-index: 2;
+        }
 
-                height: 200px;
+        .hero-content-glass {
+            position: absolute;
+            top: 50%;
+            left: 8%;
+            transform: translateY(-50%);
+            max-width: 550px;
+            z-index: 3;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 45px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        }
 
-            }
+        .hero-content-glass h2 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 42px;
+            font-weight: 700;
+            line-height: 1.25;
+            margin-bottom: 15px;
+        }
+
+        .hero-content-glass h2 span {
+            color: #ffc107;
+            display: block;
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            margin-top: 5px;
+            letter-spacing: 1px;
+        }
+
+        .hero-content-glass p {
+            color: #e2ded5;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 35px;
+            font-weight: 300;
+        }
+
+        /* 2 NÚT BẤMI */
+        .hero-btn-group {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn-modern-equal {
+            flex: 1;
+            background: #3a070d;
+            color: #ffc107 !important;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-align: center;
+            text-decoration: none;
+            border: 1.5px solid #ffc107;
+            box-shadow: 0 4px 15px rgba(58, 7, 13, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-modern-equal:hover {
+            background: #a81c24;
+            color: #ffffff !important;
+            border-color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(168, 28, 36, 0.5);
+        }
+
+        .custom-carousel-controls {
+            position: absolute;
+            bottom: 30px;
+            right: 60px;
+            z-index: 10;
+            display: flex;
+            gap: 10px;
+        }
+
+        .custom-carousel-controls button {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .3s;
+        }
+
+        .custom-carousel-controls button:hover {
+            background: #ffc107;
+            color: #3a070d;
+        }
+
+        /* ================= 4 KHỐI  ================= */
+        .features-section-modern {
+            padding: 80px 0;
+            background: #fdfaf4; 
+        }
+
+        .feature-card-premium {
+            background: #ffffff;
+            padding: 40px 30px;
+            border-radius: 24px;
+            border: 1px solid #e1dbcd;
+            box-shadow: 0 8px 25px rgba(58, 7, 13, 0.02);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card-premium::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #ffc107, #a81c24);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .feature-card-premium:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 20px 45px rgba(58, 7, 13, 0.1);
+            border-color: #c5bba8;
+        }
+
+        .feature-card-premium:hover::before {
+            opacity: 1;
+        }
+
+        .icon-badge-box {
+            width: 70px;
+            height: 70px;
+            background: #f7f3eb;
+            border: 2px dashed #a81c24;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            margin-bottom: 25px;
+            transition: all 0.4s;
+        }
+
+        .feature-card-premium:hover .icon-badge-box {
+            background: #a81c24;
+            color: #ffffff !important;
+            border-style: solid;
+            transform: scale(1.1) rotate(15deg);
+        }
+
+        .feature-card-premium h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: #3a070d;
+            margin-bottom: 14px;
+        }
+
+        .feature-card-premium p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.6;
+            margin: 0;
+        }
+         /* ================= FOOTER MODERN ================= */
+        .footer-modern {
+            background: #11161b;
+            color: #a0a5ad;
+            padding: 80px 0 30px 0;
+            font-size: 14px;
+            border-top: 5px solid #3a070d;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cinzel', serif;
+            color: #ffc107;
+            font-size: 22px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand p {
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .footer-links-col h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-links-col h5::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #a81c24;
+        }
+
+        .footer-links-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links-col ul li a {
+            color: #a0a5ad;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .footer-links-col ul li a:hover {
+            color: #ffc107;
+            padding-left: 5px;
+        }
+
+        .footer-subscribe h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .subscribe-form-box {
+            display: flex;
+            background: rgba(255,255,255,0.05);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .subscribe-form-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding-left: 10px;
+            width: 100%;
+        }
+
+        .subscribe-form-box input:focus {
+            outline: none;
+        }
+
+        .subscribe-form-box button {
+            background: #a81c24;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .subscribe-form-box button:hover {
+            background: #ffc107;
+            color: #3a070d;
+        }
+
+        .footer-bottom {
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE  */
+        @media(max-width:991px) {
+            header { padding: 0 20px; }
+            .custom-navbar .navbar-nav { flex-direction: column; padding: 10px 0;}
+            .hero-section-modern { height: 500px; }
+            .hero-content-glass { left: 5%; right: 5%; max-width: 100%; padding: 30px; }
+            .hero-content-glass h2 { font-size: 32px; }
+            .custom-carousel-controls { display: none; }
+            .nav-item-mega:hover .mega-menu { display: none; }
+            .contact-info-map-box { margin-top: 30px; }
         }
     </style>
 </head>
 
 <body>
-    <!-- HEADER -->
+
+    <!-- 1. HEADER -->
     <header>
         <div class="logo">
             <img src="IMG/logo.png" alt="SVAH Logo">
-            <div>
+            <div class="logo-text">
                 <h1>SỬ VIỆT ANH HÙNG</h1>
                 <p>Khơi dậy niềm tự hào lịch sử dân tộc</p>
             </div>
         </div>
     </header>
-    <!-- MENU -->
-    <nav class="navbar navbar-expand-lg">
+
+    <!-- 2. NAVBAR -->
+    <nav class="navbar navbar-expand-lg custom-navbar">
         <div class="container">
-            <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
-                ☰
+            <button class="navbar-toggler border-0 text-white my-2" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span style="font-size: 20px; color: #ffc107;">☰ Menu Sử Việt</span>
             </button>
             <div class="collapse navbar-collapse" id="menu">
                 <ul class="navbar-nav">
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.html">
-                            Trang chủ
-                        </a>
+                    <li class="nav-item active">
+                        <a class="nav-link" href="index.html"><span class="nav-icon">🏠</span>Trang chủ</a>
                     </li>
-
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            Giới thiệu
-                        </a>
+                        <a class="nav-link" href="gioithieu.html"><span class="nav-icon">📋</span>Giới thiệu</a>
                     </li>
-
+                    <li class="nav-item nav-item-mega">
+                        <a class="nav-link" href="#"><span class="nav-icon">⏳</span>Thời Kỳ Lịch Sử <small>▾</small></a>
+                        <div class="mega-menu">
+                            <div class="mega-col">
+                                <h4>Thời dựng nước</h4>
+                                <ul>
+                                    <li><a href="#">Hồng Bàng & Văn Lang</a></li>
+                                    <li><a href="#">Nhà Thục & Âu Lạc</a></li>
+                                    <li><a href="#">Nam Việt hùng cứ</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <h4>Bắc thuộc</h4>
+                                <ul>
+                                    <li><a href="#">Hai Bà Trưng khởi nghĩa</a></li>
+                                    <li><a href="#">Bà Triệu ẩn danh</a></li>
+                                    <li><a href="#">Nước Vạn Xuân</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <h4>Phong kiến</h4>
+                                <ul>
+                                    <li><a href="#">Ngô Quyền đại phá quân Nam Hán</a></li>
+                                    <li><a href="#">Nhà Đinh - Lý - Trần - Lê rực rỡ</a></li>
+                                    <li><a href="#">Triều Tây Sơn hưng vong</a></li>
+                                </ul>
+                            </div>
+                            <div class="mega-col">
+                                <h4>Hiện đại</h4>
+                                <ul>
+                                    <li><a href="#">Kháng chiến chống Pháp</a></li>
+                                    <li><a href="#">Kháng chiến chống Mỹ</a></li>
+                                    <li><a href="#">Thời kỳ Đổi Mới</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#">
-                            Tôi và Web
-                        </a>
+                        <a class="nav-link" href="toivaweb.html"><span class="nav-icon">👤</span>Tôi và Web</a>
                     </li>
-
-
                     <li class="nav-item">
-                        <a class="nav-link" href="login.html">
-                            Đăng nhập
-                        </a>
+                        <a class="nav-link" href="login.html"><span class="nav-icon">🔑</span>Đăng nhập</a>
                     </li>
-
-
                     <li class="nav-item">
-                        <a class="nav-link" href="register.html">
-                            Đăng ký
-                        </a>
+                        <a class="nav-link" href="register.html"><span class="nav-icon">📝</span>Đăng ký</a>
                     </li>
-
+                    
+                    <li class="nav-item">
+                        <a class="nav-link" href="#lien-he"><span class="nav-icon">✉</span>Liên hệ / Góp ý</a>
+                    </li>
                 </ul>
-
             </div>
-
         </div>
-
     </nav>
-    <!-- BANNER -->
 
-    <div id="bannerSlider" class="carousel slide" data-bs-ride="carousel">
-
-        <div class="carousel-inner">
-
-        <div class="carousel-item active">
-                <img src="IMG/banner1.jpg">
+    <!-- 3. MAIN BANNER -->
+    <main class="hero-section-modern">
+        <div id="heroSlider" class="carousel slide hero-bg-slider" data-bs-ride="carousel" data-bs-interval="4000">
+            <div class="carousel-inner">
+                <div class="carousel-item active"><img src="IMG/123.png" alt="Sử Việt 1"></div>
+                <div class="carousel-item"><img src="IMG/cbd.jpg" alt="Sử Việt 2"></div>
+                <div class="carousel-item"><img src="IMG/bbg.png" alt="Sử Việt 3"></div>
+                <div class="carousel-item"><img src="IMG/mpp.jpg" alt="Sử Việt 4"></div>
             </div>
-
-            <div class="carousel-item">
-                <img src="IMG/banner2.jpg">
-            </div>
-
-            <div class="carousel-item">
-                <img src="IMG/banner3.jpg">
-            </div>
-
-
-            <div class="carousel-item">
-                <img src="IMG/banner4.jpg">
-            </div>
-
         </div>
-    </div>
-    <!-- 2 NÚT CHÍNH -->
-    <section class="explore">
-        <h2>Khám phá Sử Việt Anh Hùng</h2>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content-glass">
+            <h2>Hào Khí Ngàn Năm <span>Sử Việt Anh Hùng</span></h2>
+            <p>Nơi dòng chảy thời gian tái hiện trọn vẹn những chiến công hiển hách, những vị trung thần nghĩa sĩ đã dùng xương máu giữ vững bờ cõi giang sơn Việt Nam.</p>
+            
+            <div class="hero-btn-group">
+                <a href="main.html" class="btn-modern-equal">⚔ Khám Phá Anh Hùng</a>
+                <a href="book.html" class="btn-modern-equal">📖 Vào Góc Sách</a>
+            </div>
+        </div>
+
+        <div class="custom-carousel-controls">
+            <button type="button" data-bs-target="#heroSlider" data-bs-slide="prev">◀</button>
+            <button type="button" data-bs-target="#heroSlider" data-bs-slide="next">▶</button>
+        </div>
+    </main>
+
+    <!-- 4. KHỐI ĐẶC ĐIỂM -->
+    <section class="features-section-modern">
         <div class="container">
             <div class="row g-4">
-                <div class="col-md-6">
-                    <a href="anhhung.html" class="explore-card">
-                        <span>⚔</span>
-                        <h3>Anh Hùng Việt Nam</h3>
-                    </a>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card-premium">
+                        <div class="icon-badge-box text-danger">🛡</div>
+                        <h4>Tư Liệu Xác Thực</h4>
+                        <p>Hệ thống thông tin được chọn lọc khắt khe, tham chiếu chặt chẽ theo các nguồn chính sử Việt Nam.</p>
+                    </div>
                 </div>
-                <div class="col-md-6">
-                    <a href="book.html" class="explore-card">
-                        <span>📖</span>
-                        <h3>Góc Sách Lịch Sử</h3>
-                    </a>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card-premium">
+                        <div class="icon-badge-box text-danger">🎨</div>
+                        <h4>Giao Diện Trực Quan</h4>
+                        <p>Trải nghiệm hình ảnh số hóa sắc nét kết hợp phong vị mộc mạc, đậm hơi thở sử thi truyền thống.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card-premium">
+                        <div class="icon-badge-box text-danger">📜</div>
+                        <h4>Kho Sách Sử Ký</h4>
+                        <p>Điểm hẹn của những bộ đại việt sử ký, truyện ký hào hùng tái hiện chân thực vận mệnh quốc gia.</p>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <div class="feature-card-premium">
+                        <div class="icon-badge-box text-danger">🔥</div>
+                        <h4>Lan Tỏa Niềm Tin</h4>
+                        <p>Gắn kết lòng yêu nước của thế hệ trẻ hôm nay, gìn giữ nguyên vẹn hồn thiêng sông núi cha ông.</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <footer>
-        © 2026 SỬ VIỆT ANH HÙNG
+
+
+    <!-- 6. FOOTER -->
+    <footer class="footer-modern">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-12 footer-brand">
+                    <h3>SỬ VIỆT ANH HÙNG</h3>
+                    <p class="pe-lg-4 text-secondary">Nền tảng số hóa dữ liệu lịch sử nước nhà, cầu nối thế hệ trẻ khám phá cội nguồn ngàn năm văn hiến bất khuất.</p>
+                </div>
+
+                <div class="col-lg-3 col-md-4 footer-links-col">
+                    <h5>Hệ Thống Triều Đại</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="#">Thời Kỳ Dựng Nước Văn Lang</a></li>
+                        <li><a href="#">Kỷ Nguyên Độc Lập Phong Kiến</a></li>
+                        <li><a href="#">Lịch Sử Cận Đại & Hiện Đại</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-2 col-md-4 footer-links-col">
+                    <h5>Liên kết nhanh</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html">Trang chủ</a></li>
+                        <li><a href="toivaweb.html">Tôi và Web</a></li>
+                        <li><a href="toivaweb.html">Giới thiệu</a></li>
+
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <div class="footer-subscribe">
+                        <h5>Đăng Ký Nhận Bài Viết</h5>
+                        <div class="subscribe-form-box">
+                            <input type="email" placeholder="Email của bạn...">
+                            <button type="button">Gửi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom text-center text-secondary">
+                © 2026 Sử Việt Anh Hùng | Bảo lưu mọi quyền bản quyền tư liệu số.
+            </div>
+        </div>
     </footer>
+
+    <!-- BOOTSTRAP SCRIPT -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 

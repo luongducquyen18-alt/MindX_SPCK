@@ -56,7 +56,7 @@ loginBtn.addEventListener("click", function () {
 
         alert("Đăng nhập thành công!");
 
-        window.location.href = "main.html";
+        window.location.href = "index.html";
 
     } else {
 
