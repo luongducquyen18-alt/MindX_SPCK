@@ -1,311 +1,455 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 
 <head>
     <meta charset="UTF-8">
-    <title>Triệu Đà</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triệu Đà - Sử Việt Anh Hùng</title>
 
     <!-- BOOTSTRAP CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
+    
     <!-- BOOTSTRAP ICON -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- GOOGLE FONT -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500&display=swap"
-        rel="stylesheet">
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
-        html,
-        body {
+        * {
             margin: 0;
             padding: 0;
-            background: #dedbd2;
+            box-sizing: border-box;
+        }
+
+        body {
             font-family: 'Poppins', sans-serif;
+            background: #f4f1ea; /* Tông nền giấy cổ đồng bộ */
+            color: #2b2b2b;
+            overflow-x: hidden;
         }
 
-        /* ===== HEADER ===== */
+        /* ================= HEADER ĐỒNG BỘ INDEX ================= */
         header {
-            background: #111;
-            padding: 30px 0;
+            height: 90px; 
+            background: #11161b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            border-bottom: 2px solid #3a070d;
         }
 
-        .hero-title {
-            font-family: 'Playfair Display';
-            font-size: 44px;
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.4));
+        }
+
+        .logo-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
             font-weight: 700;
-            color: #d4af37;
+            color: #ffc107;
+            margin: 0;
             letter-spacing: 1px;
         }
 
-        .hero-sub {
-            font-size: 22px;
-            color: #ffc107;
-            margin-top: 8px;
+        .logo-text p {
+            font-family: 'Playfair Display', serif;
+            color: #b0b5bc;
+            font-size: 12px;
+            margin: 0;
+            font-style: italic;
         }
 
-        /* ===== CONTENT ===== */
+        /* Nút quay lại trang Anh Hùng */
+        .btn-back {
+            background: #3a070d;
+            color: #ffc107 !important;
+            border: 1.5px solid #ffc107;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            background: #a81c24;
+            color: #ffffff !important;
+            border-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* ================= CẤU TRÚC NỘI DUNG CHÍNH (THIẾT KẾ MỚI) ================= */
         .content-section {
-            padding: 80px 0;
+            padding: 60px 0;
+        }
+
+        .intro-banner-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .intro-banner-title h2 {
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-size: 38px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .intro-banner-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: #a81c24;
         }
 
         .content-section img {
             width: 100%;
             border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s ease;
+        }
+
+        .content-section img:hover {
+            transform: scale(1.02);
         }
 
         .text-box {
             background: #ffffff;
-            padding: 45px;
+            padding: 40px;
             border-radius: 18px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+            border: 1px solid #e1dbcd;
+            box-shadow: 0 8px 25px rgba(58, 7, 13, 0.03);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .section-title {
-            font-family: 'Playfair Display';
-            color: #111;
-            font-size: 30px;
-            margin-bottom: 25px;
-            border-left: 6px solid #d4af37;
-            padding-left: 18px;
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-left: 6px solid #a81c24;
+            padding-left: 15px;
         }
 
         .info-list i {
-            color: #d4af37;
+            color: #a81c24;
             margin-right: 10px;
         }
 
-        /* ===== FOOTER ===== */
-        footer {
-            background: #1f2428;
-        }
-
-        .footer-title {
-            font-family: 'Playfair Display';
-            color: #d4af37;
+        p {
+            line-height: 1.8;
+            font-size: 15px;
+            color: #444;
+            text-align: justify;
             margin-bottom: 15px;
         }
 
-        footer a:hover {
-            color: #ffc107 !important;
+        /* ================= FOOTER ĐỒNG BỘ INDEX ================= */
+        .footer-modern {
+            background: #11161b;
+            color: #a0a5ad;
+            padding: 80px 0 30px 0;
+            font-size: 14px;
+            border-top: 5px solid #3a070d;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cinzel', serif;
+            color: #ffc107;
+            font-size: 22px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand p {
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .footer-links-col h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-links-col h5::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #a81c24;
+        }
+
+        .footer-links-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links-col ul li a {
+            color: #a0a5ad;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .footer-links-col ul li a:hover {
+            color: #ffc107;
+            padding-left: 5px;
+        }
+
+        .footer-subscribe h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .subscribe-form-box {
+            display: flex;
+            background: rgba(255,255,255,0.05);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .subscribe-form-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding-left: 10px;
+            width: 100%;
+        }
+
+        .subscribe-form-box input:focus {
+            outline: none;
+        }
+
+        .subscribe-form-box button {
+            background: #a81c24;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .subscribe-form-box button:hover {
+            background: #ffc107;
+            color: #3a070d;
+        }
+
+        .footer-bottom {
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 13px;
+        }
+
+        @media(max-width:991px) {
+            header { padding: 0 20px; }
+            .content-section { padding: 40px 0; }
+            .content-section img { margin-bottom: 20px; }
+            .intro-banner-title h2 { font-size: 28px; }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- ================= HEADER ================= -->
+    <!-- 1. HEADER CHUẨN (Có nút quay lại trang Anh Hùng - main.html) -->
     <header>
-        <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
-            <img src="../IMG/logo.png" style="height:110px">
-
-            <div class="text-center flex-grow-1">
-                <div class="hero-title">TRIỆU ĐÀ</div>
-                <div class="hero-sub">Vua Nam Việt – Nhân vật gây tranh luận trong lịch sử Việt Nam</div>
+        <div class="logo">
+            <img src="../IMG/logo.png" alt="SVAH Logo">
+            <div class="logo-text">
+                <h1>SỬ VIỆT ANH HÙNG</h1>
+                <p>Khơi dậy niềm tự hào lịch sử dân tộc</p>
             </div>
-
-            <a href="../main.html" class="btn btn-outline-light">
-                ← Trang trước
+        </div>
+        <div>
+            <a href="../main.html" class="btn-back">
+                <i class="bi bi-arrow-left"></i> Trở Về Danh Sách
             </a>
         </div>
     </header>
 
-    <!-- ================= CONTENT ================= -->
+    <!-- 2. NỘI DUNG CHI TIẾT (Bố cục xen kẽ hình ảnh và chữ cân đối) -->
     <section class="content-section">
         <div class="container">
+            
+            <div class="intro-banner-title">
+                <h2>TRIỆU ĐÀ - VUA NAM VIỆT</h2>
+            </div>
 
-            <div class="row g-5 align-items-start">
-
-                <!-- ===== ẢNH ===== -->
-                <div class="col-lg-5">
-
-                    <img src="../IMG/TD.jpg" class="img-fluid mb-4" alt="Triệu Đà">
-
-                    <img src="../IMG/namviet.webp" class="img-fluid" alt="Nước Nam Việt">
-
-                    <img src="../IMG/tctd.jpg" class="img-fluid" alt="Nước Nam Việt">
-
-                    <img src="../IMG/Trieu-Da.jpg" class="img-fluid" alt="Nước Nam Việt">
-
-                </div>
-
-                <!-- ===== NỘI DUNG ===== -->
-                <div class="col-lg-7">
+            <!-- PHẦN 1 & ẢNH CHÂN DUNG -->
+            <div class="row g-4 mb-5 align-items-center">
+                <div class="col-lg-6">
                     <div class="text-box">
-
                         <div class="section-title">
                             <i class="bi bi-book-half"></i> 1. Thân thế & xuất thân
                         </div>
-
                         <p>
-                            Triệu Đà (chữ Hán: 趙佗), sinh khoảng năm 240 TCN,
-                            là một viên tướng nhà Tần được cử xuống cai quản vùng Lĩnh Nam
-                            sau khi nhà Tần chinh phục các bộ tộc phương Nam.
+                            Triệu Đà (chữ Hán: 趙佗), sinh khoảng năm 240 TCN, là một viên tướng nhà Tần được cử xuống cai quản vùng Lĩnh Nam sau khi nhà Tần chinh phục các bộ tộc phương Nam[cite: 8].
                         </p>
-
-                        <p>
-                            Khi nhà Tần sụp đổ, ông tự lập làm vua,
-                            thành lập nước <strong>Nam Việt</strong> vào năm 207 TCN,
-                            đóng đô tại Phiên Ngung (nay thuộc Quảng Châu, Trung Quốc).
+                        <p class="mb-0">
+                            Khi nhà Tần sụp đổ, ông tự lập làm vua, thành lập nước <strong>Nam Việt</strong> vào năm 207 TCN, đóng đô tại Phiên Ngung (nay thuộc Quảng Châu, Trung Quốc)[cite: 8]. Lãnh thổ Nam Việt bao gồm Quảng Đông, Quảng Tây và một phần Bắc Bộ Việt Nam ngày nay[cite: 8].
                         </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="../IMG/TD.jpg" class="img-fluid" alt="Triệu Đà">
+                </div>
+            </div>
 
-                        <p>
-                            Lãnh thổ Nam Việt bao gồm Quảng Đông, Quảng Tây
-                            và một phần Bắc Bộ Việt Nam ngày nay.
-                        </p>
-
-                        <hr>
-
+            <!-- PHẦN 2 & ẢNH BẢN ĐỒ NAM VIỆT -->
+            <div class="row g-4 mb-5 align-items-center flex-column-reverse flex-lg-row">
+                <div class="col-lg-6">
+                    <img src="../IMG/namviet.webp" class="img-fluid" alt="Nước Nam Việt">
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-box">
                         <div class="section-title">
                             <i class="bi bi-flag-fill"></i> 2. Thành lập nước Nam Việt
                         </div>
-
                         <p>
-                            Sau khi nhà Tần diệt vong, Trung Hoa rơi vào loạn lạc.
-                            Triệu Đà nhân cơ hội tách khỏi chính quyền trung ương,
-                            xưng Nam Việt Vương và xây dựng một quốc gia độc lập tương đối.
+                            Sau khi nhà Tần diệt vong, Trung Hoa rơi vào cảnh loạn lạc. Triệu Đà nhân cơ hội tách khỏi chính quyền trung ương, xưng Nam Việt Vương và tự xây dựng một quốc gia độc lập tương đối[cite: 8].
                         </p>
-
-                        <p>
-                            Ông thực hiện chính sách dung hòa:
-                            vừa sử dụng bộ máy cai trị kiểu Hoa Hạ,
-                            vừa kết hợp phong tục bản địa của người Bách Việt.
+                        <p class="mb-0">
+                            Ông thực hiện chính sách "Hòa tập bách Việt" rất khôn khéo: vừa áp dụng bộ máy cai trị kiểu Hoa Hạ, vừa kết hợp hài hòa các phong tục bản địa của người Bách Việt để duy trì sự ổn định bền vững trước sức ép từ nhà Hán[cite: 8].
                         </p>
+                    </div>
+                </div>
+            </div>
 
-                        <p>
-                            Chính sách này giúp Nam Việt tồn tại và phát triển
-                            trong một thời gian dài trước sức ép của nhà Hán.
-                        </p>
-
-                        <hr>
-
+            <!-- PHẦN 3 & ẢNH TRANH MINH HỌA QUAN HỆ ÁU LẠC -->
+            <div class="row g-4 mb-5 align-items-center">
+                <div class="col-lg-6">
+                    <div class="text-box">
                         <div class="section-title">
                             <i class="bi bi-shield-fill"></i> 3. Quan hệ với Âu Lạc
                         </div>
-
                         <p>
-                            Triệu Đà từng hai lần tấn công Âu Lạc dưới thời An Dương Vương.
-                            Lần đầu thất bại do nỏ thần Cổ Loa.
+                            Triệu Đà từng hai lần xua quân tấn công Âu Lạc dưới thời An Dương Vương[cite: 8]. Lần đầu tiên, ông bị đẩy lui và thất bại nặng nề trước uy lực của nỏ thần thành Cổ Loa[cite: 8].
                         </p>
-
-                        <p>
-                            Sau đó, ông dùng mưu kế chính trị,
-                            cho con trai là Trọng Thủy cầu hôn công chúa Mỵ Châu.
-                            Nhờ đó nắm được bí mật quân sự,
-                            cuối cùng đánh bại Âu Lạc và sáp nhập vào Nam Việt.
+                        <p class="mb-0">
+                            Về sau, ông dùng mưu kế chính trị cho con trai là Trọng Thủy sang cầu hôn công chúa Mỵ Châu hòng làm nội gián[cite: 8]. Khi nắm được toàn bộ bí mật phòng thủ, Triệu Đà bất ngờ đánh úp, thôn tính Âu Lạc và mở đầu thời kỳ Bắc thuộc đầu tiên trong sử Việt[cite: 8].
                         </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="../IMG/tctd.jpg" class="img-fluid" alt="Tranh minh họa Triệu Đà và Âu Lạc">
+                </div>
+            </div>
 
-                        <p>
-                            Sự kiện này mở đầu thời kỳ Bắc thuộc đầu tiên
-                            trong lịch sử Việt Nam cổ đại.
-                        </p>
-
-                        <hr>
-
+            <!-- PHẦN 4 & 5 (TỔNG KẾT & Ý NGHĨA) -->
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="text-box">
                         <div class="section-title">
                             <i class="bi bi-exclamation-circle-fill"></i> 4. Nhân vật gây tranh luận
                         </div>
-
                         <p>
-                            Trong sử Việt, Triệu Đà là nhân vật gây nhiều tranh cãi.
-                            Một số quan điểm xem ông là kẻ xâm lược,
-                            mở đầu thời kỳ bị phương Bắc thống trị.
+                            Trong sử học Việt Nam, Triệu Đà là một nhân vật lịch sử vô cùng đặc biệt và gây nhiều luồng quan điểm tranh cãi trái chiều[cite: 8]. Một số nhà sử học coi ông là kẻ xâm lược ngoại bang, người đã mở đầu thời kỳ đen tối bị phương Bắc đô hộ[cite: 8].
                         </p>
-
-                        <p>
-                            Tuy nhiên, cũng có quan điểm cho rằng
-                            ông đã xây dựng một nhà nước dung hợp văn hóa,
-                            có tính độc lập tương đối với nhà Hán.
+                        <p class="mb-0">
+                            Ngược lại, các sử gia phong kiến xưa như Lê Văn Hưu, Ngô Sĩ Liên lại từng coi nhà Triệu là một triều đại chính thống, ghi nhận công lao của ông trong việc xây dựng quốc gia độc lập, ngang hàng trị nước với nhà Hán phương Bắc[cite: 8].
                         </p>
-
-                        <p>
-                            Dù đánh giá thế nào, Triệu Đà vẫn là một nhân vật quan trọng,
-                            ảnh hưởng trực tiếp đến tiến trình lịch sử Việt Nam giai đoạn đầu.
-                        </p>
-
-                        <hr>
-
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-box">
                         <div class="section-title">
                             <i class="bi bi-star-fill"></i> 5. Ý nghĩa lịch sử
                         </div>
-
-                        <ul class="info-list list-unstyled">
-                            <li><i class="bi bi-check-circle-fill"></i> Thành lập nhà nước Nam Việt sau khi nhà Tần sụp
-                                đổ.</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Sáp nhập Âu Lạc, thay đổi cục diện lịch sử khu
-                                vực.</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Mở đầu thời kỳ Bắc thuộc.</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Là nhân vật gây tranh luận trong sử học Việt
-                                Nam.</li>
+                        <ul class="info-list list-unstyled mb-3">
+                            <li class="mb-2"><i class="bi bi-check-circle-fill"></i> Thành lập nhà nước Nam Việt rộng lớn sau khi nhà Tần sụp đổ[cite: 8].</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill"></i> Sáp nhập Âu Lạc, làm thay đổi sâu sắc cục diện lịch sử khu vực[cite: 8].</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill"></i> Đánh dấu điểm khởi đầu cho thời kỳ Bắc thuộc đầy thăng trầm[cite: 8].</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill"></i> Để lại những bài học đắt giá về mưu lược chính trị quân sự[cite: 8].</li>
                         </ul>
-
-                        <p>
-                            Triệu Đà mất khoảng năm 137 TCN,
-                            thọ hơn 100 tuổi theo sử liệu Trung Hoa ghi lại.
-                            Sau ông, Nam Việt dần suy yếu và bị nhà Hán thôn tính.
+                        <p class="mb-0">
+                            Triệu Đà mất khoảng năm 137 TCN, hưởng thọ trên 100 tuổi theo sử liệu cổ[cite: 8]. Sau khi ông qua đời, nhà Triệu suy yếu dần và đất nước cuối cùng bị nhà Tây Hán thôn tính hoàn toàn[cite: 8].
                         </p>
-
                     </div>
                 </div>
-
             </div>
 
         </div>
     </section>
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="text-light pt-5">
+    <!-- 3. FOOTER ĐỒNG BỘ INDEX -->
+    <footer class="footer-modern">
         <div class="container">
-            <div class="row g-4">
-
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="footer-title">DÂN TA PHẢI BIẾT SỬ TA</h5>
-                    <p class="text-secondary">
-                        Website tái hiện lịch sử Việt Nam qua từng thời kỳ,
-                        tôn vinh những nhân vật và biến cố làm thay đổi vận mệnh dân tộc.
-                    </p>
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-12 footer-brand">
+                    <h3>SỬ VIỆT ANH HÙNG</h3>
+                    <p class="pe-lg-4 text-secondary">Nền tảng số hóa dữ liệu lịch sử nước nhà, cầu nối thế hệ trẻ khám phá cội nguồn ngàn năm văn hiến bất khuất.</p>
                 </div>
 
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="footer-title">LIÊN HỆ</h5>
-                    <ul class="list-unstyled text-secondary">
-                        <li><i class="bi bi-geo-alt-fill"></i> Việt Nam</li>
-                        <li><i class="bi bi-envelope-fill"></i> contact@dantaphaibietsuta.vn</li>
-                        <li><i class="bi bi-telephone-fill"></i> 0793 200 222</li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="footer-title">THỜI KỲ</h5>
+                <div class="col-lg-3 col-md-4 footer-links-col">
+                    <h5>Hệ Thống Triều Đại</h5>
                     <ul class="list-unstyled">
-                        <li><a href="#" class="text-secondary text-decoration-none">Thời dựng nước</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Bắc thuộc</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Phong kiến</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Hiện đại</a></li>
+                        <li><a href="#">Thời Kỳ Dựng Nước Văn Lang</a></li>
+                        <li><a href="#">Kỷ Nguyên Độc Lập Phong Kiến</a></li>
+                        <li><a href="#">Lịch Sử Cận Đại & Hiện Đại</a></li>
                     </ul>
                 </div>
 
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="footer-title">NHẬN TIN</h5>
-                    <div class="input-group">
-                        <input type="email" class="form-control" placeholder="Email của bạn">
-                        <button class="btn btn-warning fw-bold">GỬI</button>
+                <div class="col-lg-2 col-md-4 footer-links-col">
+                    <h5>Liên kết nhanh</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="../index.html">Trang chủ</a></li>
+                        <li><a href="../toivaweb.html">Tôi và Web</a></li>
+                        <li><a href="../toivaweb.html">Giới thiệu</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <div class="footer-subscribe">
+                        <h5>Đăng Ký Nhận Bài Viết</h5>
+                        <div class="subscribe-form-box">
+                            <input type="email" placeholder="Email của bạn...">
+                            <button type="button">Gửi</button>
+                        </div>
                     </div>
                 </div>
-
             </div>
 
-            <hr class="border-secondary my-4">
-
-            <div class="text-center text-secondary pb-3">
-                © 2026 Dân ta phải biết sử ta | Lịch sử Việt Nam
+            <div class="footer-bottom text-center text-secondary">
+                © 2026 Sử Việt Anh Hùng | Bảo lưu mọi quyền bản quyền tư liệu số.
             </div>
         </div>
     </footer>
 
+    <!-- BOOTSTRAP SCRIPT -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 

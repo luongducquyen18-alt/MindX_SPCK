@@ -1,241 +1,451 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 
 <head>
     <meta charset="UTF-8">
-    <title>Hai Bà Trưng</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hai Bà Trưng - Sử Việt Anh Hùng</title>
 
     <!-- BOOTSTRAP CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
+    
     <!-- BOOTSTRAP ICON -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- GOOGLE FONT -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500&display=swap"
-        rel="stylesheet">
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
-        html,
-        body {
+        * {
             margin: 0;
             padding: 0;
-            background: #dedbd2;
+            box-sizing: border-box;
+        }
+
+        body {
             font-family: 'Poppins', sans-serif;
+            background: #f4f1ea; /* Tông nền giấy cổ đồng bộ */
+            color: #2b2b2b;
+            overflow-x: hidden;
         }
 
-        /* ===== HEADER ===== */
+        /* ================= HEADER ĐỒNG BỘ INDEX ================= */
         header {
-            background: #111;
-            padding: 30px 0;
+            height: 90px; 
+            background: #11161b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            border-bottom: 2px solid #3a070d;
         }
 
-        .hero-title {
-            font-family: 'Playfair Display';
-            font-size: 44px;
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.4));
+        }
+
+        .logo-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
             font-weight: 700;
-            color: #d4af37;
+            color: #ffc107;
+            margin: 0;
             letter-spacing: 1px;
         }
 
-        .hero-sub {
-            font-size: 22px;
-            color: #ffc107;
-            margin-top: 8px;
+        .logo-text p {
+            font-family: 'Playfair Display', serif;
+            color: #b0b5bc;
+            font-size: 12px;
+            margin: 0;
+            font-style: italic;
         }
 
-        /* ===== CONTENT ===== */
+        /* Nút quay lại trang Anh Hùng */
+        .btn-back {
+            background: #3a070d;
+            color: #ffc107 !important;
+            border: 1.5px solid #ffc107;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            background: #a81c24;
+            color: #ffffff !important;
+            border-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* ================= CẤU TRÚC NỘI DUNG CHÍNH (THIẾT KẾ XEN KẼ) ================= */
         .content-section {
-            padding: 80px 0;
+            padding: 60px 0;
+        }
+
+        .intro-banner-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .intro-banner-title h2 {
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-size: 38px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .intro-banner-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: #a81c24;
         }
 
         .content-section img {
             width: 100%;
             border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s ease;
+        }
+
+        .content-section img:hover {
+            transform: scale(1.02);
         }
 
         .text-box {
             background: #ffffff;
-            padding: 45px;
+            padding: 40px;
             border-radius: 18px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+            border: 1px solid #e1dbcd;
+            box-shadow: 0 8px 25px rgba(58, 7, 13, 0.03);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .section-title {
-            font-family: 'Playfair Display';
-            color: #111;
-            font-size: 30px;
-            margin-bottom: 25px;
-            border-left: 6px solid #d4af37;
-            padding-left: 18px;
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-left: 6px solid #a81c24;
+            padding-left: 15px;
         }
 
         .info-list i {
-            color: #d4af37;
+            color: #a81c24;
             margin-right: 10px;
         }
 
-        /* ===== FOOTER ===== */
-        footer {
-            background: #1f2428;
-        }
-
-        .footer-title {
-            font-family: 'Playfair Display';
-            color: #d4af37;
+        p {
+            line-height: 1.8;
+            font-size: 15px;
+            color: #444;
+            text-align: justify;
             margin-bottom: 15px;
         }
 
-        footer a:hover {
-            color: #ffc107 !important;
+        /* ================= FOOTER ĐỒNG BỘ INDEX ================= */
+        .footer-modern {
+            background: #11161b;
+            color: #a0a5ad;
+            padding: 80px 0 30px 0;
+            font-size: 14px;
+            border-top: 5px solid #3a070d;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cinzel', serif;
+            color: #ffc107;
+            font-size: 22px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand p {
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .footer-links-col h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-links-col h5::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #a81c24;
+        }
+
+        .footer-links-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links-col ul li a {
+            color: #a0a5ad;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .footer-links-col ul li a:hover {
+            color: #ffc107;
+            padding-left: 5px;
+        }
+
+        .footer-subscribe h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .subscribe-form-box {
+            display: flex;
+            background: rgba(255,255,255,0.05);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .subscribe-form-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding-left: 10px;
+            width: 100%;
+        }
+
+        .subscribe-form-box input:focus {
+            outline: none;
+        }
+
+        .subscribe-form-box button {
+            background: #a81c24;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .subscribe-form-box button:hover {
+            background: #ffc107;
+            color: #3a070d;
+        }
+
+        .footer-bottom {
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 13px;
+        }
+
+        @media(max-width:991px) {
+            header { padding: 0 20px; }
+            .content-section { padding: 40px 0; }
+            .content-section img { margin-bottom: 20px; }
+            .intro-banner-title h2 { font-size: 28px; }
         }
     </style>
 </head>
 
 <body>
 
-    <!-- ================= HEADER ================= -->
+    <!-- 1. HEADER CHUẨN (Có nút quay lại trang Anh Hùng - main.html) -->
     <header>
-        <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
-            <img src="../IMG/logo.png" style="height:110px">
-
-            <div class="text-center flex-grow-1">
-                <div class="hero-title">HAI BÀ TRƯNG</div>
-                <div class="hero-sub">Hai vị nữ vương đầu tiên của dân tộc Việt Nam (40–43)</div>
+        <div class="logo">
+            <img src="../IMG/logo.png" alt="SVAH Logo">
+            <div class="logo-text">
+                <h1>SỬ VIỆT ANH HÙNG</h1>
+                <p>Khơi dậy niềm tự hào lịch sử dân tộc</p>
             </div>
-
-            <a href="../main.html" class="btn btn-outline-light">
-                ← Trang trước
+        </div>
+        <div>
+            <a href="../main.html" class="btn-back">
+                <i class="bi bi-arrow-left"></i> Trở Về Danh Sách
             </a>
         </div>
     </header>
 
-    <!-- ================= CONTENT ================= -->
+    <!-- 2. NỘI DUNG CHI TIẾT (Bố cục xen kẽ hình ảnh và chữ cân đối) -->
     <section class="content-section">
         <div class="container">
+            
+            <div class="intro-banner-title">
+                <h2>HAI BÀ TRƯNG</h2>
+            </div>
 
-            <div class="row g-5 align-items-start">
-
-                <!-- ===== ẢNH ===== -->
-                <div class="col-lg-5">
-
-                    <img src="../IMG/HBT.jpg" class="img-fluid mb-4" alt="An Dương Vương">
-
-                    <img src="../IMG/khoi-nghia-hai-ba-trung.png" class="img-fluid" alt="Thành Cổ Loa">
-
-                    <img src="../IMG/unnamed.jpg" class="img-fluid" alt="Thành Cổ Loa">
-                </div>
-
-                <!-- ===== NỘI DUNG ===== -->
-
-                <div class="col-lg-7">
+            <!-- PHẦN 1 & ẢNH CHÂN DUNG -->
+            <div class="row g-4 mb-5 align-items-center">
+                <div class="col-lg-6">
                     <div class="text-box">
-
-                        <div class="section-title"><i class="bi bi-book-half"></i> Thân thế & hoàn cảnh lịch sử</div>
+                        <div class="section-title">
+                            <i class="bi bi-book-half"></i> 1. Thân thế & hoàn cảnh lịch sử
+                        </div>
                         <p>
-                            Hai Bà Trưng gồm Trưng Trắc và Trưng Nhị, quê ở Mê Linh (Vĩnh Phúc ngày nay).
-                            Vào đầu thế kỷ I, đất nước ta đang chịu sự đô hộ hà khắc của nhà Đông Hán.
-                            Thái thú Tô Định thi hành chính sách bóc lột nặng nề, đàn áp các hào trưởng địa phương.
-                            Chồng của Trưng Trắc là Thi Sách bị giết hại vì chống đối.
-                            Biến cố này đã thổi bùng ngọn lửa khởi nghĩa.
+                            Hai Bà Trưng gồm Trưng Trắc và Trưng Nhị, quê ở Mê Linh (Vĩnh Phúc ngày nay)[cite: 6]. Vào đầu thế kỷ I, đất nước ta đang chịu sự đô hộ vô cùng hà khắc và tàn bạo của nhà Đông Hán phương Bắc[cite: 6].
                         </p>
-
-                        <hr>
-
-                        <div class="section-title"><i class="bi bi-fire"></i> Cuộc khởi nghĩa năm 40</div>
-                        <p>
-                            Mùa xuân năm 40, Hai Bà phất cờ khởi nghĩa tại Hát Môn.
-                            Nghĩa quân nhanh chóng nhận được sự hưởng ứng khắp nơi.
-                            Chỉ trong thời gian ngắn, 65 thành trì được giải phóng.
-                            Tô Định phải bỏ chạy về nước.
+                        <p class="mb-0">
+                            Thái thú Tô Định lúc bấy giờ nổi tiếng tham lam, tàn bạo, liên tục thi hành chính sách bóc lột nặng nề và điên cuồng đàn áp các hào trưởng địa phương[cite: 6]. Khi chồng của Trưng Trắc là Thi Sách dũng cảm đứng lên chống đối, ông đã bị giết hại dã man[cite: 6]. Biến cố đau thương này đã chính thức thổi bùng ngọn lửa căm hờn, khởi đầu cho cuộc khởi nghĩa oanh liệt[cite: 6].
                         </p>
-                        <p>
-                            Trưng Trắc lên ngôi vua, đóng đô tại Mê Linh,
-                            đánh dấu lần đầu tiên sau hơn 200 năm Bắc thuộc,
-                            người Việt giành lại quyền tự chủ.
-                        </p>
-
-                        <hr>
-
-                        <div class="section-title"><i class="bi bi-shield-fill"></i> Kháng chiến chống Mã Viện</div>
-                        <p>
-                            Năm 42, nhà Hán cử Mã Viện mang đại quân sang xâm lược.
-                            Do tương quan lực lượng chênh lệch và thiếu kinh nghiệm lâu dài,
-                            cuộc khởi nghĩa thất bại năm 43.
-                            Hai Bà Trưng tuẫn tiết trên sông Hát.
-                        </p>
-
-                        <hr>
-
-                        <div class="section-title"><i class="bi bi-star-fill"></i> Ý nghĩa lịch sử</div>
-                        <ul class="info-list list-unstyled">
-                            <li><i class="bi bi-check-circle-fill"></i> Cuộc khởi nghĩa chống Bắc thuộc đầu tiên.</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Khẳng định vai trò người phụ nữ trong lịch sử.
-                            </li>
-                            <li><i class="bi bi-check-circle-fill"></i> Biểu tượng tinh thần quật cường dân tộc.</li>
-                            <li><i class="bi bi-check-circle-fill"></i> Truyền cảm hứng cho các cuộc khởi nghĩa sau này.
-                            </li>
-                        </ul>
-
                     </div>
                 </div>
-
+                <div class="col-lg-6">
+                    <img src="../IMG/HBT.jpg" class="img-fluid" alt="Hai Bà Trưng cưỡi voi">
+                </div>
             </div>
+
+            <!-- PHẦN 2 & ẢNH KHỞI NGHĨA -->
+            <div class="row g-4 mb-5 align-items-center flex-column-reverse flex-lg-row">
+                <div class="col-lg-6">
+                    <img src="../IMG/khoi-nghia-hai-ba-trung.png" class="img-fluid" alt="Khởi nghĩa Hai Bà Trưng">
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-box">
+                        <div class="section-title">
+                            <i class="bi bi-fire"></i> 2. Cuộc khởi nghĩa năm 40
+                        </div>
+                        <p>
+                            Mùa xuân năm 40, Hai Bà phất cờ khởi nghĩa tại Hát Môn[cite: 6]. Tiếng trống đồng vang lên, nghĩa quân nhanh chóng nhận được sự đồng lòng hưởng ứng nhiệt liệt của nhân dân khắp nơi[cite: 6].
+                        </p>
+                        <p class="mb-0">
+                            Chỉ trong một thời gian ngắn, 65 thành trì lần lượt được giải phóng hoàn toàn, buộc thái thú Tô Định phải cắt tóc cạo râu chạy trốn về nước[cite: 6]. Trưng Trắc được tôn lên ngôi vua, đóng đô tại Mê Linh, đánh dấu lần đầu tiên sau hơn 200 năm Bắc thuộc, người Việt giành lại quyền tự chủ hoàn toàn[cite: 6].
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHẦN 3 & ẢNH KHÁNG CHIẾN -->
+            <div class="row g-4 mb-5 align-items-center">
+                <div class="col-lg-6">
+                    <div class="text-box">
+                        <div class="section-title">
+                            <i class="bi bi-shield-fill"></i> 3. Kháng chiến chống Mã Viện
+                        </div>
+                        <p>
+                            Năm 42, nhà Hán vô cùng tức giận, cử danh tướng Mã Viện chỉ huy đại quân hùng hậu sang xâm lược nước ta một lần nữa[cite: 6].
+                        </p>
+                        <p class="mb-0">
+                            Trước thế lực quân thù cực kỳ chênh lệch và nghĩa quân chưa có nhiều kinh nghiệm trận mạc lâu dài, cuộc kháng chiến anh dũng cuối cùng đã thất bại vào năm 43[cite: 6]. Để bảo toàn khí tiết dũng liệt, quyết không rơi vào tay giặc, Hai Bà Trưng đã tuẫn tiết anh dũng trên dòng sông Hát[cite: 6].
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="../IMG/unnamed.jpg" class="img-fluid" alt="Chiến đấu chống quân Hán">
+                </div>
+            </div>
+
+            <!-- PHẦN 4 & 5 (TỔNG KẾT & Ý NGHĨA) -->
+            <div class="row g-4">
+                <div class="col-lg-6">
+                    <div class="text-box">
+                        <div class="section-title">
+                            <i class="bi bi-star-fill"></i> 4. Ý nghĩa lịch sử vĩ đại
+                        </div>
+                        <p>
+                            Cuộc khởi nghĩa Hai Bà Trưng là trang sử vàng chói lọi, đánh dấu cuộc vùng dậy đấu tranh chống ách Bắc thuộc đầu tiên trong tiến trình lịch sử độc lập dân tộc[cite: 6].
+                        </p>
+                        <p class="mb-0">
+                            Chiến công vĩ đại ấy đã khẳng định mạnh mẽ vai trò, sức mạnh phi thường của người phụ nữ Việt Nam, trở thành biểu tượng tinh thần quật cường bất khuất và ngọn lửa truyền cảm hứng cho hàng loạt cuộc khởi nghĩa thế kỷ sau[cite: 6].
+                        </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-box">
+                        <div class="section-title">
+                            <i class="bi bi-award-fill"></i> 5. Di sản lưu danh
+                        </div>
+                        <ul class="info-list list-unstyled mb-0">
+                            <li class="mb-2"><i class="bi bi-check-circle-fill"></i> Tôn vinh khí phách hiên ngang bất khuất của Hai Bà[cite: 6].</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill"></i> Khơi dậy ý thức tự tôn, độc lập của người Việt[cite: 6].</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill"></i> Được nhân dân lập đền thờ phụng tôn nghiêm kính trọng suốt hàng nghìn năm qua[cite: 6].</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
-    <!-- ================= FOOTER ================= -->
-    <footer class="text-light pt-5">
+
+    <!-- 3. FOOTER ĐỒNG BỘ INDEX -->
+    <footer class="footer-modern">
         <div class="container">
-            <div class="row g-4">
-
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="footer-title">DÂN TA PHẢI BIẾT SỬ TA</h5>
-                    <p class="text-secondary">
-                        Website tái hiện lịch sử Việt Nam qua từng thời kỳ,
-                        tôn vinh những vị anh hùng làm rạng danh dân tộc.
-                    </p>
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-12 footer-brand">
+                    <h3>SỬ VIỆT ANH HÙNG</h3>
+                    <p class="pe-lg-4 text-secondary">Nền tảng số hóa dữ liệu lịch sử nước nhà, cầu nối thế hệ trẻ khám phá cội nguồn ngàn năm văn hiến bất khuất.</p>
                 </div>
 
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="footer-title">LIÊN HỆ</h5>
-                    <ul class="list-unstyled text-secondary">
-                        <li><i class="bi bi-geo-alt-fill"></i> Việt Nam</li>
-                        <li><i class="bi bi-envelope-fill"></i> contact@dantaphaibietsuta.vn</li>
-                        <li><i class="bi bi-telephone-fill"></i> 0793 200 222</li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="footer-title">THỜI KỲ</h5>
+                <div class="col-lg-3 col-md-4 footer-links-col">
+                    <h5>Hệ Thống Triều Đại</h5>
                     <ul class="list-unstyled">
-                        <li><a href="#" class="text-secondary text-decoration-none">Thời dựng nước</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Bắc thuộc</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Phong kiến</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Hiện đại</a></li>
+                        <li><a href="#">Thời Kỳ Dựng Nước Văn Lang</a></li>
+                        <li><a href="#">Kỷ Nguyên Độc Lập Phong Kiến</a></li>
+                        <li><a href="#">Lịch Sử Cận Đại & Hiện Đại</a></li>
                     </ul>
                 </div>
 
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="footer-title">NHẬN TIN</h5>
-                    <div class="input-group">
-                        <input type="email" class="form-control" placeholder="Email của bạn">
-                        <button class="btn btn-warning fw-bold">GỬI</button>
+                <div class="col-lg-2 col-md-4 footer-links-col">
+                    <h5>Liên kết nhanh</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="../index.html">Trang chủ</a></li>
+                        <li><a href="../toivaweb.html">Tôi và Web</a></li>
+                        <li><a href="../toivaweb.html">Giới thiệu</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <div class="footer-subscribe">
+                        <h5>Đăng Ký Nhận Bài Viết</h5>
+                        <div class="subscribe-form-box">
+                            <input type="email" placeholder="Email của bạn...">
+                            <button type="button">Gửi</button>
+                        </div>
                     </div>
                 </div>
-
             </div>
 
-            <hr class="border-secondary my-4">
-
-            <div class="text-center text-secondary pb-3">
-                © 2026 Dân ta phải biết sử ta | Lịch sử Việt Nam
+            <div class="footer-bottom text-center text-secondary">
+                © 2026 Sử Việt Anh Hùng | Bảo lưu mọi quyền bản quyền tư liệu số.
             </div>
         </div>
     </footer>
 
+    <!-- BOOTSTRAP SCRIPT -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 

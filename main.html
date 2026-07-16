@@ -7,10 +7,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sử Việt Anh Hùng</title>
 
-    <!-- BOOTSTRAP CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     
-    <!-- FONT -->
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
@@ -20,7 +18,6 @@
             box-sizing: border-box;
         }
 
-        
         body {
             font-family: 'Poppins', sans-serif;
             background: #f4f1ea; 
@@ -36,7 +33,7 @@
             flex: 1 0 auto;
         }
 
-        /* ================= HEADER  ================= */
+        /* ================= HEADER ================= */
         header {
             height: 90px; 
             background: #11161b;
@@ -76,7 +73,7 @@
             font-style: italic;
         }
 
-        /* ================= NAV BAR================= */
+        /* ================= NAV BAR ================= */
         .custom-navbar {
             background: #3a070d; 
             padding: 0;
@@ -119,7 +116,7 @@
             color: #ffffff !important;
         }
 
-        /* MENU  */
+        /* MENU MEGAMENU */
         .mega-menu {
             position: absolute;
             top: 100%;
@@ -169,7 +166,7 @@
             padding-left: 5px;
         }
 
-        /* ================= CARDS & CONTENT================= */
+        /* ================= CARDS & CONTENT ================= */
         .era-title {
             font-family: 'Playfair Display', serif;
             font-size: 24px;
@@ -234,7 +231,7 @@
             margin-bottom: 15px;
         }
 
-        /* NÚT YOUTUBE */
+        /* NÚT YOUTUBE POPUP */
         .youtube-btn {
             position: absolute;
             top: 50%;
@@ -252,11 +249,39 @@
             text-decoration: none;
             transition: .3s;
             z-index: 5;
+            border: none;
+            cursor: pointer;
         }
 
         .youtube-btn:hover {
             background: #cc0000;
             transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        /* POP-UP VIDEO MODAL */
+        .video-modal .modal-content {
+            background-color: #11161b;
+            border: 2px solid #ffc107;
+            border-radius: 16px;
+        }
+
+        .video-modal .modal-header {
+            border-bottom: 1px solid rgba(255, 193, 7, 0.2);
+        }
+
+        .video-modal .modal-title {
+            font-family: 'Playfair Display', serif;
+            color: #ffc107;
+            font-weight: bold;
+        }
+
+        .video-modal .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .ratio-16x9 {
+            border-radius: 8px;
+            overflow: hidden;
         }
 
         /* ================= FOOTER ================= */
@@ -365,7 +390,6 @@
             font-size: 13px;
         }
 
-        /* RESPONSIVE THÍCH ỨNG */
         @media(max-width:991px) {
             header { padding: 0 20px; height: auto; padding-top: 15px; padding-bottom: 15px; }
             .logo img { width: 50px; height: 50px; }
@@ -378,7 +402,6 @@
 
 <body>
 
-    <!-- 1. HEADER  -->
     <header>
         <div class="logo">
             <img src="IMG/logo.png" alt="SVAH Logo">
@@ -389,7 +412,6 @@
         </div>
     </header>
 
-    <!-- 2. NAVBAR\-->
     <nav class="navbar navbar-expand-lg custom-navbar">
         <div class="container">
             <button class="navbar-toggler border-0 text-white my-2" data-bs-toggle="collapse" data-bs-target="#menu">
@@ -450,29 +472,23 @@
                         <a class="nav-link" href="register.html"><span class="nav-icon">📝</span>Đăng ký</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="#lien-he"><span class="nav-icon">✉</span>Liên hệ / Góp ý</a>
+                        <a class="nav-link" href="lienhe.html"><span class="nav-icon">✉</span>Liên hệ / Góp ý</a>
                     </li>
                 </ul>
             </div>
         </div>
     </nav>
 
-    <!-- 3. PHẦN CHÍNH (MAIN CONTENT) -->
     <main class="main-content">
         <div class="container pb-5">
 
-            <!-- ===== THỜI KÌ 1 ===== -->
-            <div class="era-title">
-                THỜI KÌ DỰNG NƯỚC
-            </div>
-
+            <div class="era-title">THỜI KÌ DỰNG NƯỚC</div>
             <div class="row g-4">
-                <!-- KINH DƯƠNG VƯƠNG -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/kinh-duong-vuong-1.jpg" alt="Kinh Dương Vương">
-                            <a href="https://www.youtube.com/watch?v=Td0mQuWAa7U" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=Td0mQuWAa7U', 'Lịch sử Kinh Dương Vương')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Kinh Dương Vương</h5>
@@ -482,12 +498,11 @@
                     </div>
                 </div>
 
-                <!-- VUA HÙNG -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/VVVV.jpg" alt="Vua Hùng">
-                            <a href="https://www.youtube.com/watch?v=qvObPQcSCPY&t=8s" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=qvObPQcSCPY&t=8s', 'Thời đại Hùng Vương')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Vua Hùng</h5>
@@ -497,12 +512,11 @@
                     </div>
                 </div>
 
-                <!-- AN DƯƠNG VƯƠNG -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/ADV.jpg" alt="An Dương Vương">
-                            <a href="https://www.youtube.com/watch?v=JrNE0164Q8g" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=JrNE0164Q8g', 'Lịch sử An Dương Vương')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>An Dương Vương</h5>
@@ -512,12 +526,11 @@
                     </div>
                 </div>
 
-                <!-- TRIỆU ĐÀ -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/td.jpg" alt="Triệu Đà">
-                            <a href="https://www.youtube.com/watch?v=Ww11vTVYywc" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=Ww11vTVYywc', 'Lịch sử Triệu Đà')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Triệu Đà</h5>
@@ -528,18 +541,13 @@
                 </div>
             </div>
 
-            <!-- ===== THỜI KÌ 2 ===== -->
-            <div class="era-title">
-                THỜI KÌ BẮC THUỘC
-            </div>
-
+            <div class="era-title">THỜI KÌ BẮC THUỘC</div>
             <div class="row g-4">
-                <!-- HAI BÀ TRƯNG -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/HBT.jpg" alt="Hai Bà Trưng">
-                            <a href="https://www.youtube.com/watch?v=FC5Rf5daGz0" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=FC5Rf5daGz0', 'Cuộc khởi nghĩa Hai Bà Trưng')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Hai Bà Trưng</h5>
@@ -549,12 +557,11 @@
                     </div>
                 </div>
 
-                <!-- BÀ TRIỆU -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/BT.jpg" alt="Bà Triệu">
-                            <a href="https://www.youtube.com/watch?v=6SVQ12dXV3c" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=6SVQ12dXV3c', 'Lịch sử Bà Triệu')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Bà Triệu</h5>
@@ -564,12 +571,11 @@
                     </div>
                 </div>
 
-                <!-- LÝ NAM ĐẾ -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/lynamde.jpg" alt="Lý Nam Đế">
-                            <a href="https://www.youtube.com/watch?v=M_sVTmiOfuU" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=M_sVTmiOfuU', 'Lý Nam Đế và Nước Vạn Xuân')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Lý Nam Đế</h5>
@@ -579,12 +585,11 @@
                     </div>
                 </div>
 
-                <!-- TRIỆU QUANG PHỤC -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/trieuquangphuc.jpg" alt="Triệu Quang Phục">
-                            <a href="https://www.youtube.com/watch?v=9eP-kUslraA" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=9eP-kUslraA', 'Triệu Việt Vương - Triệu Quang Phục')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Triệu Quang Phục</h5>
@@ -595,18 +600,13 @@
                 </div>
             </div>
 
-            <!-- ===== THỜI KÌ 3 ===== -->
-            <div class="era-title">
-                THỜI KÌ PHONG KIẾN
-            </div>
-
+            <div class="era-title">THỜI KÌ PHONG KIẾN</div>
             <div class="row g-4">
-                <!-- NGÔ QUYỀN -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/ngoquyen.jpg" alt="Ngô Quyền">
-                            <a href="https://www.youtube.com/watch?v=EOXIbp5ux4w" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=EOXIbp5ux4w', 'Ngô Quyền đại phá quân Nam Hán')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Ngô Quyền</h5>
@@ -616,12 +616,11 @@
                     </div>
                 </div>
 
-                <!-- ĐINH BỘ LĨNH -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/dinhbolinh2.jpg" alt="Đinh Bộ Lĩnh">
-                            <a href="https://www.youtube.com/watch?v=NLRYvB5VFYk" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=NLRYvB5VFYk', 'Đinh Tiên Hoàng - Đinh Bộ Lĩnh')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Đinh Bộ Lĩnh</h5>
@@ -631,12 +630,11 @@
                     </div>
                 </div>
 
-                <!-- LÝ THƯỜNG KIỆT -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/lythuongkiet.webp" alt="Lý Thường Kiệt">
-                            <a href="https://www.youtube.com/watch?v=qe7VTipMGTg" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=qe7VTipMGTg', 'Danh tướng Lý Thường Kiệt')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Lý Thường Kiệt</h5>
@@ -646,12 +644,11 @@
                     </div>
                 </div>
 
-                <!-- TRẦN HƯNG ĐẠO -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/tranhungdao.jpg" alt="Trần Hưng Đạo">
-                            <a href="https://www.youtube.com/watch?v=G18c1CZdyFk&t=294s" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=G18c1CZdyFk&t=294s', 'Hưng Đạo Đại Vương - Trần Quốc Tuấn')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Trần Hưng Đạo</h5>
@@ -661,12 +658,11 @@
                     </div>
                 </div>
 
-                <!-- LÊ LỢI -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/leloi.jpg" alt="Lê Lợi">
-                            <a href="https://www.youtube.com/watch?v=LLYz9UrC2JM" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=LLYz9UrC2JM', 'Bình Định Vương Lê Lợi')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Lê Lợi</h5>
@@ -676,12 +672,11 @@
                     </div>
                 </div>
 
-                <!-- QUANG TRUNG -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/quangtrung.webp" alt="Quang Trung">
-                            <a href="https://www.youtube.com/watch?v=VWfgyq3l1_Y" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=VWfgyq3l1_Y', 'Hoàng đế Quang Trung - Nguyễn Huệ')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Quang Trung - Nguyễn Huệ</h5>
@@ -692,18 +687,13 @@
                 </div>
             </div>
 
-            <!-- ===== THỜI KÌ 4 ===== -->
-            <div class="era-title">
-                THỜI KÌ CHỐNG PHÁP - MỸ
-            </div>
-
+            <div class="era-title">THỜI KÌ CHỐNG PHÁP - MỸ</div>
             <div class="row g-4">
-                <!-- TRƯƠNG ĐỊNH -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/truongdinh.webp" alt="Trương Định">
-                            <a href="https://www.youtube.com/watch?v=JozklAKg1qA" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=JozklAKg1qA', 'Bình Tây Đại Nguyên Soái Trương Định')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Trương Định</h5>
@@ -713,12 +703,11 @@
                     </div>
                 </div>
 
-                <!-- PHAN BỘI CHÂU -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/phanboichau.jpg" alt="Phan Bội Châu">
-                            <a href="https://www.youtube.com/watch?v=cIIeezm-zVY" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=cIIeezm-zVY', 'Nhà yêu nước Phan Bội Châu')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Phan Bội Châu</h5>
@@ -728,12 +717,11 @@
                     </div>
                 </div>
 
-                <!-- PHAN CHÂU TRINH -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/phanchautrinh.jpg" alt="Phan Châu Trinh">
-                            <a href="https://www.youtube.com/watch?v=mNEkSC795yg" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=mNEkSC795yg', 'Nhà cải cách Phan Châu Trinh')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Phan Châu Trinh</h5>
@@ -743,12 +731,11 @@
                     </div>
                 </div>
 
-                <!-- HOÀNG HOA THÁM -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/hoanghoatham.jpg" alt="Hoàng Hoa Thám">
-                            <a href="https://www.youtube.com/watch?v=6tzccznxoxg" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=6tzccznxoxg', 'Hùm xám Yên Thế - Hoàng Hoa Thám')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Hoàng Hoa Thám</h5>
@@ -758,12 +745,11 @@
                     </div>
                 </div>
 
-                <!-- HỒ CHÍ MINH -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/hochiminh.jpg" alt="Hồ Chí Minh">
-                            <a href="https://www.youtube.com/watch?v=R2hUzIzWYZE" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=R2hUzIzWYZE', 'Chủ tịch Hồ Chí Minh vĩ đại')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Chủ tịch Hồ Chí Minh</h5>
@@ -773,12 +759,11 @@
                     </div>
                 </div>
 
-                <!-- VÕ NGUYÊN GIÁP -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/vonguyengiap.jpg" alt="Võ Nguyen Giáp">
-                            <a href="https://www.youtube.com/watch?v=0zSCp9xYacg" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=0zSCp9xYacg', 'Đại tướng Võ Nguyên Giáp')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Võ Nguyên Giáp</h5>
@@ -788,12 +773,11 @@
                     </div>
                 </div>
 
-                <!-- NGUYỄN VĂN TRỖI -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/nguyenvantroi.jpg" alt="Nguyễn Văn Trỗi">
-                            <a href="https://www.youtube.com/watch?v=UhiAlT4Xx4Q" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=UhiAlT4Xx4Q', 'Anh hùng liệt sĩ Nguyễn Văn Trỗi')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Nguyễn Văn Trỗi</h5>
@@ -803,12 +787,11 @@
                     </div>
                 </div>
 
-                <!-- TÔ VĨNH DIỆN -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/tovinhdien.jpg" alt="Tô Vĩnh Diện">
-                            <a href="https://www.youtube.com/watch?v=DLWXoin2IuY" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=DLWXoin2IuY', 'Anh hùng liệt sĩ Tô Vĩnh Diện')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Tô Vĩnh Diện</h5>
@@ -818,12 +801,11 @@
                     </div>
                 </div>
 
-                <!-- NGUYỄN THỊ ĐỊNH -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/nguyenthidinh.jpg" alt="Nguyễn Thị Định">
-                            <a href="https://www.youtube.com/watch?v=GUDuGotjPHI" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=GUDuGotjPHI', 'Nữ tướng Nguyễn Thị Định')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Nguyễn Thị Định</h5>
@@ -833,12 +815,11 @@
                     </div>
                 </div>
 
-                <!-- PHAN ĐÌNH GIÓT -->
                 <div class="col-lg-3 col-md-6">
                     <div class="character-card">
                         <div class="image-wrapper">
                             <img src="IMG/phandinhgiot.png" alt="Phan Đình Giót">
-                            <a href="https://www.youtube.com/watch?v=Bd0uPEEXjsI" target="_blank" class="youtube-btn">▶</a>
+                            <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/watch?v=Bd0uPEEXjsI', 'Anh hùng Phan Đình Giót lấp lỗ châu mai')">▶</button>
                         </div>
                         <div class="character-body">
                             <h5>Phan Đình Giót</h5>
@@ -852,7 +833,22 @@
         </div>
     </main>
 
-    <!-- 4. FOOTER -->
+    <div class="modal fade video-modal" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="videoModalLabel">Xem Video Lịch Sử</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="tatVideo()"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="ratio ratio-16x9">
+                        <iframe id="videoIframe" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <footer class="footer-modern">
         <div class="container">
             <div class="row g-5">
@@ -896,8 +892,9 @@
         </div>
     </footer>
 
-    <!-- BOOTSTRAP SCRIPT -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="JS/main.js"></script>
 </body>
 
 </html>
