@@ -1,170 +1,355 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 
 <head>
     <meta charset="UTF-8">
-    <title>Phan Châu Trinh</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phan Châu Trinh - Sử Việt Anh Hùng</title>
 
     <!-- BOOTSTRAP CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
+    
     <!-- BOOTSTRAP ICON -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- GOOGLE FONT -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500&display=swap"
-        rel="stylesheet">
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
-        html,
-        body {
+        * {
             margin: 0;
             padding: 0;
-            background: #dedbd2;
+            box-sizing: border-box;
+        }
+
+        body {
             font-family: 'Poppins', sans-serif;
+            background: #f4f1ea; /* Tông nền giấy cổ đồng bộ */
+            color: #2b2b2b;
+            overflow-x: hidden;
         }
 
-        /* ===== HEADER ===== */
+        /* ================= HEADER ĐỒNG BỘ INDEX ================= */
         header {
-            background: #111;
-            padding: 30px 0;
+            height: 90px; 
+            background: #11161b;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            border-bottom: 2px solid #3a070d;
         }
 
-        .hero-title {
-            font-family: 'Playfair Display';
-            font-size: 44px;
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.4));
+        }
+
+        .logo-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
             font-weight: 700;
-            color: #d4af37;
+            color: #ffc107;
+            margin: 0;
             letter-spacing: 1px;
         }
 
-        .hero-sub {
-            font-size: 22px;
-            color: #ffc107;
-            margin-top: 8px;
+        .logo-text p {
+            font-family: 'Playfair Display', serif;
+            color: #b0b5bc;
+            font-size: 12px;
+            margin: 0;
+            font-style: italic;
         }
 
-        /* ===== CONTENT ===== */
+        /* Nút quay lại trang Anh Hùng */
+        .btn-back {
+            background: #3a070d;
+            color: #ffc107 !important;
+            border: 1.5px solid #ffc107;
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            background: #a81c24;
+            color: #ffffff !important;
+            border-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* ================= CẤU TRÚC NỘI DUNG CHÍNH (THIẾT KẾ MỚI) ================= */
         .content-section {
-            padding: 80px 0;
+            padding: 60px 0;
+        }
+
+        .intro-banner-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .intro-banner-title h2 {
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-size: 38px;
+            font-weight: 700;
+            position: relative;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+
+        .intro-banner-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: #a81c24;
         }
 
         .content-section img {
             width: 100%;
             border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+            transition: transform 0.3s ease;
+        }
+
+        .content-section img:hover {
+            transform: scale(1.02);
         }
 
         .text-box {
             background: #ffffff;
-            padding: 45px;
+            padding: 40px;
             border-radius: 18px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+            border: 1px solid #e1dbcd;
+            box-shadow: 0 8px 25px rgba(58, 7, 13, 0.03);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
         }
 
         .section-title {
-            font-family: 'Playfair Display';
-            color: #111;
-            font-size: 30px;
-            margin-bottom: 25px;
-            border-left: 6px solid #d4af37;
-            padding-left: 18px;
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-left: 6px solid #a81c24;
+            padding-left: 15px;
         }
 
         .info-list i {
-            color: #d4af37;
+            color: #a81c24;
             margin-right: 10px;
         }
 
-        /* ===== FOOTER ===== */
-        footer {
-            background: #1f2428;
-        }
-
-        .footer-title {
-            font-family: 'Playfair Display';
-            color: #d4af37;
+        p {
+            line-height: 1.8;
+            font-size: 15px;
+            color: #444;
+            text-align: justify;
             margin-bottom: 15px;
         }
 
-        footer a:hover {
-            color: #ffc107 !important;
+        /* ================= FOOTER ĐỒNG BỘ INDEX ================= */
+        .footer-modern {
+            background: #11161b;
+            color: #a0a5ad;
+            padding: 80px 0 30px 0;
+            font-size: 14px;
+            border-top: 5px solid #3a070d;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cinzel', serif;
+            color: #ffc107;
+            font-size: 22px;
+            margin-bottom: 15px;
+            letter-spacing: 1px;
+        }
+
+        .footer-brand p {
+            line-height: 1.6;
+            font-weight: 300;
+        }
+
+        .footer-links-col h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .footer-links-col h5::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #a81c24;
+        }
+
+        .footer-links-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links-col ul li a {
+            color: #a0a5ad;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .footer-links-col ul li a:hover {
+            color: #ffc107;
+            padding-left: 5px;
+        }
+
+        .footer-subscribe h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 16px;
+            margin-bottom: 25px;
+        }
+
+        .subscribe-form-box {
+            display: flex;
+            background: rgba(255,255,255,0.05);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .subscribe-form-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding-left: 10px;
+            width: 100%;
+        }
+
+        .subscribe-form-box input:focus {
+            outline: none;
+        }
+
+        .subscribe-form-box button {
+            background: #a81c24;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .subscribe-form-box button:hover {
+            background: #ffc107;
+            color: #3a070d;
+        }
+
+        .footer-bottom {
+            margin-top: 60px;
+            padding-top: 25px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 13px;
+        }
+
+        @media(max-width:991px) {
+            header { padding: 0 20px; }
+            .content-section { padding: 40px 0; }
+            .content-section img { margin-bottom: 20px; }
+            .intro-banner-title h2 { font-size: 28px; }
         }
     </style>
 </head>
 
 <body>
-    <!-- HEADER -->
+
+    <!-- 1. HEADER CHUẨN (Có nút quay lại trang Anh Hùng - main.html) -->
     <header>
-        <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
-            <img src="../IMG/logo.png" style="height:100px">
-
-            <div class="text-center flex-grow-1">
-                <div class="hero-title">PHAN CHÂU TRINH</div>
-                <div class="hero-sub">Nhà tư tưởng canh tân – Người cổ vũ dân quyền và khai dân trí</div>
+        <div class="logo">
+            <img src="../IMG/logo.png" alt="SVAH Logo">
+            <div class="logo-text">
+                <h1>SỬ VIỆT ANH HÙNG</h1>
+                <p>Khơi dậy niềm tự hào lịch sử dân tộc</p>
             </div>
-
-            <a href="../main.html" class="btn btn-outline-light">
-                ← Trang trước
+        </div>
+        <div>
+            <a href="../main.html" class="btn-back">
+                <i class="bi bi-arrow-left"></i> Trở Về Danh Sách
             </a>
         </div>
     </header>
 
-    <!-- CONTENT -->
+    <!-- 2. NỘI DUNG CHI TIẾT (Bố cục xen kẽ hình ảnh và chữ cân đối) -->
     <section class="content-section">
         <div class="container">
+            
+            <div class="intro-banner-title">
+                <h2>PHAN CHÂU TRINH</h2>
+            </div>
 
-            <div class="row g-5 align-items-start">
-
-                <!-- CỘT ẢNH -->
-                <div class="col-lg-5">
-
-                    <img src="../IMG/phanchautrinh.jpg" class="mb-4" alt="Phan Châu Trinh">
-
-                    <img src="../IMG/dong-kinh-nghia-thuc.jpg" class="mb-4" alt="Phong trào Duy Tân">
-
-                    <img src="../IMG/2-9.jpg" class="mb-4" alt="Đông Kinh Nghĩa Thục">
-
-                    <img src="../IMG/2_MCFX.JPG.webp" class="mb-4" alt="Đông Kinh Nghĩa Thục">
-                </div>
-
-                <!-- CỘT NỘI DUNG -->
-                <div class="col-lg-7">
-
+            <!-- PHẦN 1: Thân thế & con đường lựa chọn -->
+            <div class="row g-4 mb-5 align-items-center">
+                <div class="col-lg-6">
                     <div class="text-box">
-
                         <div class="section-title">
-                            📜 Thân thế & con đường lựa chọn
+                            <i class="bi bi-journal-bookmark-fill"></i> Thân thế & con đường lựa chọn
                         </div>
-
                         <p>
                             Phan Châu Trinh (1872 – 1926), quê tại Tam Kỳ, Quảng Nam,
                             là một trong những nhà yêu nước và nhà tư tưởng lớn đầu thế kỷ XX.
                             Ông sinh ra trong bối cảnh đất nước đã hoàn toàn rơi vào tay thực dân Pháp,
                             triều đình phong kiến nhà Nguyễn suy yếu và bất lực.
                         </p>
-
                         <p>
                             Đỗ Phó bảng năm 1901, ông từng ra làm quan,
                             nhưng sớm nhận ra bộ máy phong kiến mục nát,
                             không thể cứu nước bằng con đường trung quân truyền thống.
                             Ông từ quan, dấn thân vào con đường vận động cải cách xã hội.
                         </p>
-
-                        <p>
+                        <p class="mb-0">
                             Khác với Phan Bội Châu chủ trương bạo động,
                             Phan Châu Trinh chọn con đường cải cách ôn hòa:
                             <strong>khai dân trí – chấn dân khí – hậu dân sinh</strong>.
                         </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="../IMG/phanchautrinh.jpg" class="img-fluid" alt="Phan Châu Trinh">
+                </div>
+            </div>
 
-                        <hr>
-
+            <!-- PHẦN 2: Tư tưởng khai dân trí -->
+            <div class="row g-4 mb-5 align-items-center flex-column-reverse flex-lg-row">
+                <div class="col-lg-6">
+                    <img src="../IMG/dong-kinh-nghia-thuc.jpg" class="img-fluid" alt="Phong trào Duy Tân">
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-box">
                         <div class="section-title">
-                            📚 Tư tưởng khai dân trí
+                            <i class="bi bi-book-fill"></i> Tư tưởng khai dân trí
                         </div>
-
                         <p>
                             Phan Châu Trinh cho rằng muốn cứu nước,
                             trước hết phải nâng cao dân trí,
@@ -173,21 +358,24 @@
                             cải cách giáo dục,
                             truyền bá tư tưởng dân quyền và tự do.
                         </p>
-
-                        <p>
+                        <p class="mb-0">
                             Ông phản đối chế độ quân chủ chuyên chế,
-                            đòi thiết lập thể chế dân chủ,
+                            đ đòi thiết lập thể chế dân chủ,
                             đề cao quyền làm chủ của nhân dân.
                             Đối với ông, độc lập dân tộc phải đi đôi với
                             sự tiến bộ về văn minh và ý thức công dân.
                         </p>
+                    </div>
+                </div>
+            </div>
 
-                        <hr>
-
+            <!-- PHẦN 3: Phong trào Duy Tân và Đông Kinh Nghĩa Thục -->
+            <div class="row g-4 mb-5 align-items-center">
+                <div class="col-lg-6">
+                    <div class="text-box">
                         <div class="section-title">
-                            🌏 Phong trào Duy Tân và Đông Kinh Nghĩa Thục
+                            <i class="bi bi-bank"></i> Phong trào Duy Tân và Đông Kinh Nghĩa Thục
                         </div>
-
                         <p>
                             Năm 1906, ông cùng Huỳnh Thúc Kháng,
                             Trần Quý Cáp phát động phong trào Duy Tân ở Trung Kỳ.
@@ -195,128 +383,128 @@
                             mở trường học, phát triển kinh tế,
                             cải tiến phong tục tập quán.
                         </p>
-
                         <p>
                             Tư tưởng của ông có ảnh hưởng mạnh mẽ đến
                             phong trào Đông Kinh Nghĩa Thục tại Hà Nội năm 1907,
                             một trung tâm truyền bá tư tưởng mới,
                             cổ vũ lòng yêu nước theo hướng cải cách xã hội.
                         </p>
-
-                        <p>
+                        <p class="mb-0">
                             Dù phong trào bị đàn áp,
                             nhưng tinh thần khai sáng đã gieo mầm
                             cho những cuộc vận động dân chủ sau này.
                         </p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="../IMG/2-9.jpg" class="img-fluid" alt="Đông Kinh Nghĩa Thục">
+                </div>
+            </div>
 
-                        <hr>
-
+            <!-- PHẦN 4 & 5: Những năm tháng lưu đày & Ý nghĩa lịch sử -->
+            <div class="row g-4 mb-5">
+                <div class="col-lg-6">
+                    <div class="text-box">
                         <div class="section-title">
-                            ⚖ Những năm tháng lưu đày
+                            <i class="bi bi-hourglass-split"></i> Những năm tháng lưu đày
                         </div>
-
                         <p>
                             Năm 1908, ông bị thực dân Pháp bắt và kết án tử hình,
                             sau giảm xuống khổ sai và đày ra Côn Đảo.
                             Nhờ sự can thiệp của nhiều nhân sĩ,
                             ông được sang Pháp năm 1911.
                         </p>
-
                         <p>
                             Tại Pháp, ông tiếp tục vận động dư luận,
                             viết nhiều bài chính luận đòi cải cách cho Việt Nam.
                             Ông phê phán cả chế độ thực dân
                             lẫn sự hủ bại của triều đình phong kiến.
                         </p>
-
-                        <p>
+                        <p class="mb-0">
                             Năm 1925, ông trở về nước.
                             Khi ông qua đời năm 1926,
                             hàng vạn người dân Sài Gòn – Chợ Lớn đã tham gia lễ tang,
                             biến thành một cuộc biểu dương tinh thần yêu nước lớn chưa từng có.
                         </p>
-
-                        <hr>
-
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-box">
                         <div class="section-title">
-                            🌟 Ý nghĩa lịch sử
+                            <i class="bi bi-star-fill"></i> Ý nghĩa lịch sử
                         </div>
-
-                        <ul class="list-unstyled">
-                            <li>✔ Nhà tư tưởng dân quyền tiêu biểu đầu thế kỷ XX</li>
-                            <li>✔ Người cổ vũ cải cách xã hội và giáo dục</li>
-                            <li>✔ Đặt nền móng cho phong trào dân chủ hiện đại</li>
-                            <li>✔ Tinh thần yêu nước gắn liền với tiến bộ văn minh</li>
+                        <ul class="info-list list-unstyled mb-3">
+                            <li class="mb-2"><i class="bi bi-check-circle-fill"></i> Nhà tư tưởng dân quyền tiêu biểu đầu thế kỷ XX</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill"></i> Người cổ vũ cải cách xã hội và giáo dục</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill"></i> Đặt nền móng cho phong trào dân chủ hiện đại</li>
+                            <li class="mb-2"><i class="bi bi-check-circle-fill"></i> Tinh thần yêu nước gắn liền với tiến bộ văn minh</li>
                         </ul>
-
-                        <p>
+                        <p class="mb-0">
                             Phan Châu Trinh không chỉ là một nhà yêu nước,
                             mà còn là một nhà khai sáng.
                             Ông để lại di sản tư tưởng sâu sắc:
                             cứu nước không chỉ bằng gươm giáo,
                             mà còn bằng tri thức, dân quyền và ý thức công dân.
                         </p>
-
                     </div>
-
                 </div>
+            </div>
 
+            <!-- HÌNH ẢNH BỔ SUNG CỦA PCT -->
+            <div class="row g-4 justify-content-center">
+                <div class="col-lg-8">
+                    <img src="../IMG/2_MCFX.JPG.webp" class="img-fluid" alt="Đông Kinh Nghĩa Thục">
+                </div>
             </div>
 
         </div>
     </section>
 
-
-    <!-- ================= FOOTER ================= -->
-    <footer class="text-light pt-5">
+    <!-- 3. FOOTER ĐỒNG BỘ INDEX -->
+    <footer class="footer-modern">
         <div class="container">
-            <div class="row g-4">
-
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="footer-title">DÂN TA PHẢI BIẾT SỬ TA</h5>
-                    <p class="text-secondary">
-                        Website tái hiện lịch sử Việt Nam qua từng thời kỳ,
-                        tôn vinh những vị anh hùng làm rạng danh dân tộc.
-                    </p>
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-12 footer-brand">
+                    <h3>SỬ VIỆT ANH HÙNG</h3>
+                    <p class="pe-lg-4 text-secondary">Nền tảng số hóa dữ liệu lịch sử nước nhà, cầu nối thế hệ trẻ khám phá cội nguồn ngàn năm văn hiến bất khuất.</p>
                 </div>
 
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="footer-title">LIÊN HỆ</h5>
-                    <ul class="list-unstyled text-secondary">
-                        <li><i class="bi bi-geo-alt-fill"></i> Việt Nam</li>
-                        <li><i class="bi bi-envelope-fill"></i> contact@dantaphaibietsuta.vn</li>
-                        <li><i class="bi bi-telephone-fill"></i> 0793 200 222</li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="footer-title">THỜI KỲ</h5>
+                <div class="col-lg-3 col-md-4 footer-links-col">
+                    <h5>Hệ Thống Triều Đại</h5>
                     <ul class="list-unstyled">
-                        <li><a href="#" class="text-secondary text-decoration-none">Thời dựng nước</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Bắc thuộc</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Phong kiến</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Hiện đại</a></li>
+                        <li><a href="#">Thời Kỳ Dựng Nước Văn Lang</a></li>
+                        <li><a href="#">Kỷ Nguyên Độc Lập Phong Kiến</a></li>
+                        <li><a href="#">Lịch Sử Cận Đại & Hiện Đại</a></li>
                     </ul>
                 </div>
 
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="footer-title">NHẬN TIN</h5>
-                    <div class="input-group">
-                        <input type="email" class="form-control" placeholder="Email của bạn">
-                        <button class="btn btn-warning fw-bold">GỬI</button>
+                <div class="col-lg-2 col-md-4 footer-links-col">
+                    <h5>Liên kết nhanh</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="../index.html">Trang chủ</a></li>
+                        <li><a href="../toivaweb.html">Tôi và Web</a></li>
+                        <li><a href="../toivaweb.html">Giới thiệu</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <div class="footer-subscribe">
+                        <h5>Đăng Ký Nhận Bài Viết</h5>
+                        <div class="subscribe-form-box">
+                            <input type="email" placeholder="Email của bạn...">
+                            <button type="button">Gửi</button>
+                        </div>
                     </div>
                 </div>
-
             </div>
 
-            <hr class="border-secondary my-4">
-
-            <div class="text-center text-secondary pb-3">
-                © 2026 Dân ta phải biết sử ta | Lịch sử Việt Nam
+            <div class="footer-bottom text-center text-secondary">
+                © 2026 Sử Việt Anh Hùng | Bảo lưu mọi quyền bản quyền tư liệu số.
             </div>
         </div>
     </footer>
 
+    <!-- BOOTSTRAP SCRIPT -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 

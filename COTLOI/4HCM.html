@@ -1,96 +1,364 @@
+
 <!DOCTYPE html>
 <html lang="vi">
 
 <head>
     <meta charset="UTF-8">
-    <title>CHỦ TỊCH HỒ CHÍ MINH</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chủ Tịch Hồ Chí Minh - Sử Việt Anh Hùng</title>
 
     <!-- BOOTSTRAP CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-
+    
     <!-- BOOTSTRAP ICON -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
 
-    <!-- GOOGLE FONT -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500&display=swap"
-        rel="stylesheet">
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
     <style>
-        html,
-        body {
+        * {
             margin: 0;
             padding: 0;
-            background: #dedbd2;
+            box-sizing: border-box;
+        }
+
+        body {
             font-family: 'Poppins', sans-serif;
+            background: #f8f6f0;
+            color: #2b2b2b;
+            overflow-x: hidden;
         }
 
-        /* ===== HEADER ===== */
+        /* ================= HEADER ĐẶC BIỆT HÀO HÙNG ================= */
         header {
-            background: #111;
-            padding: 30px 0;
+            height: 95px; 
+            background: linear-gradient(90deg, #11161b 0%, #3a070d 50%, #11161b 100%);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 50px;
+            border-bottom: 3px solid #d4af37;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
         }
 
-        .hero-title {
-            font-family: 'Playfair Display';
-            font-size: 44px;
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 8px rgba(255, 193, 7, 0.5));
+        }
+
+        .logo-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 24px;
             font-weight: 700;
-            color: #d4af37;
+            color: #ffc107;
+            margin: 0;
             letter-spacing: 1px;
         }
 
-        .hero-sub {
-            font-size: 22px;
+        .logo-text p {
+            font-family: 'Playfair Display', serif;
+            color: #e0e0e0;
+            font-size: 12px;
+            margin: 0;
+            font-style: italic;
+        }
+
+        .btn-back {
+            background: linear-gradient(135deg, #a81c24, #7a0000);
+            color: #ffffff !important;
+            border: 1px solid #ffc107;
+            padding: 9px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 12px rgba(168, 28, 36, 0.3);
+        }
+
+        .btn-back:hover {
+            background: #ffc107;
+            color: #3a070d !important;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(255, 193, 7, 0.4);
+        }
+
+        /* ================= HERO BANNER ĐẶC BIỆT ================= */
+        .hero-banner {
+            background: linear-gradient(rgba(58, 7, 13, 0.85), rgba(17, 22, 27, 0.9)), url('../IMG/2.jpg') center/cover no-repeat;
+            padding: 70px 20px;
+            text-align: center;
+            color: #ffffff;
+            border-bottom: 4px solid #d4af37;
+            margin-bottom: 50px;
+        }
+
+        .hero-banner h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 42px;
+            font-weight: 800;
             color: #ffc107;
-            margin-top: 8px;
+            letter-spacing: 2px;
+            text-shadow: 2px 4px 10px rgba(0, 0, 0, 0.7);
+            margin-bottom: 12px;
         }
 
-        /* ===== CONTENT ===== */
+        .hero-banner p {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: #f1e4c3;
+            font-style: italic;
+            margin: 0;
+            text-shadow: 1px 2px 5px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+
+        /* ================= NỘI DUNG CHÍNH ================= */
         .content-section {
-            padding: 80px 0;
+            padding-bottom: 80px;
         }
 
-        .content-section img {
+        .img-custom-styled {
             width: 100%;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            border-radius: 16px;
+            border: 2px solid #e1dbcd;
+            box-shadow: 0 12px 30px rgba(58, 7, 13, 0.12);
+            transition: all 0.3s ease;
+        }
+
+        .img-custom-styled:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 35px rgba(168, 28, 36, 0.2);
         }
 
         .text-box {
             background: #ffffff;
-            padding: 45px;
-            border-radius: 18px;
-            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid #e6decb;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
         }
 
         .section-title {
-            font-family: 'Playfair Display';
-            color: #111;
-            font-size: 30px;
-            margin-bottom: 25px;
-            border-left: 6px solid #d4af37;
-            padding-left: 18px;
+            font-family: 'Playfair Display', serif;
+            color: #7a0000;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 22px;
+            border-left: 6px solid #a81c24;
+            padding-left: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
 
-        .info-list i {
-            color: #d4af37;
-            margin-right: 10px;
+        p {
+            line-height: 1.85;
+            font-size: 15px;
+            color: #3b3b3b;
+            text-align: justify;
+            margin-bottom: 16px;
         }
 
-        /* ===== FOOTER ===== */
-        footer {
-            background: #1f2428;
+        /* CARDS CÂU CHUYỆN BÁC HỒ */
+        .story-card {
+            background: linear-gradient(135deg, #ffffff, #faf6ed);
+            border: 1px solid #e2d7be;
+            border-left: 5px solid #a81c24;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            transition: transform 0.2s ease;
         }
 
-        .footer-title {
-            font-family: 'Playfair Display';
-            color: #d4af37;
+        .story-card:hover {
+            transform: translateX(5px);
+        }
+
+        .story-card h5 {
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .story-card p {
+            margin-bottom: 8px;
+            font-size: 14.5px;
+        }
+
+        .story-lesson {
+            color: #a81c24;
+            font-weight: 600;
+            font-style: italic;
+            font-size: 14px;
+            background: rgba(168, 28, 36, 0.06);
+            padding: 6px 12px;
+            border-radius: 6px;
+            display: inline-block;
+        }
+
+        /* KHU VỰC TỔNG KẾT VĨNH HẰNG */
+        .vinh-hang-box {
+            background: linear-gradient(135deg, #3a070d, #11161b);
+            color: #ffffff;
+            border: 2px solid #d4af37;
+            padding: 45px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            margin-top: 40px;
+        }
+
+        .vinh-hang-box h3 {
+            font-family: 'Playfair Display', serif;
+            color: #ffc107;
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .vinh-hang-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .vinh-hang-list li {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            padding: 16px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+        }
+
+        .vinh-hang-list li i {
+            color: #ffc107;
+            font-size: 20px;
+        }
+
+        /* ================= FOOTER ================= */
+        .footer-modern {
+            background: #11161b;
+            color: #a0a5ad;
+            padding: 70px 0 30px 0;
+            font-size: 14px;
+            border-top: 4px solid #d4af37;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cinzel', serif;
+            color: #ffc107;
+            font-size: 22px;
             margin-bottom: 15px;
         }
 
-        footer a:hover {
-            color: #ffc107 !important;
+        .footer-links-col h5 {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff;
+            font-size: 16px;
+            margin-bottom: 22px;
+            position: relative;
+        }
+
+        .footer-links-col h5::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: #a81c24;
+        }
+
+        .footer-links-col ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links-col ul li a {
+            color: #a0a5ad;
+            text-decoration: none;
+            transition: .2s;
+        }
+
+        .footer-links-col ul li a:hover {
+            color: #ffc107;
+            padding-left: 5px;
+        }
+
+        .subscribe-form-box {
+            display: flex;
+            background: rgba(255,255,255,0.05);
+            padding: 6px;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .subscribe-form-box input {
+            background: transparent;
+            border: none;
+            color: white;
+            padding-left: 10px;
+            width: 100%;
+        }
+
+        .subscribe-form-box input:focus {
+            outline: none;
+        }
+
+        .subscribe-form-box button {
+            background: #a81c24;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .subscribe-form-box button:hover {
+            background: #ffc107;
+            color: #3a070d;
+        }
+
+        .footer-bottom {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 13px;
+        }
+
+        @media(max-width:991px) {
+            header { padding: 0 20px; }
+            .hero-banner h1 { font-size: 30px; }
+            .hero-banner p { font-size: 16px; }
+            .text-box { padding: 25px; }
+            .vinh-hang-box { padding: 25px; }
         }
     </style>
 </head>
@@ -98,224 +366,186 @@
 <body>
 
     <!-- HEADER -->
-    <header
-        style="background:linear-gradient(90deg,#7a0000,#a80000,#7a0000); padding:40px 0; box-shadow:0 10px 35px rgba(0,0,0,0.4);">
-        <div class="container-fluid px-4 d-flex align-items-center justify-content-between">
-
-            <img src="../IMG/logo.png" style="height:110px">
-
-            <div class="text-center flex-grow-1">
-                <div
-                    style="font-family:'Playfair Display'; font-size:60px; font-weight:700; color:#ffd700; letter-spacing:2px;">
-                    CHỦ TỊCH HỒ CHÍ MINH
-                </div>
-                <div style="font-size:22px; color:#fff3b0;">
-                    Vị lãnh tụ vĩ đại – Anh hùng giải phóng dân tộc – Danh nhân văn hóa thế giới
-                </div>
+    <header>
+        <div class="logo">
+            <img src="../IMG/logo.png" alt="SVAH Logo">
+            <div class="logo-text">
+                <h1>SỬ VIỆT ANH HÙNG</h1>
+                <p>Khơi dậy niềm tự hào lịch sử dân tộc</p>
             </div>
-
-            <a href="../main.html" class="btn btn-warning fw-bold">
-                ← Trang trước
+        </div>
+        <div>
+            <a href="../main.html" class="btn-back">
+                <i class="bi bi-arrow-left"></i> Trở Về Danh Sách
             </a>
-
         </div>
     </header>
 
-    <!-- CONTENT -->
-    <section style="background:linear-gradient(#f5f2e9,#fff); padding:80px 0;">
+    <!-- HERO BANNER TÔN VINH -->
+    <div class="hero-banner">
+        <div class="container">
+            <h1>CHỦ TỊCH HỒ CHÍ MINH</h1>
+            <p>Vị lãnh tụ vĩ đại – Anh hùng giải phóng dân tộc – Danh nhân văn hóa thế giới</p>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <section class="content-section">
         <div class="container">
 
-            <div class="row g-5 align-items-start">
-
-                <!-- ẢNH -->
-                <div class="col-lg-5">
-                    <img src="../IMG/anh_Bac_Ho_2.webp" class="mb-4" alt="Hồ Chí Minh">
-                    <img src="../IMG/tieu-su-bac-ho-10.jpg" class="mb-4" alt="Bác Hồ đọc Tuyên ngôn">
-                    <img src="../IMG/36.jpg" class="mb-4" alt="Bác Hồ đọc Tuyên ngôn">
-                    <img src="../IMG/bac ho 3.jpg" class="mb-4" alt="Bác Hồ đọc Tuyên ngôn">
-                </div>
-
-                <!-- NỘI DUNG -->
-                <div class="col-lg-7">
-
-                    <div
-                        style="background:#ffffff; padding:40px; border-radius:15px; border:4px solid #d4af37; box-shadow:0 10px 30px rgba(0,0,0,0.15);">
-
-                        <!-- GIỚI THIỆU -->
-                        <h2 style="color:#b8860b; font-family:'Playfair Display'; margin-bottom:20px;">
-                            ✨I. Cuộc đời vì dân tộc
-                        </h2>
-
-                        <p>
-                            Hồ Chí Minh (1890 – 1969) là vị lãnh tụ thiên tài của cách mạng Việt Nam,
-                            người đã dành trọn cuộc đời mình cho sự nghiệp giải phóng dân tộc,
-                            thống nhất đất nước và hạnh phúc của nhân dân.
-                        </p>
-
-                        <p>
-                            Từ năm 1911, Người rời Tổ quốc ra đi tìm đường cứu nước,
-                            trải qua hơn 30 năm bôn ba khắp thế giới.
-                            Người tiếp thu tinh hoa nhân loại,
-                            tìm ra con đường cách mạng đúng đắn cho dân tộc Việt Nam.
-                        </p>
-
-                        <hr>
-                        <h2 style="color:#b8860b; font-family:'Playfair Display'; margin-bottom:20px;">
-                            🌺II.Tầm vóc một vĩ nhân của thời đại
-                        </h2>
-
-                        <p>
-                            Chủ tịch Hồ Chí Minh – tên khai sinh là Nguyễn Sinh Cung,
-                            sinh ngày 19/5/1890 tại Kim Liên, Nam Đàn, Nghệ An –
-                            là lãnh tụ thiên tài của cách mạng Việt Nam,
-                            Anh hùng giải phóng dân tộc, Danh nhân văn hóa kiệt xuất.
-                        </p>
-
-                        <p>
-                            Không chỉ là người sáng lập và rèn luyện Đảng Cộng sản Việt Nam,
-                            Người còn là linh hồn của cuộc Cách mạng Tháng Tám năm 1945,
-                            khai sinh ra nước Việt Nam Dân chủ Cộng hòa –
-                            nhà nước công nông đầu tiên ở Đông Nam Á.
-                        </p>
-
-                        <p>
-                            Tầm vóc của Hồ Chí Minh vượt ra ngoài biên giới quốc gia.
-                            Người là biểu tượng của phong trào đấu tranh giành độc lập
-                            cho các dân tộc bị áp bức trên toàn thế giới trong thế kỷ XX.
-                            Tư tưởng của Người kết tinh giữa truyền thống yêu nước Việt Nam
-                            và tinh hoa văn hóa nhân loại, giữa lòng nhân ái phương Đông
-                            và tư duy tiến bộ của thời đại.
-                        </p>
-
-                        <p>
-                            Cuộc đời của Người là sự hòa quyện giữa
-                            <b>trí tuệ lớn – bản lĩnh thép – trái tim nhân hậu</b>.
-                            Dù ở cương vị lãnh tụ tối cao, Người vẫn giữ phong cách sống giản dị,
-                            khiêm nhường, gần gũi với nhân dân, xứng đáng với hai chữ thiêng liêng: <b>BÁC HỒ</b>.
-                        </p>
-
-                        <hr>
-                        <!-- CÂU CHUYỆN GIẢN DỊ -->
-                        <h2 style="color:#b8860b; font-family:'Playfair Display'; margin-bottom:20px;">
-                            🌿III. Những câu chuyện giản dị – Bài học lớn lao
-                        </h2>
-
-                        <p><strong>1. Chiếc áo vá vai</strong></p>
-                        <p>
-                            Dù là Chủ tịch nước, Bác vẫn mặc áo đã sờn, vá nhiều chỗ.
-                            Khi cán bộ đề nghị may áo mới, Bác nói:
-                            “Áo còn mặc được, đừng lãng phí.”
-                        </p>
-                        <p><em>→ Bài học: Sống tiết kiệm, đặt lợi ích nhân dân lên trên bản thân.</em></p>
-
-                        <br>
-
-                        <p><strong>2. Bác Hồ với thiếu nhi</strong></p>
-                        <p>
-                            Mỗi dịp Tết Trung thu, Bác luôn gửi thư chúc Tết các cháu.
-                            Người coi trẻ em là “mầm non của đất nước”.
-                        </p>
-                        <p><em>→ Bài học: Quan tâm thế hệ tương lai chính là xây dựng tương lai dân tộc.</em></p>
-
-                        <br>
-
-                        <p><strong>3. Bữa cơm đạm bạc</strong></p>
-                        <p>
-                            Bữa ăn của Bác chỉ có cá kho, rau luộc và bát canh.
-                            Người từng nhắc: “Dân còn khổ, Bác không thể sống sung sướng.”
-                        </p>
-                        <p><em>→ Bài học: Lãnh đạo phải đồng cam cộng khổ với nhân dân.</em></p>
-
-                        <hr>
-
-                        <!-- TUYÊN NGÔN -->
-
-                        <div class="text-center my-4">
-                            <img src="../IMG/2.jpg" class="img-fluid rounded shadow-lg" style="max-width:700px;">
-                            <p class="text-muted mt-2 fst-italic">
-                                Bản Tuyên ngôn độc lập - Khai sinh nước Việt Nam Dân chủ Cộng hòa.
-                            </p>
+            <!-- PHẦN I: CUỘC ĐỜI VÌ DÂN TỘC -->
+            <div class="row g-4 mb-5 align-items-center">
+                <div class="col-lg-6">
+                    <div class="text-box">
+                        <div class="section-title">
+                            <i class="bi bi-star-fill text-warning"></i> I. Cuộc đời vì dân tộc
                         </div>
-                        <!-- Ý NGHĨA -->
-                        <h2 style="color:#b8860b; font-family:'Playfair Display'; margin-bottom:20px;">
-                            🌟IV. Giá trị vĩnh hằng
-                        </h2>
-
-                        <ul style="line-height:1.8;">
-                            <li>✔ Người sáng lập Đảng Cộng sản Việt Nam</li>
-                            <li>✔ Lãnh tụ Cách mạng Tháng Tám 1945</li>
-                            <li>✔ Chủ tịch nước đầu tiên của Việt Nam độc lập</li>
-                            <li>✔ Biểu tượng đạo đức cách mạng và lòng yêu nước</li>
-                            <li>✔ Tư tưởng Hồ Chí Minh – kim chỉ nam cho dân tộc Việt Nam</li>
-                        </ul>
-
                         <p>
-                            Cuộc đời của Hồ Chí Minh là bản anh hùng ca bất diệt của dân tộc Việt Nam.
-                            Từ hành trình ra đi tìm đường cứu nước, Người đã cống hiến trọn đời cho độc lập, tự do của
-                            Tổ quốc.
-                            Bác sống giản dị, thanh bạch và luôn hết lòng vì nhân dân.
-                            Tên tuổi và sự nghiệp của Người sẽ mãi trường tồn cùng non sông, đất nước.
+                            Hồ Chí Minh (1890 – 1969) là vị lãnh tụ thiên tài của cách mạng Việt Nam, người đã dành trọn cuộc đời mình cho sự nghiệp giải phóng dân tộc, thống nhất đất nước và hạnh phúc của nhân dân.
                         </p>
-
+                        <p class="mb-0">
+                            Từ năm 1911, Người rời Tổ quốc ra đi tìm đường cứu nước, trải qua hơn 30 năm bôn ba khắp thế giới. Người tiếp thu tinh hoa nhân loại, tìm ra con đường cách mạng đúng đắn cho dân tộc Việt Nam.
+                        </p>
                     </div>
-
                 </div>
+                <div class="col-lg-6 text-center">
+                    <img src="../IMG/anh_Bac_Ho_2.webp" class="img-fluid img-custom-styled" alt="Chủ tịch Hồ Chí Minh">
+                </div>
+            </div>
 
+            <!-- PHẦN II: TẦM VÓC VĨ NHÂN -->
+            <div class="row g-4 mb-5 align-items-center flex-column-reverse flex-lg-row">
+                <div class="col-lg-6 text-center">
+                    <img src="../IMG/tieu-su-bac-ho-10.jpg" class="img-fluid img-custom-styled" alt="Bác Hồ">
+                </div>
+                <div class="col-lg-6">
+                    <div class="text-box">
+                        <div class="section-title">
+                            <i class="bi bi-award-fill text-warning"></i> II. Tầm vóc vĩ nhân thời đại
+                        </div>
+                        <p>
+                            Chủ tịch Hồ Chí Minh – tên khai sinh là Nguyễn Sinh Cung, sinh ngày 19/5/1890 tại Kim Liên, Nam Đàn, Nghệ An – là lãnh tụ thiên tài của cách mạng Việt Nam, Anh hùng giải phóng dân tộc, Danh nhân văn hóa kiệt xuất.
+                        </p>
+                        <p>
+                            Không chỉ là người sáng lập và rèn luyện Đảng Cộng sản Việt Nam, Người còn là linh hồn của cuộc Cách mạng Tháng Tám năm 1945, khai sinh ra nước Việt Nam Dân chủ Cộng hòa – nhà nước công nông đầu tiên ở Đông Nam Á.
+                        </p>
+                        <p class="mb-0">
+                            Cuộc đời của Người là sự hòa quyện giữa <strong>trí tuệ lớn – bản lĩnh thép – trái tim nhân hậu</strong>. Dù ở cương vị lãnh tụ tối cao, Người vẫn giữ phong cách sống giản dị, khiêm nhường, gần gũi với nhân dân, xứng đáng với hai chữ thiêng liêng: <strong>BÁC HỒ</strong>.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHẦN III: NHỮNG CÂU CHUYỆN GIẢN DỊ -->
+            <div class="row g-4 mb-5 align-items-center">
+                <div class="col-lg-6">
+                    <div class="text-box">
+                        <div class="section-title">
+                            <i class="bi bi-heart-fill text-danger"></i> III. Câu chuyện giản dị – Bài học lớn
+                        </div>
+
+                        <div class="story-card">
+                            <h5>1. Chiếc áo vá vai</h5>
+                            <p>Dù là Chủ tịch nước, Bác vẫn mặc áo đã sờn, vá nhiều chỗ. Khi cán bộ đề nghị may áo mới, Bác nói: <em>“Áo còn mặc được, đừng lãng phí.”</em></p>
+                            <div class="story-lesson">→ Bài học: Sống tiết kiệm, đặt lợi ích nhân dân lên trên bản thân.</div>
+                        </div>
+
+                        <div class="story-card">
+                            <h5>2. Bác Hồ với thiếu nhi</h5>
+                            <p>Mỗi dịp Tết Trung thu, Bác luôn gửi thư chúc Tết các cháu. Người coi trẻ em là “mầm non của đất nước”.</p>
+                            <div class="story-lesson">→ Bài học: Quan tâm thế hệ tương lai chính là xây dựng tương lai dân tộc.</div>
+                        </div>
+
+                        <div class="story-card mb-0">
+                            <h5>3. Bữa cơm đạm bạc</h5>
+                            <p>Bữa ăn của Bác chỉ có cá kho, rau luộc và bát canh. Người từng nhắc: <em>“Dân còn khổ, Bác không thể sống sung sướng.”</em></p>
+                            <div class="story-lesson">→ Bài học: Lãnh đạo phải đồng cam cộng khổ với nhân dân.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <img src="../IMG/36.jpg" class="img-fluid img-custom-styled" alt="Bác Hồ với thiếu nhi">
+                        </div>
+                        <div class="col-12">
+                            <img src="../IMG/bac ho 3.jpg" class="img-fluid img-custom-styled" alt="Bác Hồ làm việc">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ẢNH TUYÊN NGÔN ĐỘC LẬP -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-12 text-center">
+                    <img src="../IMG/2.jpg" class="img-fluid img-custom-styled" style="max-width:900px;" alt="Tuyên ngôn độc lập">
+                    <p class="text-muted fst-italic mt-2">Bản Tuyên ngôn độc lập - Khai sinh nước Việt Nam Dân chủ Cộng hòa.</p>
+                </div>
+            </div>
+
+            <!-- PHẦN IV: GIÁ TRỊ VĨNH HẰNG -->
+            <div class="vinh-hang-box">
+                <h3>🌟 IV. Giá Trị Vĩnh Hằng</h3>
+                <ul class="vinh-hang-list">
+                    <li><i class="bi bi-check-circle-fill"></i> Người sáng lập Đảng Cộng sản Việt Nam</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Lãnh tụ Cách mạng Tháng Tám 1945</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Chủ tịch nước đầu tiên của Việt Nam</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Biểu tượng đạo đức và lòng yêu nước</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Tư tưởng Hồ Chí Minh – Kim chỉ nam dân tộc</li>
+                </ul>
+                <p class="text-center text-light-50 fst-italic mb-0 fs-6" style="color: #e0d0b0;">
+                    "Cuộc đời của Chủ tịch Hồ Chí Minh là bản anh hùng ca bất diệt của dân tộc Việt Nam. Bác sống giản dị, thanh bạch và luôn hết lòng vì nhân dân. Tên tuổi và sự nghiệp của Người sẽ mãi trường tồn cùng non sông, đất nước."
+                </p>
             </div>
 
         </div>
     </section>
 
-    <!-- ================= FOOTER ================= -->
-    <footer class="text-light pt-5">
+    <!-- FOOTER ĐỒNG BỘ -->
+    <footer class="footer-modern">
         <div class="container">
-            <div class="row g-4">
-
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="footer-title">DÂN TA PHẢI BIẾT SỬ TA</h5>
-                    <p class="text-secondary">
-                        Website tái hiện lịch sử Việt Nam qua từng thời kỳ,
-                        tôn vinh những vị anh hùng làm rạng danh dân tộc.
-                    </p>
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-12 footer-brand">
+                    <h3>SỬ VIỆT ANH HÙNG</h3>
+                    <p class="pe-lg-4 text-secondary">Nền tảng số hóa dữ liệu lịch sử nước nhà, cầu nối thế hệ trẻ khám phá cội nguồn ngàn năm văn hiến bất khuất.</p>
                 </div>
 
-                <div class="col-lg-4 col-md-6">
-                    <h5 class="footer-title">LIÊN HỆ</h5>
-                    <ul class="list-unstyled text-secondary">
-                        <li><i class="bi bi-geo-alt-fill"></i> Việt Nam</li>
-                        <li><i class="bi bi-envelope-fill"></i> contact@dantaphaibietsuta.vn</li>
-                        <li><i class="bi bi-telephone-fill"></i> 0793 200 222</li>
-                    </ul>
-                </div>
-
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="footer-title">THỜI KỲ</h5>
+                <div class="col-lg-3 col-md-4 footer-links-col">
+                    <h5>Hệ Thống Triều Đại</h5>
                     <ul class="list-unstyled">
-                        <li><a href="#" class="text-secondary text-decoration-none">Thời dựng nước</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Bắc thuộc</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Phong kiến</a></li>
-                        <li><a href="#" class="text-secondary text-decoration-none">Hiện đại</a></li>
+                        <li><a href="#">Thời Kỳ Dựng Nước Văn Lang</a></li>
+                        <li><a href="#">Kỷ Nguyên Độc Lập Phong Kiến</a></li>
+                        <li><a href="#">Lịch Sử Cận Đại & Hiện Đại</a></li>
                     </ul>
                 </div>
 
-                <div class="col-lg-2 col-md-6">
-                    <h5 class="footer-title">NHẬN TIN</h5>
-                    <div class="input-group">
-                        <input type="email" class="form-control" placeholder="Email của bạn">
-                        <button class="btn btn-warning fw-bold">GỬI</button>
+                <div class="col-lg-2 col-md-4 footer-links-col">
+                    <h5>Liên kết nhanh</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="../index.html">Trang chủ</a></li>
+                        <li><a href="../toivaweb.html">Tôi và Web</a></li>
+                        <li><a href="../toivaweb.html">Giới thiệu</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3 col-md-4">
+                    <div class="footer-subscribe">
+                        <h5 style="color: #fff; margin-bottom: 22px;">Đăng Ký Nhận Tin</h5>
+                        <div class="subscribe-form-box">
+                            <input type="email" placeholder="Email của bạn...">
+                            <button type="button">Gửi</button>
+                        </div>
                     </div>
                 </div>
-
             </div>
 
-            <hr class="border-secondary my-4">
-
-            <div class="text-center text-secondary pb-3">
-                © 2026 Dân ta phải biết sử ta | Lịch sử Việt Nam
+            <div class="footer-bottom text-center text-secondary">
+                © 2026 Sử Việt Anh Hùng | Bảo lưu mọi quyền bản quyền tư liệu số.
             </div>
         </div>
     </footer>
 
+    <!-- BOOTSTRAP SCRIPT -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 

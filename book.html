@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 
@@ -8,8 +7,10 @@
     <title>Góc Sách - Sử Việt Anh Hùng</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
 
     <style>
         * {
@@ -20,10 +21,10 @@
 
         body {
             font-family: 'Poppins', sans-serif;
-            background: #f4f1ea; 
+            background: #f4f1ea;
             color: #2b2b2b;
             overflow-x: hidden;
-            scroll-behavior: smooth; 
+            scroll-behavior: smooth;
             display: flex;
             flex-direction: column;
             min-height: 100vh;
@@ -36,7 +37,7 @@
 
         /* HEADER */
         header {
-            height: 90px; 
+            height: 90px;
             background: #11161b;
             display: flex;
             align-items: center;
@@ -76,18 +77,18 @@
 
         /* NAV */
         .custom-navbar {
-            background: #3a070d; 
+            background: #3a070d;
             padding: 0;
-            position: sticky; 
-            top: 0;          
-            z-index: 1050;   
+            position: sticky;
+            top: 0;
+            z-index: 1050;
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
         }
 
         .custom-navbar .navbar-nav {
             width: 100%;
             display: flex;
-            justify-content: center; 
+            justify-content: center;
             gap: 5px;
         }
 
@@ -95,7 +96,7 @@
             color: #e2ded5 !important;
             font-weight: 500;
             font-size: 14.5px;
-            padding: 15px 20px !important; 
+            padding: 15px 20px !important;
             transition: all .3s ease;
             display: flex !important;
             align-items: center;
@@ -103,7 +104,7 @@
         }
 
         .nav-icon {
-            font-size: 18px; 
+            font-size: 18px;
             color: #ffc107;
         }
 
@@ -182,7 +183,7 @@
             line-height: 1.6;
         }
 
-        /* TÌM KIẾM ĐẸP HƠN */
+
         .search-container {
             max-width: 650px;
             margin: 0 auto 50px auto;
@@ -265,7 +266,7 @@
             max-height: 100%;
             max-width: 100%;
             object-fit: contain;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.12);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
             transition: transform 0.3s;
         }
 
@@ -392,7 +393,7 @@
         .modal-preview-img {
             max-height: 320px;
             object-fit: contain;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
             border-radius: 8px;
             margin-bottom: 25px;
         }
@@ -502,10 +503,10 @@
 
         .subscribe-form-box {
             display: flex;
-            background: rgba(255,255,255,0.05);
+            background: rgba(255, 255, 255, 0.05);
             padding: 6px;
             border-radius: 12px;
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
 
         .subscribe-form-box input {
@@ -538,19 +539,48 @@
         .footer-bottom {
             margin-top: 60px;
             padding-top: 25px;
-            border-top: 1px solid rgba(255,255,255,0.05);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
             font-size: 13px;
         }
 
         /* RESPONSIVE */
         @media(max-width:991px) {
-            header { padding: 0 20px; height: auto; padding-top: 15px; padding-bottom: 15px; }
-            .logo img { width: 50px; height: 50px; }
-            .logo-text h1 { font-size: 20px; }
-            .custom-navbar .navbar-nav { flex-direction: column; padding: 10px 0; }
-            .nav-item-mega:hover .mega-menu { display: none; }
-            .modal-left-panel { height: auto; border-right: none; border-bottom: 1px solid #e1dbcd; padding: 20px; }
-            .modal-right-panel { height: auto; padding: 20px; }
+            header {
+                padding: 0 20px;
+                height: auto;
+                padding-top: 15px;
+                padding-bottom: 15px;
+            }
+
+            .logo img {
+                width: 50px;
+                height: 50px;
+            }
+
+            .logo-text h1 {
+                font-size: 20px;
+            }
+
+            .custom-navbar .navbar-nav {
+                flex-direction: column;
+                padding: 10px 0;
+            }
+
+            .nav-item-mega:hover .mega-menu {
+                display: none;
+            }
+
+            .modal-left-panel {
+                height: auto;
+                border-right: none;
+                border-bottom: 1px solid #e1dbcd;
+                padding: 20px;
+            }
+
+            .modal-right-panel {
+                height: auto;
+                padding: 20px;
+            }
         }
     </style>
 </head>
@@ -636,9 +666,10 @@
 
     <main class="main-content">
         <div class="container">
-            
+
             <h2 class="page-title">GÓC SÁCH LỊCH SỬ</h2>
-            <p class="page-subtitle">Khám phá kho tàng tri thức lịch sử hào hùng qua những trang sách cổ điển và hiện đại được tuyển chọn kỹ lưỡng.</p>
+            <p class="page-subtitle">Khám phá kho tàng tri thức lịch sử hào hùng qua những trang sách cổ điển và hiện
+                đại được tuyển chọn kỹ lưỡng.</p>
 
             <div class="search-container">
                 <div class="search-box-custom">
@@ -648,7 +679,7 @@
             </div>
 
             <div class="row g-4" id="bookContainer">
-                
+
                 <div class="col-lg-3 col-md-6 book-item" id="book-1">
                     <div class="book-card">
                         <div class="book-img-box">
@@ -686,7 +717,7 @@
                 <div class="col-lg-3 col-md-6 book-item" id="book-3">
                     <div class="book-card">
                         <div class="book-img-box">
-                            <img src="IMG/sach3.jpg"alt="Lịch Sử Việt Nam Bằng Tranh">
+                            <img src="IMG/sach3.jpg" alt="Lịch Sử Việt Nam Bằng Tranh">
                         </div>
                         <div class="book-info">
                             <span class="book-tag">Sách tranh</span>
@@ -720,11 +751,12 @@
                 <div class="col-lg-3 col-md-6 book-item" id="book-5">
                     <div class="book-card">
                         <div class="book-img-box">
-                            <img src="IMG/sach5.jpg"alt="Lịch Sử Việt Nam">
+                            <img src="IMG/sach5.jpg" alt="Lịch Sử Việt Nam">
                         </div>
                         <div class="book-info">
                             <span class="book-tag">Chính sử</span>
-                            <h4 class="book-title" title="Lịch Sử Việt Nam từ nguồn gốc đến giữa thế kỷ XX">Lịch Sử Việt Nam</h4>
+                            <h4 class="book-title" title="Lịch Sử Việt Nam từ nguồn gốc đến giữa thế kỷ XX">Lịch Sử Việt
+                                Nam</h4>
                             <p class="book-author">Tác giả: Lê Thành Khôi</p>
                             <div class="book-footer">
                                 <span class="book-price">290.000đ</span>
@@ -754,7 +786,7 @@
                 <div class="col-lg-3 col-md-6 book-item" id="book-7">
                     <div class="book-card">
                         <div class="book-img-box">
-                            <img src="IMG/sach7.jpg"alt="Lịch Sử Chữ Quốc Ngữ">
+                            <img src="IMG/sach7.jpg" alt="Lịch Sử Chữ Quốc Ngữ">
                         </div>
                         <div class="book-info">
                             <span class="book-tag">Nghiên cứu</span>
@@ -771,11 +803,12 @@
                 <div class="col-lg-3 col-md-6 book-item" id="book-8">
                     <div class="book-card">
                         <div class="book-img-box">
-                            <img src="IMG/sach8.jpg"alt="Bác Hồ Viết Di Chúc">
+                            <img src="IMG/sach8.jpg" alt="Bác Hồ Viết Di Chúc">
                         </div>
                         <div class="book-info">
                             <span class="book-tag">Hồi ký</span>
-                            <h4 class="book-title" title="Bác Hồ Viết Di Chúc Và Di Chúc Của Bác">Bác Hồ Viết Di Chúc</h4>
+                            <h4 class="book-title" title="Bác Hồ Viết Di Chúc Và Di Chúc Của Bác">Bác Hồ Viết Di Chúc
+                            </h4>
                             <p class="book-author">Tác giả: Vũ Kỳ</p>
                             <div class="book-footer">
                                 <span class="book-price">155.000đ</span>
@@ -788,7 +821,7 @@
                 <div class="col-lg-3 col-md-6 book-item" id="book-9">
                     <div class="book-card">
                         <div class="book-img-box">
-                            <img src="IMG/sach9.jpg"  alt="Tìm hiểu Lịch sử Nam Bộ">
+                            <img src="IMG/sach9.jpg" alt="Tìm hiểu Lịch sử Nam Bộ">
                         </div>
                         <div class="book-info">
                             <span class="book-tag">Nghiên cứu</span>
@@ -805,11 +838,12 @@
                 <div class="col-lg-3 col-md-6 book-item" id="book-10">
                     <div class="book-card">
                         <div class="book-img-box">
-                            <img src="IMG/sach10.jpg"alt="Danh tướng Việt Nam">
+                            <img src="IMG/sach10.jpg" alt="Danh tướng Việt Nam">
                         </div>
                         <div class="book-info">
                             <span class="book-tag">Truyện ký</span>
-                            <h4 class="book-title" title="Danh Tướng Việt Nam Qua Các Triều Đại">Danh Tướng Việt Nam</h4>
+                            <h4 class="book-title" title="Danh Tướng Việt Nam Qua Các Triều Đại">Danh Tướng Việt Nam
+                            </h4>
                             <p class="book-author">Tác giả: Nguyễn Khắc Thuần</p>
                             <div class="book-footer">
                                 <span class="book-price">195.000đ</span>
@@ -839,7 +873,7 @@
                 <div class="col-lg-3 col-md-6 book-item" id="book-12">
                     <div class="book-card">
                         <div class="book-img-box">
-                            <img src="IMG/sach12.jpg"  alt="Khâm Định Việt Sử">
+                            <img src="IMG/sach12.jpg" alt="Khâm Định Việt Sử">
                         </div>
                         <div class="book-info">
                             <span class="book-tag">Chính sử</span>
@@ -877,7 +911,8 @@
                         </div>
                         <div class="book-info">
                             <span class="book-tag">Sách tranh</span>
-                            <h4 class="book-title" title="Anh Hùng Lý Thường Kiệt bằng tranh">Lý Thường Kiệt bằng tranh</h4>
+                            <h4 class="book-title" title="Anh Hùng Lý Thường Kiệt bằng tranh">Lý Thường Kiệt bằng tranh
+                            </h4>
                             <p class="book-author">Tác giả: Nhiều tác giả</p>
                             <div class="book-footer">
                                 <span class="book-price">125.000đ</span>
@@ -890,7 +925,7 @@
                 <div class="col-lg-3 col-md-6 book-item" id="book-15">
                     <div class="book-card">
                         <div class="book-img-box">
-                            <img src="IMG/sach15.jpg"alt="Hào kiệt Lam Sơn">
+                            <img src="IMG/sach15.jpg" alt="Hào kiệt Lam Sơn">
                         </div>
                         <div class="book-info">
                             <span class="book-tag">Truyện ký</span>
@@ -924,7 +959,7 @@
                 <div class="col-lg-3 col-md-6 book-item" id="book-17">
                     <div class="book-card">
                         <div class="book-img-box">
-                            <img src="IMG/sach17.jpg"alt="Lịch Sử Vương Triều Lý-Trần">
+                            <img src="IMG/sach17.jpg" alt="Lịch Sử Vương Triều Lý-Trần">
                         </div>
                         <div class="book-info">
                             <span class="book-tag">Nghiên cứu</span>
@@ -958,7 +993,9 @@
                 <div class="col-lg-3 col-md-6 book-item" id="book-19">
                     <div class="book-card">
                         <div class="book-img-box">
-                            <img src="IMG/sach19.jpg" onerror="this.src='https://images.unsplash.com/photo-1543002588-bfa74002ed7e?q=80&w=200&auto=format&fit=crop'" alt="Tranh truyện lịch sử Hai Bà Trưng">
+                            <img src="IMG/sach19.jpg"
+                                onerror="this.src='https://images.unsplash.com/photo-1543002588-bfa74002ed7e?q=80&w=200&auto=format&fit=crop'"
+                                alt="Tranh truyện lịch sử Hai Bà Trưng">
                         </div>
                         <div class="book-info">
                             <span class="book-tag">Truyện kí</span>
@@ -975,7 +1012,9 @@
                 <div class="col-lg-3 col-md-6 book-item" id="book-20">
                     <div class="book-card">
                         <div class="book-img-box">
-                            <img src="IMG/sach20.jpg" onerror="this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=200&auto=format&fit=crop'" alt="Đại Nam Thực Lục">
+                            <img src="IMG/sach20.jpg"
+                                onerror="this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=200&auto=format&fit=crop'"
+                                alt="Đại Nam Thực Lục">
                         </div>
                         <div class="book-info">
                             <span class="book-tag">Chính sử</span>
@@ -994,7 +1033,7 @@
         </div>
     </main>
 
-    
+
     </div>
 
     <footer class="footer-modern">
@@ -1002,7 +1041,8 @@
             <div class="row g-5">
                 <div class="col-lg-4 col-md-12 footer-brand">
                     <h3>SỬ VIỆT ANH HÙNG</h3>
-                    <p class="pe-lg-4 text-secondary">Nền tảng số hóa dữ liệu lịch sử nước nhà, cầu nối thế hệ trẻ khám phá cội nguồn ngàn năm văn hiến bất khuất.</p>
+                    <p class="pe-lg-4 text-secondary">Nền tảng số hóa dữ liệu lịch sử nước nhà, cầu nối thế hệ trẻ khám
+                        phá cội nguồn ngàn năm văn hiến bất khuất.</p>
                 </div>
 
                 <div class="col-lg-3 col-md-4 footer-links-col">
@@ -1040,8 +1080,120 @@
         </div>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
+<!-- NÚT MỞ GIỎ HÀNG NỔI GÓC DƯỚI -->
+    <button id="btnOpenCart" class="btn btn-warning position-fixed bottom-0 end-0 m-4 rounded-circle shadow-lg fw-bold p-3" style="z-index: 1000;">
+        🛒 Giỏ hàng (<span id="cartBadge">0</span>)
+    </button>
+
+    <!-- 1. MODAL CHI TIẾT SÁCH (Bên trái Giới thiệu - Bên phải Đặt hàng) -->
+    <div class="modal fade" id="bookDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-warning">
+                    <h5 class="modal-title fw-bold" id="detailTitle">Chi Tiết Sách</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row">
+                        <!-- BÊN TRÁI: HÌNH ẢNH & GIỚI THIỆU -->
+                        <div class="col-md-5 text-center border-end">
+                            <img id="detailImg" src="" class="img-fluid rounded mb-3" style="max-height: 250px;">
+                            <p id="detailDesc" class="text-muted small text-start">Sách lịch sử tuyển chọn nội dung đặc sắc, giúp người đọc hiểu sâu hơn về cội nguồn dân tộc Việt Nam.</p>
+                        </div>
+                        
+                        <!-- BÊN PHẢI: GIÁ & ĐẶT HÀNG -->
+                        <div class="col-md-7 ps-md-4">
+                            <h4 id="detailBookName" class="fw-bold text-danger">Tên Sách</h4>
+                            <p class="text-secondary" id="detailAuthor">Tác giả: ...</p>
+                            <h3 class="text-danger fw-bold my-3" id="detailPrice">0đ</h3>
+                            
+                            <div class="mb-3 d-flex align-items-center gap-2">
+                                <label class="fw-bold">Số lượng:</label>
+                                <input type="number" id="detailQty" class="form-control text-center" value="1" min="1" style="width: 80px;">
+                            </div>
+
+                            <div class="d-grid gap-2 mt-4">
+                                <button class="btn btn-outline-danger fw-bold" id="btnAddCart">🛒 Thêm Vào Giỏ Hàng</button>
+                                <button class="btn btn-danger fw-bold" id="btnBuyNow">⚡ Mua Ngay (Thanh Toán)</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. MODAL GIỎ HÀNG & FORM THANH TOÁN -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-dark text-white">
+                    <h5 class="modal-title fw-bold">🛒 Giỏ Hàng & Thanh Toán</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <!-- BƯỚC 1: XEM GIỎ HÀNG -->
+                    <div id="stepCart">
+                        <table class="table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Sách</th>
+                                    <th>Giá</th>
+                                    <th>SL</th>
+                                    <th>Tổng</th>
+                                    <th>Xóa</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartBody"></tbody>
+                        </table>
+                        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
+                            <h5 class="fw-bold m-0">Tổng tiền: <span id="cartTotal" class="text-danger">0đ</span></h5>
+                            <button class="btn btn-danger fw-bold" id="btnNext">Tiến hành thanh toán ➔</button>
+                        </div>
+                    </div>
+
+                    <!-- BƯỚC 2: FORM ĐẶT HÀNG -->
+                    <div id="stepCheckout" style="display: none;">
+                        <form id="payForm">
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Họ và tên *</label>
+                                <input type="text" id="custName" class="form-control" required placeholder="Nguyễn Văn A">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Số điện thoại *</label>
+                                <input type="tel" id="custPhone" class="form-control" required placeholder="0901234567">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-bold">Địa chỉ giao hàng *</label>
+                                <input type="text" id="custAddr" class="form-control" required placeholder="Số 123, Hà Nội">
+                            </div>
+                            <div class="d-flex justify-content-between mt-4">
+                                <button type="button" class="btn btn-secondary" id="btnBack">⬅ Quay lại giỏ hàng</button>
+                                <button type="submit" class="btn btn-success fw-bold">Xác nhận Đặt Hàng 🚀</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- BƯỚC 3: THÀNH CÔNG -->
+                    <div id="stepSuccess" class="text-center py-4" style="display: none;">
+                        <h3 class="text-success fw-bold">🎉 Đặt Hàng Thành Công!</h3>
+                        <p id="successText" class="text-muted mt-2"></p>
+                        <button type="button" class="btn btn-primary mt-3" data-bs-dismiss="modal">Hoàn tất</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- KẾT NỐI FILE JS/BOOK.JS -->
+    <script src="JS/book.js"></script>
 </body>
 
 </html>
