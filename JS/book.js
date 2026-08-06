@@ -29,9 +29,8 @@ document.getElementById("inputSearch").oninput = timKiem;
 
 
 
-// =========================================================
 // 1. KHO DỮ LIỆU THÔNG TIN CHÍNH XÁC CHO 20 CUỐN SÁCH
-// =========================================================
+
 const booksData = {
     1: { nxb: "NXB Khoa Học Xã Hội", namXB: "2018", desc: "Đại Việt Sử Ký Toàn Thư do Ngô Sĩ Liên biên soạn. Tác phẩm ghi lại trọn vẹn tiến trình lịch sử nước Việt từ truyền thuyết Hồng Bàng đến triều nhà Hậu Lê." },
     2: { nxb: "NXB Kim Đồng", namXB: "2021", desc: "Tác phẩm văn học lịch sử khắc họa hình tượng Trần Quốc Toản căm thù giặc bóp nát quả cam, chiêu binh mãi mã giương cờ 'Phá cường địch báo hoàng ân'." },
