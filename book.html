@@ -582,6 +582,146 @@
                 padding: 20px;
             }
         }
+        #bookDetailModal .border-end {
+            border-right: 1px solid #e1dbcd !important;
+        }
+        #checkoutBookImage {
+            max-height: 250px;
+            object-fit: contain;
+        }
+        #qrSection img {
+            max-width: 200px;
+        }
+
+        .modal-fullscreen-custom .modal-dialog {
+            width: 100vw;
+            max-width: 100%;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .modal-fullscreen-custom .modal-content {
+            height: 100%;
+            border: none;
+            border-radius: 0;
+            background: #faf8f5;
+        }
+
+        .modal-fullscreen-custom .modal-header {
+            background: #3a070d;
+            color: #ffc107;
+            border-bottom: 2px solid #ffc107;
+            border-radius: 0;
+        }
+
+        .modal-left-panel {
+            background: #ffffff;
+            border-right: 1px solid #e1dbcd;
+            height: calc(100vh - 70px);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .modal-right-panel {
+            height: calc(100vh - 70px);
+            overflow-y: auto;
+            padding: 40px;
+        }
+
+        .modal-preview-img {
+            max-height: 300px;
+            object-fit: contain;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .modal-book-desc {
+            font-size: 14.5px;
+            color: #555;
+            line-height: 1.7;
+            text-align: justify;
+            max-width: 550px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            max-width: 150px;
+        }
+
+        .quantity-control button {
+            background: #3a070d;
+            color: white;
+            border: none;
+            width: 38px;
+            height: 38px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 6px;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .quantity-control button:hover {
+            background: #a81c24;
+        }
+
+        .quantity-control input {
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid #e1dbcd;
+            border-radius: 6px;
+            height: 38px;
+            background: #fff;
+        }
+        
+        /* GIỎ HÀNG NỔI GÓC DƯỚI PHẢI */
+        .floating-cart-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #a81c24;
+            color: #ffffff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            box-shadow: 0 8px 20px rgba(168, 28, 36, 0.4);
+            border: 2px solid #ffffff;
+            cursor: pointer;
+            z-index: 1040;
+            transition: transform 0.3s;
+        }
+
+        .floating-cart-btn:hover {
+            transform: scale(1.1);
+            background: #3a070d;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ffc107;
+            color: #3a070d;
+            font-size: 12px;
+            font-weight: bold;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
     </style>
 </head>
 
@@ -1013,7 +1153,7 @@
                     <div class="book-card">
                         <div class="book-img-box">
                             <img src="IMG/sach20.jpg"
-                                onerror="this.src='https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=200&auto=format&fit=crop'"
+                                
                                 alt="Đại Nam Thực Lục">
                         </div>
                         <div class="book-info">
@@ -1079,107 +1219,162 @@
             </div>
         </div>
     </footer>
+    <!-- NÚT GIỎ HÀNG NỔI GÓC PHẢI MÀN HÌNH -->
+    <div class="floating-cart-btn" id="btnFloatingCart" title="Xem giỏ hàng / Đặt mua">
+        🛒
+        <span class="cart-badge" id="cartBadgeCount">0</span>
+    </div>
 
-
-<!-- NÚT MỞ GIỎ HÀNG NỔI GÓC DƯỚI -->
-    <button id="btnOpenCart" class="btn btn-warning position-fixed bottom-0 end-0 m-4 rounded-circle shadow-lg fw-bold p-3" style="z-index: 1000;">
-        🛒 Giỏ hàng (<span id="cartBadge">0</span>)
-    </button>
-
-    <!-- 1. MODAL CHI TIẾT SÁCH (Bên trái Giới thiệu - Bên phải Đặt hàng) -->
-    <div class="modal fade" id="bookDetailModal" tabindex="-1">
+    <!-- 1. MODAL BẢNG GIỎ HÀNG (HIỆN RA KHI BẤM "THÊM VÀO GIỎ HÀNG" HOẶC BẤM ICON GIỎ HÀNG) -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header bg-dark text-warning">
-                    <h5 class="modal-title fw-bold" id="detailTitle">Chi Tiết Sách</h5>
+            <div class="modal-content border-0 shadow-lg">
+                <div class="modal-header bg-dark text-warning border-bottom border-warning">
+                    <h5 class="modal-title fw-bold">🛒 Giỏ Hàng Của Bạn</h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
                 <div class="modal-body p-4">
-                    <div class="row">
-                        <!-- BÊN TRÁI: HÌNH ẢNH & GIỚI THIỆU -->
-                        <div class="col-md-5 text-center border-end">
-                            <img id="detailImg" src="" class="img-fluid rounded mb-3" style="max-height: 250px;">
-                            <p id="detailDesc" class="text-muted small text-start">Sách lịch sử tuyển chọn nội dung đặc sắc, giúp người đọc hiểu sâu hơn về cội nguồn dân tộc Việt Nam.</p>
-                        </div>
-                        
-                        <!-- BÊN PHẢI: GIÁ & ĐẶT HÀNG -->
-                        <div class="col-md-7 ps-md-4">
-                            <h4 id="detailBookName" class="fw-bold text-danger">Tên Sách</h4>
-                            <p class="text-secondary" id="detailAuthor">Tác giả: ...</p>
-                            <h3 class="text-danger fw-bold my-3" id="detailPrice">0đ</h3>
-                            
-                            <div class="mb-3 d-flex align-items-center gap-2">
-                                <label class="fw-bold">Số lượng:</label>
-                                <input type="number" id="detailQty" class="form-control text-center" value="1" min="1" style="width: 80px;">
-                            </div>
-
-                            <div class="d-grid gap-2 mt-4">
-                                <button class="btn btn-outline-danger fw-bold" id="btnAddCart">🛒 Thêm Vào Giỏ Hàng</button>
-                                <button class="btn btn-danger fw-bold" id="btnBuyNow">⚡ Mua Ngay (Thanh Toán)</button>
-                            </div>
-                        </div>
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle text-center mb-0">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th class="text-start">Tên sách</th>
+                                    <th>Đơn giá</th>
+                                    <th>Số lượng</th>
+                                    <th>Thành tiền</th>
+                                    <th>Thao tác</th>
+                                </tr>
+                            </thead>
+                            <tbody id="cartTableBody">
+                                <!-- Tự động đổ danh sách sách mua tại đây -->
+                            </tbody>
+                        </table>
                     </div>
+
+                    <div class="d-flex justify-content-between align-items-center pt-3 mt-3 border-top">
+                        <h5 class="fw-bold mb-0">Tổng tiền giỏ hàng:</h5>
+                        <span class="fs-4 fw-bold text-danger" id="cartTotalMoney">0đ</span>
+                    </div>
+                </div>
+                <div class="modal-footer bg-light">
+                    <button type="button" class="btn btn-secondary fw-bold" data-bs-dismiss="modal">Thêm sách khác</button>
+                    <button type="button" class="btn btn-danger fw-bold fs-6" id="btnGoToCheckout">⚡ Tiến Hành Thanh Toán</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- 2. MODAL GIỎ HÀNG & FORM THANH TOÁN -->
-    <div class="modal fade" id="cartModal" tabindex="-1">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
+    <!-- 2. FULLSCREEN MODAL CHI TIẾT SÁCH & THANH TOÁN 2 CỘT -->
+    <div class="modal fade modal-fullscreen-custom" id="checkoutModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
             <div class="modal-content">
-                <div class="modal-header bg-dark text-white">
-                    <h5 class="modal-title fw-bold">🛒 Giỏ Hàng & Thanh Toán</h5>
+                <div class="modal-header">
+                    <h5 class="modal-title fw-bold" style="font-family: 'Playfair Display', serif;">
+                        📖 Chi Tiết Sách & Đặt Hàng Nhanh
+                    </h5>
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
                 </div>
-                <div class="modal-body p-4">
-                    <!-- BƯỚC 1: XEM GIỎ HÀNG -->
-                    <div id="stepCart">
-                        <table class="table align-middle">
-                            <thead>
-                                <tr>
-                                    <th>Sách</th>
-                                    <th>Giá</th>
-                                    <th>SL</th>
-                                    <th>Tổng</th>
-                                    <th>Xóa</th>
-                                </tr>
-                            </thead>
-                            <tbody id="cartBody"></tbody>
-                        </table>
-                        <div class="d-flex justify-content-between align-items-center mt-3 pt-3 border-top">
-                            <h5 class="fw-bold m-0">Tổng tiền: <span id="cartTotal" class="text-danger">0đ</span></h5>
-                            <button class="btn btn-danger fw-bold" id="btnNext">Tiến hành thanh toán ➔</button>
+                <div class="modal-body p-0">
+                    <div class="container-fluid h-100">
+                        <div class="row h-100">
+                            
+                            <!-- CỘT BÊN TRÁI: ẢNH & THÔNG TIN TÁC PHẨM CHI TIẾT -->
+                            <div class="col-lg-6 modal-left-panel text-center">
+                                <img id="previewBookImg" src="" alt="Ảnh xem trước" class="modal-preview-img">
+                                <div>
+                                    <span id="previewBookTag" class="badge bg-danger mb-2 text-uppercase">Thể loại</span>
+                                    <h3 id="previewBookTitle" class="fw-bold mb-1" style="font-family: 'Playfair Display', serif; color: #3a070d;">Tên sách</h3>
+                                    <p id="previewBookAuthor" class="text-secondary italic mb-2">Tác giả</p>
+                                    <p class="small text-muted mb-3">
+                                        <b>Nhà xuất bản:</b> <span id="previewBookPublisher">...</span> | 
+                                        <b>Năm xuất bản:</b> <span id="previewBookYear">...</span>
+                                    </p>
+                                </div>
+                                <hr class="w-50 my-2" style="border-color: #e1dbcd;">
+                                <p id="previewBookDesc" class="modal-book-desc text-secondary">
+                                    Đang tải tóm tắt giới thiệu tác phẩm...
+                                </p>
+                            </div>
+                            
+                            <!-- CỘT BÊN PHẢI: FORM THANH TOÁN -->
+                            <div class="col-lg-6 modal-right-panel" style="background: #faf8f5;">
+                                <h4 class="fw-bold mb-4" style="font-family: 'Playfair Display', serif; color: #3a070d;">Thông Tin Đơn Hàng</h4>
+                                
+                                <form id="orderForm">
+                                    <div class="mb-3 row align-items-center">
+                                        <label class="col-sm-4 col-form-label fw-bold text-secondary">Đơn giá:</label>
+                                        <div class="col-sm-8">
+                                            <span id="previewBookPrice" class="fs-4 fw-bold text-danger">0đ</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4 row align-items-center">
+                                        <label class="col-sm-4 col-form-label fw-bold text-secondary">Số lượng mua:</label>
+                                        <div class="col-sm-8">
+                                            <div class="quantity-control">
+                                                <button type="button" id="btnMinus">-</button>
+                                                <input type="number" id="inputQuantity" class="form-control" value="1" min="1" readonly>
+                                                <button type="button" id="btnPlus">+</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-4 p-3 rounded-3" style="background: #f1ede4; border-left: 5px solid #a81c24;">
+                                        <div class="d-flex justify-content-between align-items-center">
+                                            <span class="fw-bold text-dark text-uppercase">Tổng thanh toán:</span>
+                                            <span id="totalPayment" class="fs-3 fw-bold text-danger">0đ</span>
+                                        </div>
+                                        <small class="text-secondary mt-1 d-block">(Phí vận chuyển: Miễn phí toàn quốc)</small>
+                                    </div>
+
+                                    <hr class="my-4">
+
+                                    <h5 class="fw-bold mb-3 text-secondary" style="font-size: 16px;">Thông tin người nhận</h5>
+                                    
+                                    <div class="mb-3">
+                                        <label for="customerName" class="form-label fw-bold small">Họ và tên của bạn <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control form-control-lg" id="customerName" placeholder="Nhập đầy đủ họ tên nhận sách" required style="border-color: #d1c7bd; font-size: 14.5px;">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="customerPhone" class="form-label fw-bold small">Số điện thoại di động <span class="text-danger">*</span></label>
+                                        <input type="tel" class="form-control form-control-lg" id="customerPhone" placeholder="Số điện thoại liên hệ giao hàng" required style="border-color: #d1c7bd; font-size: 14.5px;">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="customerAddress" class="form-label fw-bold small">Địa chỉ nhận sách chi tiết <span class="text-danger">*</span></label>
+                                        <textarea class="form-control" id="customerAddress" rows="2" placeholder="Số nhà, ngõ/ngách, tên đường, phường/xã, quận/huyện, tỉnh thành..." required style="border-color: #d1c7bd; font-size: 14.5px;"></textarea>
+                                    </div>
+
+                                    <!-- PHƯƠNG THỨC THANH TOÁN -->
+                                    <div class="mb-3">
+                                        <label for="paymentMethod" class="form-label fw-bold small">Phương thức thanh toán <span class="text-danger">*</span></label>
+                                        <select class="form-select form-select-lg" id="paymentMethod" required style="border-color: #d1c7bd; font-size: 14.5px;">
+                                            <option value="COD">💵 Thanh toán khi nhận hàng (COD)</option>
+                                            <option value="BANK">💳 Chuyển khoản ngân hàng (Quét mã QR)</option>
+                                        </select>
+                                    </div>
+
+                                    <!-- MÃ QR (ẨN/HIỆN NẾU CHỌN CHUYỂN KHOẢN) -->
+                                    <div id="qrSection" class="p-3 mb-3 bg-white border rounded text-center" style="display: none;">
+                                        <p class="mb-1 text-danger fw-bold small">Quét mã QR bên dưới để chuyển khoản:</p>
+                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=THANHTOANSANPHAM" alt="Mã QR" class="img-fluid border rounded mb-1" style="max-width: 130px;">
+                                        <small class="d-block text-muted" style="font-size: 11px;">Chuyển đúng số tiền hiển thị ở phần Tổng thanh toán</small>
+                                    </div>
+
+                                    <div class="d-grid gap-2">
+                                        <button type="button" class="btn btn-outline-danger btn-lg fw-bold" id="btnAddToCart">
+                                            🛒 Thêm Vào Giỏ Hàng
+                                        </button>
+                                        <button type="submit" class="btn btn-danger btn-lg fw-bold" style="background: #a81c24;">
+                                            🚀 Xác Nhận Đặt Mua Ngay
+                                        </button>
+                                    </div>
+
+                                </form>
+                            </div>
+
                         </div>
-                    </div>
-
-                    <!-- BƯỚC 2: FORM ĐẶT HÀNG -->
-                    <div id="stepCheckout" style="display: none;">
-                        <form id="payForm">
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Họ và tên *</label>
-                                <input type="text" id="custName" class="form-control" required placeholder="Nguyễn Văn A">
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Số điện thoại *</label>
-                                <input type="tel" id="custPhone" class="form-control" required placeholder="0901234567">
-                            </div>
-                            <div class="mb-3">
-                                <label class="form-label fw-bold">Địa chỉ giao hàng *</label>
-                                <input type="text" id="custAddr" class="form-control" required placeholder="Số 123, Hà Nội">
-                            </div>
-                            <div class="d-flex justify-content-between mt-4">
-                                <button type="button" class="btn btn-secondary" id="btnBack">⬅ Quay lại giỏ hàng</button>
-                                <button type="submit" class="btn btn-success fw-bold">Xác nhận Đặt Hàng 🚀</button>
-                            </div>
-                        </form>
-                    </div>
-
-                    <!-- BƯỚC 3: THÀNH CÔNG -->
-                    <div id="stepSuccess" class="text-center py-4" style="display: none;">
-                        <h3 class="text-success fw-bold">🎉 Đặt Hàng Thành Công!</h3>
-                        <p id="successText" class="text-muted mt-2"></p>
-                        <button type="button" class="btn btn-primary mt-3" data-bs-dismiss="modal">Hoàn tất</button>
                     </div>
                 </div>
             </div>
