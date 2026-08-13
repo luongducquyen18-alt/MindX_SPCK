@@ -1,67 +1,202 @@
 // =============================
-// ĐĂNG NHẬP
+// ĐĂNG NHẬP + QUẢN LÝ TÀI KHOẢN
 // =============================
 
-// Lấy nút đăng nhập
+
+// ==================================================
+// 1. XỬ LÝ ĐĂNG NHẬP
+// ==================================================
+
 const loginBtn = document.getElementById("loginBtn");
 
-// Lắng nghe sự kiện click
-loginBtn.addEventListener("click", function () {
+if (loginBtn) {
 
-    // Lấy dữ liệu người dùng nhập
-    const email = document.getElementById("loginEmail").value.trim();
-    const password = document.getElementById("loginPassword").value.trim();
+    loginBtn.addEventListener("click", function () {
 
-    // Kiểm tra nhập đủ thông tin
-    if (email === "" || password === "") {
-        alert("Vui lòng nhập đầy đủ Email và Mật khẩu!");
+        // Lấy dữ liệu người dùng nhập
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = document.getElementById("loginPassword").value.trim();
+
+        // Kiểm tra nhập đủ thông tin
+        if (email === "" || password === "") {
+            alert("Vui lòng nhập đầy đủ Email và Mật khẩu!");
+            return;
+        }
+
+        // Lấy danh sách tài khoản
+        let users = JSON.parse(localStorage.getItem("users"));
+
+        // Nếu chưa có tài khoản
+        if (users === null) {
+            alert("Chưa có tài khoản nào. Vui lòng đăng ký!");
+            return;
+        }
+
+        // Kiểm tra tài khoản
+        let isLogin = false;
+
+        for (let i = 0; i < users.length; i++) {
+
+            if (
+                users[i].email === email &&
+                users[i].password === password
+            ) {
+
+                isLogin = true;
+
+                // Lưu người đang đăng nhập
+                localStorage.setItem(
+                    "currentUser",
+                    JSON.stringify(users[i])
+                );
+
+                break;
+            }
+        }
+
+        // Đăng nhập thành công
+        if (isLogin) {
+
+            alert("Đăng nhập thành công!");
+
+            window.location.href = "index.html";
+
+        } else {
+
+            alert("Email hoặc mật khẩu không đúng!");
+
+        }
+
+    });
+
+}
+
+
+// ==================================================
+// 2. XỬ LÝ NAVBAR
+// ==================================================
+
+function updateNavbar() {
+
+    // Lấy người dùng hiện tại
+    const currentUser = JSON.parse(
+        localStorage.getItem("currentUser")
+    );
+
+    // Tìm Navbar
+    const navbar = document.querySelector(".navbar-nav");
+
+    // Nếu trang hiện tại không có Navbar thì bỏ qua
+    if (!navbar) {
         return;
     }
 
-    // Lấy danh sách tài khoản trong localStorage
-    let users = JSON.parse(localStorage.getItem("users"));
 
-    // Nếu chưa có tài khoản nào
-    if (users === null) {
-        alert("Chưa có tài khoản nào. Vui lòng đăng ký!");
-        return;
-    }
+    // ----------------------------------------------
+    // TÌM NÚT ĐĂNG NHẬP + ĐĂNG KÝ
+    // ----------------------------------------------
 
-    // Biến kiểm tra đăng nhập
-    let isLogin = false;
+    const navLinks = navbar.querySelectorAll("a");
 
-    // Duyệt từng tài khoản
-    for (let i = 0; i < users.length; i++) {
+    let loginItem = null;
+    let registerItem = null;
 
-        if (
-            users[i].email === email &&
-            users[i].password === password
-        ) {
+    navLinks.forEach(function (link) {
 
-            isLogin = true;
+        const href = link.getAttribute("href");
 
-            // Lưu tài khoản đang đăng nhập
-            localStorage.setItem(
-                "currentUser",
-                JSON.stringify(users[i])
-            );
+        if (href === "login.html") {
+            loginItem = link.closest(".nav-item");
+        }
 
-            break;
+        if (href === "register.html") {
+            registerItem = link.closest(".nav-item");
+        }
+
+    });
+
+
+    // ----------------------------------------------
+    // NẾU ĐÃ ĐĂNG NHẬP
+    // ----------------------------------------------
+
+    if (currentUser) {
+
+        // Ẩn Đăng nhập
+        if (loginItem) {
+            loginItem.style.display = "none";
+        }
+
+        // Ẩn Đăng ký
+        if (registerItem) {
+            registerItem.style.display = "none";
+        }
+
+
+        // Kiểm tra xem nút tài khoản đã tồn tại chưa
+        let accountItem = document.getElementById("accountNavItem");
+
+
+        // Nếu chưa có thì tạo
+        if (!accountItem) {
+
+            accountItem = document.createElement("li");
+
+            accountItem.className = "nav-item";
+
+            accountItem.id = "accountNavItem";
+
+            accountItem.innerHTML = `
+                <a class="nav-link" href="profile.html">
+                    <span class="nav-icon">👤</span>Tài khoản
+                </a>
+            `;
+
+
+            // Đưa nút tài khoản vào cuối Navbar
+            navbar.appendChild(accountItem);
+
         }
 
     }
 
-    // Nếu đúng tài khoản
-    if (isLogin) {
 
-        alert("Đăng nhập thành công!");
+    // ----------------------------------------------
+    // NẾU CHƯA ĐĂNG NHẬP
+    // ----------------------------------------------
 
-        window.location.href = "index.html";
+    else {
 
-    } else {
+        // Hiện lại Đăng nhập
+        if (loginItem) {
+            loginItem.style.display = "";
+        }
 
-        alert("Email hoặc mật khẩu không đúng!");
+        // Hiện lại Đăng ký
+        if (registerItem) {
+            registerItem.style.display = "";
+        }
+
+
+        // Nếu có tài khoản thì xóa
+        const accountItem =
+            document.getElementById("accountNavItem");
+
+        if (accountItem) {
+            accountItem.remove();
+        }
 
     }
+
+}
+
+
+// ==================================================
+// 3. CHẠY KHI TRANG ĐƯỢC MỞ
+// ==================================================
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    updateNavbar();
 
 });
