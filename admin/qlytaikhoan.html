@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sử Việt Anh Hùng | Quản Lý Tài Khoản Realtime</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-color: #f7f4ed; color: #2c221e; min-height: 100vh; }
+        .admin-navbar { background: linear-gradient(135deg, #3a070d 0%, #5c0b15 100%); border-bottom: 2px solid #d4af37; padding: 16px 24px; box-shadow: 0 4px 15px rgba(58, 7, 13, 0.25); }
+        .admin-navbar .navbar-brand { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 22px; color: #ffc107 !important; text-decoration: none; }
+        .btn-outline-gold { color: #ffc107; border-color: #d4af37; font-weight: 600; transition: all 0.25s ease; }
+        .btn-outline-gold:hover { background-color: #ffc107; color: #3a070d; }
+        .admin-card { background: #ffffff; border: 1px solid #e8e2d5; border-radius: 18px; box-shadow: 0 10px 30px rgba(58, 7, 13, 0.05); padding: 30px; margin-top: 25px; position: relative; }
+        .admin-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #3a070d, #ffc107); border-top-left-radius: 18px; border-top-right-radius: 18px; }
+        .table-custom thead { background: #3a070d; color: #ffc107; font-family: 'Playfair Display', serif; }
+        .table-custom th, .table-custom td { padding: 15px; vertical-align: middle; }
+        .back-home-link { color: #3a070d; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 15px; font-size: 14.5px; transition: all 0.2s ease; }
+        .back-home-link:hover { color: #8b0000; transform: translateX(-3px); }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar admin-navbar d-flex justify-content-between align-items-center">
+        <a href="./main_ad.html" class="navbar-brand mb-0 h1">
+            <i class="bi bi-shield-lock-fill me-2"></i>Sử Việt Anh Hùng - Admin
+        </a>
+        <div class="d-flex align-items-center gap-2">
+            <a href="./main_ad.html" class="btn btn-outline-gold btn-sm"><i class="bi bi-house-door-fill me-1"></i> Trang Chủ Admin</a>
+            
+            
+        </div>
+    </header>
+
+    <main class="container py-4">
+       
+        <div class="admin-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3 fw-bold" style="font-family: 'Playfair Display', serif; color: #3a070d;">👥 Quản Lý Danh Sách Tài Khoản Độc Giả</h1>
+                    <p class="text-muted small m-0">Hiển thị thông tin định danh và lời giới thiệu của thành viên.</p>
+                </div>
+                <span class="badge bg-danger text-light px-3 py-2 fw-bold" id="totalUsersBadge">0 Thành viên</span>
+            </div>
+
+            <div class="table-responsive table-custom border rounded">
+                <table class="table align-middle m-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">STT</th>
+                            <th>Họ và Tên Độc Giả</th>
+                            <th>Email Đăng Ký</th>
+                            <th>Số Điện Thoại / Chi Tiết</th>
+                            <th>Lời Giới Thiệu Bản Thân</th>
+                            <th class="text-center" style="width: 130px;">Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminUsersList">
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">Đang tải danh sách tài khoản realtime...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL SỬA THÔNG TIN TÀI KHOẢN -->
+    <div class="modal fade" id="editUserModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 15px; border: 2px solid #d4af37;">
+                <div class="modal-header" style="background: #3a070d; color: #ffc107;">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-pencil-square me-2"></i>Chỉnh Sửa Tài Khoản Độc Giả</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="editUserForm">
+                        <input type="hidden" id="editUserId">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Họ và Tên</label>
+                            <input type="text" id="editFullName" class="form-control" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Số điện thoại</label>
+                            <input type="text" id="editPhone" class="form-control">
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Lời giới thiệu bản thân</label>
+                            <textarea id="editIntro" class="form-control" rows="3"></textarea>
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Hủy</button>
+                            <button type="submit" class="btn btn-danger fw-bold" style="background: linear-gradient(135deg, #3a070d 0%, #8b0000 100%);">Lưu Thay Đổi</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- SCRIPT CHÍNH DÙNG FIREBASE V10 MODULE -->
+    <script type="module">
+        import { db, auth } from "../client/src/js/config/firebase-config.js";
+        import { collection, doc, updateDoc, deleteDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        let editUserModalInstance = null;
+
+        document.addEventListener("DOMContentLoaded", function () {
+            editUserModalInstance = new bootstrap.Modal(document.getElementById('editUserModal'));
+            const tableBody = document.getElementById("adminUsersList");
+            const totalBadge = document.getElementById("totalUsersBadge");
+
+            // LẮNG NGHE REALTIME COLLECTION "users" TRÊN FIREBASE
+            onSnapshot(collection(db, "users"), (snapshot) => {
+                if (snapshot.empty) {
+                    tableBody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">Chưa có tài khoản nào đăng ký trên hệ thống.</td></tr>`;
+                    totalBadge.textContent = "0 Thành viên";
+                    return;
+                }
+
+                totalBadge.textContent = snapshot.size + " Thành viên";
+                tableBody.innerHTML = "";
+                let index = 1;
+
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    const id = docSnap.id;
+                    const fullName = data.fullName || "Chưa cập nhật";
+                    const email = data.email || "N/A";
+                    const phone = data.phone || "N/A";
+                    const age = data.age || "N/A";
+                    const gender = data.gender || "N/A";
+                    const intro = data.intro || "Chưa có lời giới thiệu";
+
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td class="fw-bold">${index++}</td>
+                        <td>
+                            <span class="fw-bold text-dark">${fullName}</span>
+                        </td>
+                        <td class="small text-muted">${email}</td>
+                        <td class="small">${phone}<br><span class="text-secondary">Tuổi: ${age} | GT: ${gender}</span></td>
+                        <td class="small text-muted" style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${intro}">
+                            ${intro}
+                        </td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-outline-primary me-1" onclick="window.openEditModal('${id}', '${fullName.replace(/'/g, "\\'")}', '${phone}', '${intro.replace(/'/g, "\\'")}')">
+                                <i class="bi bi-pencil-fill"></i> Sửa
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger" onclick="window.deleteUser('${id}', '${fullName.replace(/'/g, "\\'")}')">
+                                <i class="bi bi-trash-fill"></i> Xóa
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+            });
+
+            // XỬ LÝ LƯU FORM CHỈNH SỬA TÀI KHOẢN
+            const editForm = document.getElementById("editUserForm");
+            editForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                const id = document.getElementById("editUserId").value;
+                const fullName = document.getElementById("editFullName").value.trim();
+                const phone = document.getElementById("editPhone").value.trim();
+                const intro = document.getElementById("editIntro").value.trim();
+
+                try {
+                    await updateDoc(doc(db, "users", id), {
+                        fullName, phone, intro
+                    });
+                    alert("🎉 Cập nhật tài khoản thành công!");
+                    editUserModalInstance.hide();
+                } catch (err) {
+                    alert("❌ Lỗi: " + err.message);
+                }
+            });
+
+            const logoutBtn = document.getElementById("logoutBtn");
+            if (logoutBtn) {
+                logoutBtn.addEventListener("click", function () {
+                    signOut(auth).then(() => { window.location.href = "./login.html"; });
+                });
+            }
+        });
+
+        window.openEditModal = function(id, fullName, phone, intro) {
+            document.getElementById("editUserId").value = id;
+            document.getElementById("editFullName").value = fullName;
+            document.getElementById("editPhone").value = phone === 'N/A' ? '' : phone;
+            document.getElementById("editIntro").value = intro === 'Chưa có lời giới thiệu' ? '' : intro;
+
+            editUserModalInstance.show();
+        }
+
+        window.deleteUser = async function(id, name) {
+            if (confirm(`Bạn có chắc chắn muốn xóa tài khoản "${name}" không?`)) {
+                try {
+                    await deleteDoc(doc(db, "users", id));
+                    alert("🎉 Đã xóa tài khoản thành công!");
+                } catch (err) {
+                    alert("❌ Lỗi khi xóa: " + err.message);
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

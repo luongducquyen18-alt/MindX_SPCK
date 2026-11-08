@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quang Trung - Nguyễn Huệ - Sử Việt Anh Hùng</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+     
+    <!-- BOOTSTRAP ICON -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f4ed;
+            color: #2c221e;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        main.main-content {
+            flex: 1 0 auto;
+        }
+
+        /* ================= HEADER HOÀNG GIA CHUẨN CÓ NÚT TRỞ VỀ ================= */
+        header.site-header {
+            background-color: #120305 !important;
+            border-bottom: 3px solid #d4af37;
+            padding: 14px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none !important;
+        }
+
+        .logo img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 6px rgba(212,175,55,0.6));
+        }
+
+        .logo-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: #f3c623 !important;
+            margin: 0;
+            letter-spacing: 1.5px;
+        }
+
+        .logo-text p {
+            font-family: 'Playfair Display', serif;
+            color: #d1c7bd !important;
+            font-size: 11.5px;
+            margin: 0;
+            font-style: italic;
+        }
+
+        /* Nút Trở về danh sách ở góc phải Header */
+        .btn-back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #3a070d 0%, #200306 100%);
+            color: #ffc107 !important;
+            border: 1.5px solid #d4af37;
+            padding: 9px 22px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-back-home:hover {
+            background: #ffc107;
+            color: #3a070d !important;
+            transform: translateY(-2px);
+        }
+
+        /* ================= BANNER SÁNG SỦA, TINH TẾ ================= */
+        .hero-hero-banner {
+            background: linear-gradient(180deg, #efebe0 0%, #f7f4ed 100%);
+            padding: 60px 0 40px 0;
+            text-align: center;
+            border-bottom: 1px solid #e2ded5;
+        }
+
+        .hero-badge-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(139, 0, 0, 0.08);
+            color: #8b0000;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            border: 1px solid rgba(139, 0, 0, 0.15);
+        }
+
+        .hero-hero-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            font-weight: 800;
+            color: #3a070d;
+            margin-bottom: 12px;
+        }
+
+        .hero-hero-banner p {
+            color: #554841;
+            font-size: 15.5px;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ================= NỘI DUNG CÁC CHƯƠNG HỒI SỬ THI ================= */
+        .story-section {
+            padding: 60px 0;
+        }
+
+        .story-card {
+            background: #ffffff;
+            border: 1px solid #e2ded5;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(58, 7, 13, 0.04);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(58, 7, 13, 0.1);
+            border-color: #d4af37;
+        }
+
+        .story-number {
+            position: absolute;
+            top: -20px;
+            left: 40px;
+            background: linear-gradient(135deg, #3a070d, #8b0000);
+            color: #ffc107;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 18px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .story-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #3a070d;
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 4px solid #b8860b;
+        }
+
+        .story-img-wrapper {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid #d4af37;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            background: #fff;
+            height: 100%;
+            min-height: 260px;
+        }
+
+        .story-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .story-card:hover .story-img-wrapper img {
+            transform: scale(1.03);
+        }
+
+        .story-text p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #4a3f38;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        .quote-box {
+            background: #fdfaf3;
+            border-left: 4px solid #b8860b;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+            color: #3a070d;
+            font-weight: 500;
+        }
+
+        .info-list i {
+            color: #b8860b;
+            margin-right: 10px;
+        }
+
+        /* HỘP TỔNG KẾT DI SẢN */
+        .legacy-box {
+            background: #ffffff;
+            border: 2px solid #d4af37;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 20px;
+            box-shadow: 0 8px 25px rgba(58,7,13,0.05);
+        }
+
+        .legacy-box h3 {
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-size: 26px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .legacy-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .legacy-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 15px;
+            font-size: 15.5px;
+            color: #3a2e2b;
+            font-weight: 500;
+        }
+
+        .legacy-list li i {
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: #b8860b;
+            font-size: 20px;
+        }
+
+        /* ================= FOOTER ĐỒNG BỘ CHUẨN 100% NHƯ INDEX ================= */
+        footer.site-footer {
+            background-color: #120305 !important;
+            color: #a39992 !important;
+            padding: 50px 0 20px 0;
+            border-top: 4px solid #8b0000;
+            font-size: 14px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cinzel', serif;
+            color: #f3c623 !important;
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .footer-brand p {
+            color: #a39992 !important;
+            line-height: 1.6;
+            font-size: 13.5px;
+            max-width: 90%;
+            margin: 0;
+        }
+
+        .footer-links-title {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff !important;
+            font-size: 16px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #8b0000;
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+
+        .footer-links-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links-col ul li a {
+            color: #a39992 !important;
+            text-decoration: none !important;
+            transition: 0.2s;
+        }
+
+        .footer-links-col ul li a:hover {
+            color: #ffc107 !important;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            margin-top: 35px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+            font-size: 12.5px;
+            color: #7a7069 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. HEADER HOÀNG GIA CÓ NÚT TRỞ VỀ DANH SÁCH -->
+    <header class="site-header">
+        <a href="../index.html" class="logo">
+            <img src="../src/assets/img/logo.png" alt="SVAH Logo" onerror="this.src='./src/assets/img/logo.png'">
+            <div class="logo-text">
+                <h1>SỬ VIỆT ANH HÙNG</h1>
+                <p>Khơi dậy niềm tự hào lịch sử dân tộc</p>
+            </div>
+        </a>
+        <div>
+            <a href="../main.html" class="btn-back-home">
+                <i class="bi bi-house-door-fill"></i> Trở về danh sách
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. MAIN CONTENT -->
+    <main class="main-content">
+        
+        <!-- BANNER SÁNG SỦA, TINH TẾ -->
+        <section class="hero-hero-banner">
+            <div class="container">
+                <div class="hero-badge-tag">
+                    <i class="bi bi-shield-shaded"></i> Thời Kỳ Phong Kiến Độc Lập
+                </div>
+                <h2>QUANG TRUNG – NGUYỄN HUỆ</h2>
+                <p>Vị hoàng đế thiên tài quân sự kiệt xuất, người hành quân thần tốc đánh tan 29 vạn quân Thanh và bảo vệ vững chắc nền độc lập.</p>
+            </div>
+        </section>
+
+        <!-- NỘI DUNG CHI TIẾT CÁC CHƯƠNG -->
+        <section class="story-section">
+            <div class="container">
+
+                <!-- CHƯƠNG 1 -->
+                <div class="story-card">
+                    <div class="story-number">01</div>
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-7">
+                            <h3 class="story-title">Thân thế & Phong trào Tây Sơn</h3>
+                            <div class="story-text">
+                                <p>Nguyễn Huệ (1753 – 1792), quê ở Tây Sơn (Bình Định), là một trong ba anh em lãnh đạo phong trào Tây Sơn lừng lẫy cuối thế kỷ XVIII.</p>
+                                <p class="mb-0">Từ một cuộc khởi nghĩa nông dân, ông trở thành thiên tài quân sự đánh tan quân Xiêm tại Rạch Gầm – Xoài Mút (1785), tiến ra Bắc lật đổ họ Trịnh, chấm dứt nội chiến.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="story-img-wrapper">
+                                <img src="../src/assets/img/quangtrung.webp" alt="Quang Trung" onerror="this.src='../IMG/quangtrung.webp'">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHƯƠNG 2 -->
+                <div class="story-card">
+                    <div class="story-number">02</div>
+                    <div class="row align-items-center g-4 flex-column-reverse flex-lg-row">
+                        <div class="col-lg-5">
+                            <div class="story-img-wrapper">
+                                <img src="../src/assets/img/a-sua-quang-trung-dai-pha-quan-thanh.png" alt="Trận Ngọc Hồi Đống Đa" onerror="this.src='../IMG/a-sua-quang-trung-dai-pha-quan-thanh.png'">
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <h3 class="story-title">Đại phá 29 vạn quân Thanh – Xuân Kỷ Dậu 1789</h3>
+                            <div class="story-text">
+                                <p>Cuối năm 1788, quân Thanh tràn vào Thăng Long. Nguyễn Huệ lên ngôi hoàng đế, lấy niên hiệu Quang Trung, thần tốc dẫn đại quân ra Bắc với lời hẹn: <em>“Mùng 7 vào Thăng Long mở tiệc ăn mừng.”</em></p>
+                                <p class="mb-0">Đêm 30 Tết Kỷ Dậu, quân Tây Sơn bất ngờ mở cuộc tổng tấn công chớp nhoáng tại Ngọc Hồi – Đống Đa, tiêu diệt toàn bộ lực lượng địch[cite: 11], Tôn Sĩ Nghị hoảng loạn tháo chạy.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHƯƠNG 3 -->
+                <div class="story-card">
+                    <div class="story-number">03</div>
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-7">
+                            <h3 class="story-title">Lời hiệu triệu bất hủ & Tầm vóc cải cách</h3>
+                            <div class="story-text">
+                                <p>Trước giờ xuất trận, bài hịch động viên quân sĩ của ông đã khẳng định đanh thép tinh thần độc lập dân tộc:</p>
+                                <div class="quote-box">
+                                    “Đánh cho để dài tóc, đánh cho để đen răng, đánh cho nó chích luân bất phản, đánh cho nó phiến giáp bất hoàn, đánh cho sử tri Nam quốc anh hùng chi hữu chủ!”
+                                </div>
+                                <p class="mb-0">Bên cạnh thiên bẩm quân sự, ông còn tiến hành nhiều cải cách văn hóa, xã hội và hành chính mạnh mẽ để vực dậy đất nước.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="story-img-wrapper">
+                                <img src="../src/assets/img/qt.webp" alt="Vua Quang Trung" onerror="this.src='../IMG/qt.webp'">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TỔNG KẾT & DI SẢN -->
+                <div class="legacy-box">
+                    <h3><i class="bi bi-star-fill text-warning"></i> Ý Nghĩa Lịch Sử & Di Sản Sáng Ngời</h3>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <ul class="legacy-list">
+                                <li><i class="bi bi-check-circle-fill"></i> Là vị hoàng đế anh hùng kiệt xuất gắn liền với chiến thắng Ngọc Hồi - Đống Đa vĩ đại.</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Bảo vệ trọn vẹn nền độc lập và chủ quyền thiêng liêng của quốc gia Đại Việt.</li>
+                                <li><i class="bi bi-check-circle-fill"></i> Tên tuổi Quang Trung mãi mãi là biểu tượng rực rỡ nhất của tinh thần quật cường và lòng yêu nước Việt Nam.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 3. FOOTER CHUẨN ĐỒNG BỘ GIỐNG HỆT INDEX -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5 col-md-12 footer-brand">
+                    <h3>SỬ VIỆT ANH HÙNG</h3>
+                    <p>Nền tảng số hóa dữ liệu lịch sử nước nhà, cầu nối thế hệ trẻ khám phá cội nguồn ngàn năm văn hiến bất khuất.</p>
+                </div>
+
+                <div class="col-lg-3 col-md-6 footer-links-col">
+                    <h5 class="footer-links-title">Hệ Thống Triều Đại</h5>
+                    <ul>
+                        <li><a href="../main.html">Thời Kỳ Dựng Nước Văn Lang</a></li>
+                        <li><a href="../main.html">Kỷ Nguyên Độc Lập Phong Kiến</a></li>
+                        <li><a href="../main.html">Lịch Sử Cận Đại & Hiện Đại</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6 footer-links-col">
+                    <h5 class="footer-links-title">Liên kết nhanh</h5>
+                    <ul>
+                        <li><a href="../index.html">Trang chủ</a></li>
+                        <li><a href="../gioithieu.html">Giới thiệu</a></li>
+                        <li><a href="../lienhe.html">Liên hệ & Góp ý</a></li>
+                        <li><a href="../login.html">Đăng nhập tài khoản</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 Sử Việt Anh Hùng | Bảo lưu mọi quyền bản quyền tư liệu số.
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOOTSTRAP SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sử Việt Anh Hùng | Quản Lý Tác Phẩm</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-color: #f7f4ed; color: #2c221e; min-height: 100vh; }
+        .admin-navbar { background: linear-gradient(135deg, #3a070d 0%, #5c0b15 100%); border-bottom: 2px solid #d4af37; padding: 16px 24px; box-shadow: 0 4px 15px rgba(58, 7, 13, 0.25); }
+        .admin-navbar .navbar-brand { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 22px; color: #ffc107 !important; text-decoration: none; }
+        .btn-outline-gold { color: #ffc107; border-color: #d4af37; font-weight: 600; transition: all 0.25s ease; }
+        .btn-outline-gold:hover { background-color: #ffc107; color: #3a070d; }
+        .admin-card { background: #ffffff; border: 1px solid #e8e2d5; border-radius: 18px; box-shadow: 0 10px 30px rgba(58, 7, 13, 0.05); padding: 30px; margin-top: 25px; position: relative; }
+        .admin-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #3a070d, #ffc107); border-top-left-radius: 18px; border-top-right-radius: 18px; }
+        .table-custom thead { background: #3a070d; color: #ffc107; font-family: 'Playfair Display', serif; }
+        .table-custom th, .table-custom td { padding: 15px; vertical-align: middle; word-break: break-word; }
+        .book-img-thumb { width: 50px; height: 65px; object-fit: cover; border-radius: 4px; border: 1px solid #d4af37; }
+        .back-home-link { color: #3a070d; text-decoration: none; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 15px; font-size: 14.5px; transition: all 0.2s ease; }
+        .back-home-link:hover { color: #8b0000; transform: translateX(-3px); }
+        .form-control { border: 1px solid #d8cebc; border-radius: 10px; padding: 11px 15px; background-color: #fdfbf7; }
+        .form-control:focus { border-color: #d4af37; box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25); background-color: #ffffff; }
+        
+        /* Đảm bảo văn bản dài không tràn giao diện */
+        .desc-cell {
+            max-width: 380px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: normal;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar admin-navbar d-flex justify-content-between align-items-center">
+        <a href="./main_ad.html" class="navbar-brand mb-0 h1">
+            <i class="bi bi-shield-lock-fill me-2"></i>Sử Việt Anh Hùng - Quản Lý Tác Phẩm
+        </a>
+        <div class="d-flex align-items-center gap-2">
+            <a href="./main_ad.html" class="btn btn-outline-gold btn-sm">
+                <i class="bi bi-house-door-fill me-1"></i> Trang Chủ Admin
+            </a>
+        </div>
+    </header>
+
+    <main class="container py-4">
+        <div class="admin-card">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3 fw-bold" style="font-family: 'Playfair Display', serif; color: #3a070d;">📚 Danh Sách Tác Phẩm & Sách Lịch Sử</h1>
+                    <p class="text-muted small m-0">Thêm mới, chỉnh sửa hoặc xóa tác phẩm cho người dùng.</p>
+                </div>
+                <button class="btn btn-danger fw-bold px-3 py-2" onclick="openAddModal()" style="background: linear-gradient(135deg, #3a070d 0%, #8b0000 100%); border: none;">
+                    <i class="bi bi-plus-lg me-1"></i> Thêm Tác Phẩm Mới
+                </button>
+            </div>
+
+            <div class="table-responsive table-custom border rounded">
+                <table class="table align-middle m-0">
+                    <thead>
+                        <tr>
+                            <th style="width: 50px;">STT</th>
+                            <th style="width: 80px;">Ảnh Bìa</th>
+                            <th style="width: 220px;">Tên Tác Phẩm</th>
+                            <th>Thông Tin / Giới Thiệu Chi Tiết</th>
+                            <th class="text-center" style="width: 140px;">Thao Tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminBooksTableBody">
+                        <tr>
+                            <td colspan="5" class="text-center py-4 text-muted">
+                                <div class="spinner-border text-danger spinner-border-sm" role="status"></div> Đang tải danh sách tác phẩm từ Firebase...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- MODAL THÊM / SỬA TÁC PHẨM -->
+    <div class="modal fade" id="bookModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content" style="border-radius: 15px; border: 2px solid #d4af37;">
+                <div class="modal-header" style="background: #3a070d; color: #ffc107;">
+                    <h5 class="modal-title fw-bold" id="modalTitleHeading"><i class="bi bi-journal-plus me-2"></i>Thêm Tác Phẩm Mới</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="bookForm">
+                        <input type="hidden" id="bookId">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-dark">Tên tác phẩm / Sách lịch sử</label>
+                            <input type="text" id="bookName" class="form-control" placeholder="VD: Đại Việt Sử Ký Toàn Thư..." required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-dark">Thông tin / Giới thiệu chi tiết</label>
+                            <textarea id="bookPrice" class="form-control" rows="6" placeholder="Nhập nội dung mô tả chi tiết tác phẩm..." required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold text-dark">Ảnh bìa tác phẩm (Chọn từ máy tính)</label>
+                            <input type="file" id="bookImageFile" class="form-control" accept="image/*">
+                            <small class="text-muted">Hệ thống sẽ tự động tối ưu và lưu ảnh trực tiếp lên cơ sở dữ liệu.</small>
+                        </div>
+                        <p id="formMessage" class="text-danger small fw-bold text-center m-0 mb-2"></p>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Hủy</button>
+                            <button type="submit" class="btn btn-danger fw-bold px-4" style="background: linear-gradient(135deg, #3a070d 0%, #8b0000 100%);">Lưu Tác Phẩm</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- SCRIPT CHÍNH DÙNG FIREBASE V10 MODULE -->
+    <script type="module">
+        import { db, auth } from "../client/src/js/config/firebase-config.js";
+        import { collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+        import { signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+        let bookModalInstance = null;
+        const bookCache = new Map(); // Lưu trữ dữ liệu an toàn tránh lỗi ký tự trong HTML
+
+        document.addEventListener("DOMContentLoaded", function () {
+            bookModalInstance = new bootstrap.Modal(document.getElementById('bookModal'));
+            const tableBody = document.getElementById("adminBooksTableBody");
+            const bookForm = document.getElementById("bookForm");
+            const formMessage = document.getElementById("formMessage");
+
+            // 1. Lắng nghe realtime collection products trên Firebase Firestore
+            onSnapshot(collection(db, "products"), (snapshot) => {
+                if (snapshot.empty) {
+                    tableBody.innerHTML = `<tr><td colspan="5" class="text-center py-4 text-muted">Chưa có tác phẩm nào trên hệ thống.</td></tr>`;
+                    return;
+                }
+
+                tableBody.innerHTML = "";
+                bookCache.clear();
+                let index = 1;
+
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    const id = docSnap.id;
+                    const name = data.name || "Chưa có tên";
+                    const price = data.price || "Chưa có mô tả";
+                    const imageUrl = data.imageUrl || "./src/assets/img/123.png";
+
+                    // Lưu vào Map an toàn
+                    bookCache.set(id, { id, name, price, imageUrl });
+
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td class="fw-bold">${index++}</td>
+                        <td><img src="${imageUrl}" alt="Bìa sách" class="book-img-thumb" onerror="this.src='./src/assets/img/123.png'"></td>
+                        <td class="fw-bold text-dark"></td>
+                        <td><div class="desc-cell text-muted small"></div></td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-outline-primary me-1 btn-edit" data-id="${id}">
+                                <i class="bi bi-pencil-fill"></i> Sửa
+                            </button>
+                            <button class="btn btn-sm btn-outline-danger btn-delete" data-id="${id}">
+                                <i class="bi bi-trash-fill"></i> Xóa
+                            </button>
+                        </td>
+                    `;
+
+                    // Gán nội dung an toàn bằng textContent để tránh hỏng DOM khi có ký tự đặc biệt
+                    tr.children[2].textContent = name;
+                    tr.children[3].querySelector('.desc-cell').textContent = price;
+
+                    tableBody.appendChild(tr);
+                });
+
+                // Lắng nghe sự kiện Sửa/Xóa an toàn bằng Event Delegation
+                tableBody.querySelectorAll(".btn-edit").forEach(btn => {
+                    btn.addEventListener("click", function() {
+                        const id = this.getAttribute("data-id");
+                        const item = bookCache.get(id);
+                        if (item) openEditModal(item);
+                    });
+                });
+
+                tableBody.querySelectorAll(".btn-delete").forEach(btn => {
+                    btn.addEventListener("click", function() {
+                        const id = this.getAttribute("data-id");
+                        deleteBook(id);
+                    });
+                });
+
+            }, (error) => {
+                console.error("Lỗi tải dữ liệu:", error);
+                tableBody.innerHTML = `<tr><td colspan="5" class="text-center text-danger">Lỗi kết nối Firebase: ${error.message}</td></tr>`;
+            });
+
+            // 2. Xử lý lưu (Thêm hoặc Sửa)
+            bookForm.addEventListener("submit", async function (e) {
+                e.preventDefault();
+                formMessage.textContent = "Đang xử lý dữ liệu và lưu lên Firebase...";
+
+                const id = document.getElementById("bookId").value;
+                const name = document.getElementById("bookName").value.trim();
+                const price = document.getElementById("bookPrice").value.trim();
+                const fileInput = document.getElementById("bookImageFile");
+
+                const executeSave = async (imageUrl) => {
+                    try {
+                        const payload = { name, price, imageUrl };
+
+                        if (id) {
+                            await updateDoc(doc(db, "products", id), payload);
+                            alert("🎉 Cập nhật tác phẩm thành công!");
+                        } else {
+                            await addDoc(collection(db, "products"), payload);
+                            alert("🎉 Thêm tác phẩm mới thành công!");
+                        }
+                        formMessage.textContent = "";
+                        bookModalInstance.hide();
+                    } catch (err) {
+                        formMessage.textContent = "Lỗi: " + err.message;
+                    }
+                };
+
+                if (fileInput.files && fileInput.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = function (event) {
+                        executeSave(event.target.result);
+                    };
+                    reader.readAsDataURL(fileInput.files[0]);
+                } else {
+                    const defaultImg = document.getElementById("bookModal").getAttribute("data-current-img") || "./src/assets/img/123.png";
+                    executeSave(defaultImg);
+                }
+            });
+
+            // Đăng xuất
+            const logoutBtn = document.getElementById("logoutBtn");
+            if (logoutBtn) {
+                logoutBtn.addEventListener("click", function () {
+                    signOut(auth).then(() => { window.location.href = "./login.html"; });
+                });
+            }
+        });
+
+        // Hàm mở modal thêm
+        window.openAddModal = function() {
+            document.getElementById("bookId").value = "";
+            document.getElementById("bookName").value = "";
+            document.getElementById("bookPrice").value = "";
+            document.getElementById("bookImageFile").value = "";
+            document.getElementById("formMessage").textContent = "";
+            document.getElementById("modalTitleHeading").innerHTML = '<i class="bi bi-journal-plus me-2"></i>Thêm Tác Phẩm Mới';
+            document.getElementById("bookModal").removeAttribute("data-current-img");
+            bookModalInstance.show();
+        };
+
+        // Hàm mở modal sửa an toàn
+        function openEditModal(item) {
+            document.getElementById("bookId").value = item.id;
+            document.getElementById("bookName").value = item.name;
+            document.getElementById("bookPrice").value = item.price;
+            document.getElementById("bookImageFile").value = "";
+            document.getElementById("formMessage").textContent = "";
+            document.getElementById("modalTitleHeading").innerHTML = '<i class="bi bi-pencil-square me-2"></i>Chỉnh Sửa Tác Phẩm';
+            document.getElementById("bookModal").setAttribute("data-current-img", item.imageUrl);
+            bookModalInstance.show();
+        }
+
+        // Hàm xóa
+        async function deleteBook(id) {
+            if (confirm("Bạn có chắc chắn muốn xóa tác phẩm này khỏi hệ thống không?")) {
+                try {
+                    await deleteDoc(doc(db, "products", id));
+                    alert("🎉 Đã xóa tác phẩm thành công!");
+                } catch (err) {
+                    alert("Lỗi khi xóa: " + err.message);
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

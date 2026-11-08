@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trần Hưng Đạo - Sử Việt Anh Hùng</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+    <!-- BOOTSTRAP ICON -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f4ed;
+            color: #2c221e;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        main.main-content {
+            flex: 1 0 auto;
+        }
+
+        /* ================= HEADER HOÀNG GIA CHUẨN CÓ NÚT TRỞ VỀ ================= */
+        header.site-header {
+            background-color: #120305 !important;
+            border-bottom: 3px solid #d4af37;
+            padding: 14px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none !important;
+        }
+
+        .logo img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            filter: drop-shadow(0 0 6px rgba(212,175,55,0.6));
+        }
+
+        .logo-text h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            font-weight: 800;
+            color: #f3c623 !important;
+            margin: 0;
+            letter-spacing: 1.5px;
+        }
+
+        .logo-text p {
+            font-family: 'Playfair Display', serif;
+            color: #d1c7bd !important;
+            font-size: 11.5px;
+            margin: 0;
+            font-style: italic;
+        }
+
+        /* Nút Trở về danh sách ở góc phải Header */
+        .btn-back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #3a070d 0%, #200306 100%);
+            color: #ffc107 !important;
+            border: 1.5px solid #d4af37;
+            padding: 9px 22px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .btn-back-home:hover {
+            background: #ffc107;
+            color: #3a070d !important;
+            transform: translateY(-2px);
+        }
+
+        /* ================= BANNER SÁNG SỦA, TINH TẾ ================= */
+        .hero-hero-banner {
+            background: linear-gradient(180deg, #efebe0 0%, #f7f4ed 100%);
+            padding: 60px 0 40px 0;
+            text-align: center;
+            border-bottom: 1px solid #e2ded5;
+        }
+
+        .hero-badge-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(139, 0, 0, 0.08);
+            color: #8b0000;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            border: 1px solid rgba(139, 0, 0, 0.15);
+        }
+
+        .hero-hero-banner h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            font-weight: 800;
+            color: #3a070d;
+            margin-bottom: 12px;
+        }
+
+        .hero-hero-banner p {
+            color: #554841;
+            font-size: 15.5px;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* ================= NỘI DUNG CÁC CHƯƠNG HỒI SỬ THI ================= */
+        .story-section {
+            padding: 60px 0;
+        }
+
+        .story-card {
+            background: #ffffff;
+            border: 1px solid #e2ded5;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(58, 7, 13, 0.04);
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(58, 7, 13, 0.1);
+            border-color: #d4af37;
+        }
+
+        .story-number {
+            position: absolute;
+            top: -20px;
+            left: 40px;
+            background: linear-gradient(135deg, #3a070d, #8b0000);
+            color: #ffc107;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Cinzel', serif;
+            font-weight: 700;
+            font-size: 18px;
+            border: 2px solid #d4af37;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .story-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #3a070d;
+            margin-bottom: 20px;
+            padding-left: 15px;
+            border-left: 4px solid #b8860b;
+        }
+
+        .story-img-wrapper {
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid #d4af37;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            background: #fff;
+            height: 100%;
+            min-height: 260px;
+        }
+
+        .story-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .story-card:hover .story-img-wrapper img {
+            transform: scale(1.03);
+        }
+
+        .story-text p {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #4a3f38;
+            text-align: justify;
+            margin-bottom: 15px;
+        }
+
+        .quote-box {
+            background: #fdfaf3;
+            border-left: 4px solid #b8860b;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 0 12px 12px 0;
+            font-style: italic;
+            color: #3a070d;
+            font-weight: 500;
+        }
+
+        .info-list i {
+            color: #b8860b;
+            margin-right: 10px;
+        }
+
+        /* KHU VỰC ĐẶC BIỆT: TÍN NGƯỠNG TRẦN TRIỀU (HOÀNG KIM HOÀNG GIA) */
+        .special-tin-nguong {
+            background: linear-gradient(135deg, #fffdf5 0%, #f9f2d9 100%);
+            border: 2.5px solid #d4af37;
+            padding: 50px;
+            border-radius: 24px;
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.15);
+            margin-top: 40px;
+        }
+
+        .special-tin-nguong h3 {
+            font-family: 'Playfair Display', serif;
+            color: #8b0000;
+            font-weight: 800;
+            font-size: 30px;
+            text-align: center;
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #d4af37;
+            padding-bottom: 15px;
+        }
+
+        .special-tin-nguong h4 {
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-weight: 700;
+            font-size: 20px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ritual-card {
+            background: #ffffff;
+            border: 1px solid #e2ded5;
+            border-radius: 16px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.03);
+            transition: all 0.3s ease;
+        }
+
+        .ritual-card:hover {
+            border-color: #d4af37;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.2);
+        }
+
+        /* ================= FOOTER ĐỒNG BỘ CHUẨN 100% NHƯ INDEX ================= */
+        footer.site-footer {
+            background-color: #120305 !important;
+            color: #a39992 !important;
+            padding: 50px 0 20px 0;
+            border-top: 4px solid #8b0000;
+            font-size: 14px;
+        }
+
+        .footer-brand h3 {
+            font-family: 'Cinzel', serif;
+            color: #f3c623 !important;
+            font-size: 20px;
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .footer-brand p {
+            color: #a39992 !important;
+            line-height: 1.6;
+            font-size: 13.5px;
+            max-width: 90%;
+            margin: 0;
+        }
+
+        .footer-links-title {
+            font-family: 'Playfair Display', serif;
+            color: #ffffff !important;
+            font-size: 16px;
+            margin-bottom: 16px;
+            border-bottom: 2px solid #8b0000;
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+
+        .footer-links-col ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-links-col ul li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links-col ul li a {
+            color: #a39992 !important;
+            text-decoration: none !important;
+            transition: 0.2s;
+        }
+
+        .footer-links-col ul li a:hover {
+            color: #ffc107 !important;
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            margin-top: 35px;
+            padding-top: 18px;
+            border-top: 1px solid rgba(255,255,255,0.08);
+            text-align: center;
+            font-size: 12.5px;
+            color: #7a7069 !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. HEADER HOÀNG GIA CÓ NÚT TRỞ VỀ DANH SÁCH -->
+    <header class="site-header">
+        <a href="../index.html" class="logo">
+            <img src="../src/assets/img/logo.png" alt="SVAH Logo" onerror="this.src='./src/assets/img/logo.png'">
+            <div class="logo-text">
+                <h1>SỬ VIỆT ANH HÙNG</h1>
+                <p>Khơi dậy niềm tự hào lịch sử dân tộc</p>
+            </div>
+        </a>
+        <div>
+            <a href="../main.html" class="btn-back-home">
+                <i class="bi bi-house-door-fill"></i> Trở về danh sách
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. MAIN CONTENT -->
+    <main class="main-content">
+        
+        <!-- BANNER SÁNG SỦA, TINH TẾ -->
+        <section class="hero-hero-banner">
+            <div class="container">
+                <div class="hero-badge-tag">
+                    <i class="bi bi-shield-shaded"></i> Thời Kỳ Phong Kiến Độc Lập
+                </div>
+                <h2>TRẦN HƯNG ĐẠO - ĐỨC THÁNH TRẦN</h2>
+                <p>Quốc công Tiết chế vĩ đại, nhà chiến lược quân sự thiên tài ba lần đánh tan giặc Nguyên – Mông, biểu tượng bất diệt của hào khí Đông A.</p>
+            </div>
+        </section>
+
+        <!-- NỘI DUNG CHI TIẾT CÁC CHƯƠNG -->
+        <section class="story-section">
+            <div class="container">
+                
+                <!-- CHƯƠNG 1 -->
+                <div class="story-card">
+                    <div class="story-number">01</div>
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-7">
+                            <h3 class="story-title">Thân thế & Vai trò lịch sử</h3>
+                            <div class="story-text">
+                                <p>Trần Hưng Đạo (1228 – 1300), tên thật là Trần Quốc Tuấn, là Quốc công Tiết chế triều Trần. Ông là vị thống soái tối cao chỉ huy quân dân Đại Việt trong ba cuộc kháng chiến chống Nguyên – Mông thế kỷ XIII.</p>
+                                <p class="mb-0">Gác thù riêng, đặt đại nghĩa dân tộc và mối hòa hợp vua tôi lên trên hết, ông trở thành biểu tượng sáng ngời của tinh thần đoàn kết và lòng ái quốc vô bờ bến.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="story-img-wrapper">
+                                <img src="../src/assets/img/tranhungdao.jpg" alt="Trần Hưng Đạo" onerror="this.src='../IMG/tranhungdao.jpg'">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHƯƠNG 2 -->
+                <div class="story-card">
+                    <div class="story-number">02</div>
+                    <div class="row align-items-center g-4 flex-column-reverse flex-lg-row">
+                        <div class="col-lg-5">
+                            <div class="story-img-wrapper">
+                                <img src="../src/assets/img/thd2.jpg" alt="Ba lần đại thắng Nguyên Mông" onerror="this.src='../IMG/thd2.jpg'">
+                            </div>
+                        </div>
+                        <div class="col-lg-7">
+                            <h3 class="story-title">Ba lần đại thắng đế quốc Nguyên – Mông</h3>
+                            <div class="story-text">
+                                <p>Dưới sự chỉ huy xuất chúng của ông, Đại Việt đã ba lần đánh bại đội quân hùng mạnh bậc nhất thế giới lúc bấy giờ. Đỉnh cao là trận Bạch Đằng năm 1288, tiêu diệt hoàn toàn thủy binh Ô Mã Nhi bằng trận địa cọc gỗ thần thánh.</p>
+                                <p class="mb-0">Chiến công lừng lẫy này không chỉ bảo vệ vững chắc non sông mà còn góp phần bẻ gãy hoàn toàn tham vọng bành trướng xuống phương Nam của đế quốc Nguyên.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CHƯƠNG 3 -->
+                <div class="story-card">
+                    <div class="story-number">03</div>
+                    <div class="row align-items-center g-4">
+                        <div class="col-lg-7">
+                            <h3 class="story-title">Hịch Tướng Sĩ & Tinh thần bất khuất</h3>
+                            <div class="story-text">
+                                <p>Áng "Hịch Tướng Sĩ" bất hủ của ông vang vọng ngàn đời, thể hiện ý chí chiến đấu sục sôi và lòng căm thù giặc sâu sắc:</p>
+                                <div class="quote-box">
+                                    "Ta thường tới bữa quên ăn, nửa đêm vỗ gối; ruột đau như cắt, nước mắt đầm đìa... Dẫu cho trăm thân này phơi ngoài nội cỏ, nghìn xác này gói trong da ngựa, ta cũng vui lòng."
+                                </div>
+                                <p class="mb-0">Tác phẩm là đỉnh cao nghệ thuật chính luận, khích lệ tinh thần tướng sĩ, triệu người như một quyết tâm bảo vệ giang sơn.</p>
+                            </div>
+                        </div>
+                        <div class="col-lg-5">
+                            <div class="story-img-wrapper">
+                                <img src="../src/assets/img/duc-ong-tran-trieu-tran-hung-dao.jpg" alt="Đức Thánh Trần" onerror="this.src='../IMG/duc-ong-tran-trieu-tran-hung-dao.jpg'">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KHU VỰC ĐẶC BIỆT: TÍN NGƯỠNG TRẦN TRIỀU -->
+                <div class="special-tin-nguong">
+                    <h3><i class="bi bi-patch-check-fill text-warning"></i> Tín Ngưỡng Thờ Trần Triều – Đức Thánh Trần</h3>
+
+                    <!-- 1 -->
+                    <h4><i class="bi bi-bookmark-star-fill text-danger"></i> 1. Nguồn gốc hình thành</h4>
+                    <p>
+                        Tín ngưỡng thờ Trần Triều hình thành từ sự tôn kính tối cao đối với <strong>Hưng Đạo Đại Vương Trần Quốc Tuấn</strong>. Sau khi Ngài mất (1300), nhân dân tôn phong Ngài là <strong>Đức Thánh Trần – Cửu Thiên Vũ Đế</strong>, vị thánh bảo quốc hộ dân tối linh của dân tộc.
+                    </p>
+
+                    <hr class="my-4 border-warning">
+
+                    <!-- 2 -->
+                    <h4><i class="bi bi-diagram-3-fill text-danger"></i> 2. Hệ thống điện thần Trần Triều</h4>
+                    <div class="row g-4 align-items-center">
+                        <div class="col-lg-7">
+                            <ul class="legacy-list ps-0" style="list-style: none;">
+                                <li class="mb-2"><strong>🔱 Đứng đầu:</strong> Đức Đại Vương Chính Cung – Nhân Vũ Hưng Đạo Đại Vương.</li>
+                                <li class="mb-2"><strong>⚔ Tứ vị Vương Tử:</strong> Đức Thánh Cả (Quốc Nghiễn), Phó Tằng, Thánh Tam (Quốc Tảng), Đệ Tứ (Quốc Hiện).</li>
+                                <li class="mb-2"><strong>👑 Nhị vị Vương Cô:</strong> Quyên Thanh Công Chúa & Đại Hoàng Công Chúa.</li>
+                                <li class="mb-2"><strong>🔥 Lục Bộ Đức Thánh Ông:</strong> Điện Tiền Phò Mã Phạm Tướng Quân, Tả Yết Kiêu, Hữu Dã Tượng...</li>
+                            </ul>
+                        </div>
+                        <div class="col-lg-5 text-center">
+                            <div class="story-img-wrapper">
+                                <img src="../src/assets/img/maxresdefault.jpg" alt="Công đồng Trần triều" onerror="this.src='../IMG/maxresdefault.jpg'">
+                            </div>
+                            <p class="text-muted mt-2 fst-italic fs-6">Hệ thống công đồng Trần triều</p>
+                        </div>
+                    </div>
+
+                    <hr class="my-4 border-warning">
+
+                    <!-- 3 -->
+                    <h4><i class="bi bi-geo-alt-fill text-danger"></i> 3. Các trung tâm thờ tự tiêu biểu</h4>
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <ul class="legacy-list ps-0" style="list-style: none;">
+                                <li class="mb-2">🏛 <strong>Đền Kiếp Bạc</strong> (Hải Dương) – Trung tâm linh thiêng gắn liền với đại bản doanh của Hưng Đạo Đại Vương.</li>
+                                <li class="mb-2">🏛 <strong>Đền Trần</strong> (Nam Định) – Nơi phát tích vương triều nhà Trần và lễ khai ấn đầu năm nổi tiếng.</li>
+                                <li class="mb-2">🏛 <strong>Đền Trần Thái Bình</strong> & hệ thống đền phủ Trần Triều trải dài khắp mọi miền đất nước.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <hr class="my-4 border-warning">
+
+                    <!-- 4 -->
+                    <h4><i class="bi bi-fire text-danger"></i> 4. Các nghi lễ đặc thù và uy linh chuyên sâu</h4>
+                    <p>Tín ngưỡng Trần Triều mang đậm phong cách võ đạo, thượng võ và uy nghiêm:</p>
+
+                    <div class="ritual-card">
+                        <p class="fw-bold text-danger mb-1"><i class="bi bi-shield-exclamation"></i> Nghi lễ Xiên Lình (Xuyên Lình):</p>
+                        <p class="mb-0">Thanh đồng khi hầu giá Đức Thánh hoặc Lục Bộ dùng vật nhọn xiên qua má hoặc lưỡi không chảy máu, biểu thị ý chí thép, tinh thần bất khuất trước mọi đớn đau và thử thách.</p>
+                    </div>
+
+                    <div class="ritual-card">
+                        <p class="fw-bold text-danger mb-1"><i class="bi bi-fire"></i> Đi Than Hồng – Dẫm Lưỡi Cày Nung:</p>
+                        <p class="mb-0">Minh chứng cho năng lực hộ mệnh thần kỳ, bước đi trên than lửa đỏ hoặc lưỡi cày nung nóng mà không hề tổn hại thân thể, biểu thị sức mạnh trừ tà diệt ác.</p>
+                    </div>
+
+                    <div class="ritual-card">
+                        <p class="fw-bold text-danger mb-1"><i class="bi bi-droplet-fill"></i> Lấy Dấu Mặn & Phát Ấn:</p>
+                        <p class="mb-0">Sử dụng dấu ấn linh thiêng ban phát để trấn trạch, xua đuổi âm khí, cầu bình an, tài lộc và quốc thái dân an cho muôn dân bách gia.</p>
+                    </div>
+
+                    <div class="ritual-card">
+                        <p class="fw-bold text-danger mb-1"><i class="bi bi-flag-fill"></i> Hầu Giá Đức Thánh Trần & Rước Bộ - Rước Thủy:</p>
+                        <p class="mb-0">Tái hiện oai linh hào hùng của các vị tướng nhà Trần qua các giá hầu võ trang nghiêm, múa kiếm, cờ lệnh và lễ hội rước linh đình tại Kiếp Bạc.</p>
+                    </div>
+
+                    <hr class="my-4 border-warning">
+
+                    <!-- 5 -->
+                    <h4><i class="bi bi-award-fill text-danger"></i> 5. Ý nghĩa tâm linh & Giá trị văn hóa</h4>
+                    <p class="text-center fw-semibold text-dark mb-0">
+                        Tín ngưỡng thờ Đức Thánh Trần không chỉ là điểmựa tâm linh vững chắc bảo quốc hộ dân mà còn là hiện thân của hào khí Đông A muôn đời tỏa sáng trong tâm thức người Việt.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 3. FOOTER CHUẨN ĐỒNG BỘ GIỐNG HỆT INDEX -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5 col-md-12 footer-brand">
+                    <h3>SỬ VIỆT ANH HÙNG</h3>
+                    <p>Nền tảng số hóa dữ liệu lịch sử nước nhà, cầu nối thế hệ trẻ khám phá cội nguồn ngàn năm văn hiến bất khuất.</p>
+                </div>
+
+                <div class="col-lg-3 col-md-6 footer-links-col">
+                    <h5 class="footer-links-title">Hệ Thống Triều Đại</h5>
+                    <ul>
+                        <li><a href="../main.html">Thời Kỳ Dựng Nước Văn Lang</a></li>
+                        <li><a href="../main.html">Kỷ Nguyên Độc Lập Phong Kiến</a></li>
+                        <li><a href="../main.html">Lịch Sử Cận Đại & Hiện Đại</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-4 col-md-6 footer-links-col">
+                    <h5 class="footer-links-title">Liên kết nhanh</h5>
+                    <ul>
+                        <li><a href="../index.html">Trang chủ</a></li>
+                        <li><a href="../gioithieu.html">Giới thiệu</a></li>
+                        <li><a href="../lienhe.html">Liên hệ & Góp ý</a></li>
+                        <li><a href="../login.html">Đăng nhập tài khoản</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 Sử Việt Anh Hùng | Bảo lưu mọi quyền bản quyền tư liệu số.
+            </div>
+        </div>
+    </footer>
+
+    <!-- BOOTSTRAP SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

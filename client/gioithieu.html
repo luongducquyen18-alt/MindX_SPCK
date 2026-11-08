@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới Thiệu - Sử Việt Anh Hùng</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        /* ================= MÀU NỀN CỔ ĐIỂN ================= */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f4ed;
+            color: #2c221e;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* ================= MAIN CONTENT ================= */
+        main.main-content {
+            flex: 1 0 auto;
+            padding: 60px 0;
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 32px;
+            font-weight: 700;
+            color: #3a070d;
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #ffc107;
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            font-weight: 700;
+            color: #3a070d;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #ffc107;
+        }
+
+        .section-title.left::after {
+            left: 0;
+            transform: none;
+        }
+
+        .about-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 32px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e8e2d5;
+            margin-bottom: 35px;
+        }
+
+        .about-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border-left: 4px solid #a81c24;
+            padding-left: 12px;
+        }
+
+        .about-card p {
+            font-size: 14.5px;
+            color: #554841;
+            line-height: 1.7;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            background: #fdfaf3;
+            border-radius: 12px;
+            border: 1px dashed #d1c7bd;
+            height: 100%;
+        }
+
+        .stat-number {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: #a81c24;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        /* Avatar và Giới thiệu Tác giả */
+        .intro-img-wrapper {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12);
+            border: 2px solid #d4af37;
+            background: #ffffff;
+        }
+
+        .intro-img-wrapper img {
+            width: 100%;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .intro-img-wrapper:hover img {
+            transform: scale(1.03);
+        }
+
+        /* Mục tiêu cards */
+        .goal-card {
+            background: #ffffff;
+            border-left: 4px solid #a81c24;
+            padding: 25px;
+            border-radius: 0 15px 15px 0;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+            border-top: 1px solid #e8e2d5;
+            border-right: 1px solid #e8e2d5;
+            border-bottom: 1px solid #e8e2d5;
+            height: 100%;
+            transition: 0.3s;
+        }
+
+        .goal-card:hover {
+            background: #fdfaf3;
+            border-left-color: #ffc107;
+            transform: translateY(-4px);
+        }
+
+        .goal-icon {
+            font-size: 32px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        /* Skill badges */
+        .skill-badge {
+            background: #3a070d;
+            color: #ffc107;
+            padding: 10px 22px;
+            border-radius: 30px;
+            margin: 6px;
+            display: inline-block;
+            font-weight: 500;
+            font-size: 14px;
+            box-shadow: 0 4px 10px rgba(58, 7, 13, 0.12);
+            border: 1px solid rgba(255, 193, 7, 0.3);
+            transition: 0.3s;
+        }
+
+        .skill-badge:hover {
+            background: #ffc107;
+            color: #3a070d;
+            transform: translateY(-3px);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: #3a070d;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 18px;
+            height: 18px;
+            right: -9px;
+            background-color: #ffc107;
+            border: 4px solid #3a070d;
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left-item {
+            left: 0;
+            text-align: right;
+        }
+
+        .right-item {
+            left: 50%;
+        }
+
+        .right-item::after {
+            left: -9px;
+        }
+
+        .timeline-content {
+            padding: 20px;
+            background-color: #ffffff;
+            position: relative;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.04);
+            border: 1px solid #e8e2d5;
+        }
+
+        .timeline-content h4 {
+            font-family: 'Playfair Display', serif;
+            color: #a81c24;
+            font-weight: 700;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .fs-13 {
+            font-size: 13.5px;
+        }
+
+        /* KHUNG HIỂN THỊ SÁCH 3D */
+        .book-intro-section {
+            margin-top: 15px;
+        }
+
+        .book-showcase-row {
+            align-items: center;
+            padding: 25px 0;
+            border-bottom: 1px dashed #e1dbcd;
+        }
+
+        .book-showcase-row:last-child {
+            border-bottom: none;
+        }
+
+        .book-3d-container {
+            perspective: 1000px;
+            display: flex;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .book-3d-wrapper {
+            width: 150px;
+            height: 220px;
+            position: relative;
+            transform-style: preserve-3d;
+            transform: rotateY(-12deg) rotateX(5deg);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            box-shadow: -10px 10px 20px rgba(0, 0, 0, 0.15);
+            border-radius: 4px 12px 12px 4px;
+        }
+
+        .book-3d-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 10px;
+            height: 100%;
+            background: linear-gradient(to right, rgba(0,0,0,0.3) 0%, rgba(255,255,255,0.1) 40%, rgba(0,0,0,0.1) 100%);
+            z-index: 2;
+            border-radius: 4px 0 0 4px;
+        }
+
+        .book-3d-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px 12px 12px 4px;
+            display: block;
+        }
+
+        .book-3d-container:hover .book-3d-wrapper {
+            transform: rotateY(0deg) rotateX(0deg) scale(1.05);
+            box-shadow: -15px 20px 30px rgba(58, 7, 13, 0.25);
+        }
+
+        .book-detail-text h4 {
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-size: 19px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .book-detail-text .author {
+            font-style: italic;
+            color: #777;
+            font-size: 13.5px;
+            margin-bottom: 10px;
+        }
+
+        @media(max-width: 991px) {
+            .book-showcase-row { text-align: center; }
+            .book-detail-text { margin-top: 15px; }
+            .timeline::after { left: 31px; }
+            .timeline-item { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-item::after { left: 22px; right: auto; }
+            .left-item { text-align: left; }
+            .right-item { left: 0%; }
+        }
+    </style>
+</head>
+
+<body data-page="gioithieu">
+
+    <!-- KHU VỰC NHÚNG HEADER & NAVBAR ĐỘNG -->
+    <div id="header-placeholder"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="container">
+            
+            <h2 class="page-title">GIỚI THIỆU DỰ ÁN & TÁC GIẢ</h2>
+
+            <!-- CARD 1: SỨ MỆNH -->
+            <div class="about-card">
+                <h3>Sứ Mệnh Của Website</h3>
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-8">
+                        <p>
+                            Dự án <strong>“Sử Việt Anh Hùng”</strong> được xây dựng xuất phát từ mong muốn số hóa tư liệu lịch sử dân tộc Việt Nam. Chúng tôi tin rằng những trang sử chói lọi của đất nước không chỉ nằm trong sách vở, mà hoàn toàn có thể được tiếp cận một cách sinh động, hấp dẫn hơn thông qua các công nghệ lập trình web hiện đại.
+                        </p>
+                        <p class="mb-0">
+                            Website đóng vai trò như một cuốn bách khoa toàn thư thu nhỏ, tái hiện chân thực chân dung của những vị anh hùng kiệt xuất đã có công dựng nước, giữ nước và đấu tranh giải phóng dân tộc qua nhiều thời kỳ hào hùng.
+                        </p>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <div class="stat-number">4+</div>
+                                    <div class="stat-label">Thời kỳ lớn</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="stat-box">
+                                    <div class="stat-number">20+</div>
+                                    <div class="stat-label">Anh hùng tiêu biểu</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 2: TÔI VÀ WEB - GIỚI THIỆU BẢN THÂN (TÍCH HỢP TỪ TOIVAWEB.HTML) -->
+            <div class="about-card">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-4 col-md-12">
+                        <div class="intro-img-wrapper">
+                            <img src="./src/assets/img/1o.png" alt="Tác giả Tùng" onerror="this.src='./src/assets/img/123.png'">
+                        </div>
+                    </div>
+                    <div class="col-lg-8 col-md-12">
+                        <h2 class="section-title left">Tác Giả & Động Lực Phát Triển</h2>
+                        <p class="fs-6 text-dark fw-light mb-3">
+                            Xin chào! Tôi là <strong class="text-danger">Tùng</strong> – người sáng lập và trực tiếp phát triển website phi thương mại <strong>“Sử Việt Anh Hùng”</strong>.
+                        </p>
+                        <p class="text-secondary mb-0" style="line-height: 1.8;">
+                            Với niềm đam mê vô bờ dành cho sử sách quê hương, tôi nhận ra rằng phương thức tiếp cận lịch sử truyền thống đôi khi còn khô khan. Chính vì vậy, tôi mong muốn tạo nên một không gian số hóa đẹp mắt, sống động và trực quan để thế hệ trẻ có thể dễ dàng tiếp xúc, thấu hiểu và ghi nhớ sâu sắc các thế hệ tiền nhân đi trước.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 3: MỤC TIÊU XÂY DỰNG WEBSITE (TÍCH HỢP TỪ TOIVAWEB.HTML) -->
+            <div class="about-card">
+                <h3>Mục Tiêu Hướng Đến</h3>
+                <div class="row g-4 mt-1">
+                    <div class="col-md-4">
+                        <div class="goal-card">
+                            <span class="goal-icon">📖</span>
+                            <h4 class="h6 fw-bold text-dark mb-2">Giáo dục trực quan</h4>
+                            <p class="text-secondary mb-0 small">Hệ thống hóa kiến thức các triều đại lịch sử nước nhà một cách tinh gọn, dễ theo dõi, dễ tra cứu và luôn chuẩn xác.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="goal-card">
+                            <span class="goal-icon">🔥</span>
+                            <h4 class="h6 fw-bold text-dark mb-2">Truyền cảm hứng lớn</h4>
+                            <p class="text-secondary mb-0 small">Khơi dậy ngọn lửa tự hào dân tộc, nhắc nhớ về công ơn dựng nước và giữ nước oai hùng của tổ tiên ngàn năm qua.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="goal-card">
+                            <span class="goal-icon">💻</span>
+                            <h4 class="h6 fw-bold text-dark mb-2">Sức mạnh công nghệ</h4>
+                            <p class="text-secondary mb-0 small">Ứng dụng phong cách thiết kế UI/UX hiện đại, giao diện mượt mà giúp lịch sử khoác lên mình tấm áo mới đầy lôi cuốn.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 4: CÔNG NGỆ VÀ HÀNH TRÌNH PHÁT TRIỂN (TÍCH HỢP TỪ TOIVAWEB.HTML) -->
+            <div class="about-card">
+                <h3>Công Nghệ & Hành Trình Phát Triển</h3>
+                
+                <div class="text-center mb-4">
+                    <p class="text-secondary mb-3">Các công nghệ cốt lõi được sử dụng để phát triển dự án này:</p>
+                    <div class="d-flex flex-wrap justify-content-center gap-2">
+                        <span class="skill-badge">🎨 HTML / Cấu trúc Web</span>
+                        <span class="skill-badge">⚡ CSS / Giao diện & Chuyển động</span>
+                        <span class="skill-badge">📐 Bootstrap / Lưới linh động</span>
+                        <span class="skill-badge">📱 Responsive / Đa thiết bị</span>
+                        <span class="skill-badge">🛠 JavaScript / Trải nghiệm người dùng</span>
+                    </div>
+                </div>
+
+                <hr class="my-4" style="border-color: #e8e2d5;">
+
+                <div class="timeline">
+                    <!-- Mốc 1 -->
+                    <div class="timeline-item left-item">
+                        <div class="timeline-content">
+                            <h4>Năm 2025</h4>
+                            <p class="text-dark mb-1 fw-medium">Bắt đầu học tập</p>
+                            <p class="text-secondary mb-0 fs-13">Những bước chân đầu tiên làm quen với các thẻ HTML, CSS căn bản để dựng lên khung sườn nền tảng.</p>
+                        </div>
+                    </div>
+
+                    <!-- Mốc 2 -->
+                    <div class="timeline-item right-item">
+                        <div class="timeline-content">
+                            <h4>Tháng 06/2025</h4>
+                            <p class="text-dark mb-1 fw-medium">Xây dựng giao diện</p>
+                            <p class="text-secondary mb-0 fs-13">Tích hợp thành công thư viện Bootstrap để tối ưu hóa thiết bị di động (Responsive Layout) và lên ý tưởng Sử Việt.</p>
+                        </div>
+                    </div>
+
+                    <!-- Mốc 3 -->
+                    <div class="timeline-item left-item">
+                        <div class="timeline-content">
+                            <h4>Năm 2026</h4>
+                            <p class="text-dark mb-1 fw-medium">Hoàn thiện dự án</p>
+                            <p class="text-secondary mb-0 fs-13">Hoàn thành trang "Sử Việt Anh Hùng" với hệ thống nhân vật đồ sộ, các trang bài học lõi và tư liệu phong phú.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARD 5: TỦ SÁCH SỬ TƯ LIỆU -->
+            <div class="about-card">
+                <h3>Góc Tủ Sách Sử Tư Liệu</h3>
+                <p>Bên cạnh việc tra cứu trực tuyến, dự án tổng hợp và giới thiệu góc sưu tầm những ấn phẩm sách lịch sử chọn lọc. Đây là nguồn tư liệu đọc quý giá, giúp độc giả lưu giữ và nghiền ngẫm những câu chuyện lịch sử sâu sắc hơn.</p>
+                
+                <div class="book-intro-section">
+                    <div class="row book-showcase-row">
+                        <div class="col-md-3 d-flex justify-content-center">
+                            <div class="book-3d-container">
+                                <div class="book-3d-wrapper">
+                                    <img src="./src/assets/img/sach1.jpg" alt="Đại Việt Sử Ký Toàn Thư" onerror="this.src='./src/assets/img/123.png'">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="book-detail-text">
+                                <h4>Đại Việt Sử Ký Toàn Thư</h4>
+                                <div class="author">Tác giả: Ngô Sĩ Liên</div>
+                                <p class="mb-0">Bộ chính sử danh tiếng nhất của nền sử học phong kiến Việt Nam. Cuốn sách tái hiện toàn bộ tiến trình lịch sử từ thời Hồng Bàng cho tới triều đại nhà Lê sơ, là tài liệu xương sống không thể thiếu đối với bất cứ ai muốn nghiên cứu sâu sắc về cội nguồn dân tộc.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row book-showcase-row flex-md-row-reverse">
+                        <div class="col-md-3 d-flex justify-content-center">
+                            <div class="book-3d-container">
+                                <div class="book-3d-wrapper">
+                                    <img src="./src/assets/img/sach2.jpg" alt="Lá Cờ Thêu Sáu Chữ Vàng" onerror="this.src='./src/assets/img/123.png'">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="book-detail-text">
+                                <h4>Lá Cờ Thêu Sáu Chữ Vàng</h4>
+                                <div class="author">Tác giả: Nguyễn Huy Tưởng</div>
+                                <p class="mb-0">Tác phẩm truyện ký lịch sử đầy cảm xúc kể về người anh hùng trẻ tuổi Trần Quốc Toản. Với lòng yêu nước nồng nàn và ý chí bất khuất, hình ảnh bóp nát quả cam và lá cờ thêu sáu chữ vàng "Phá cường địch, báo hoàng ân" đã truyền cảm hứng mạnh mẽ cho biết bao thế hệ trẻ Việt Nam.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row book-showcase-row">
+                        <div class="col-md-3 d-flex justify-content-center">
+                            <div class="book-3d-container">
+                                <div class="book-3d-wrapper">
+                                    <img src="./src/assets/img/sach3.jpg" alt="Lịch Sử Việt Nam Bằng Tranh" onerror="this.src='./src/assets/img/123.png'">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="book-detail-text">
+                                <h4>Lịch Sử Việt Nam Bằng Tranh</h4>
+                                <div class="author">Tác giả: Nhiều tác giả</div>
+                                <p class="mb-0">Sự kết hợp hoàn hảo giữa mỹ thuật hiện đại và cứ liệu lịch sử chính thống. Bộ sách tranh minh họa sinh động từng lát cắt lịch sử, giúp trẻ em và độc giả đại chúng dễ dàng tiếp cận những trận đánh oai hùng, những nét văn hóa xưa cũ một cách trực quan và lý thú nhất.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- KHU VỰC NHÚNG FOOTER ĐỘNG -->
+    <div id="footer-placeholder"></div>
+
+    <!-- JS BOOTSTRAP & LAYOUT JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./layout.js"></script>
+</body>
+
+</html>

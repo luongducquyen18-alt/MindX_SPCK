@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sử Việt Anh Hùng | Đăng Nhập Quản Trị</title>
+    <meta name="description" content="Đăng nhập trang quản trị hệ thống giới thiệu tác phẩm lịch sử Sử Việt Anh Hùng.">
+
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f4ed;
+            color: #2c221e;
+            overflow-x: hidden;
+        }
+
+        /* HEADER ĐỒNG BỘ TONE MÀU HOÀNG GIA */
+        .auth-header {
+            background: linear-gradient(135deg, #3a070d 0%, #5c0b15 100%);
+            color: #ffc107;
+            padding: 20px 0;
+            box-shadow: 0 4px 15px rgba(58, 7, 13, 0.25);
+            border-bottom: 2px solid #d4af37;
+        }
+
+        .auth-header .navbar-brand {
+            font-family: 'Playfair Display', serif;
+            font-weight: 800;
+            font-size: 22px;
+            color: #ffc107 !important;
+            letter-spacing: 0.5px;
+        }
+
+        /* CARD ĐĂNG NHẬP SANG TRỌNG */
+        .auth-card {
+            background: #ffffff;
+            border: 1px solid #e8e2d5;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(58, 7, 13, 0.08);
+            width: 100%;
+            max-width: 420px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #3a070d, #ffc107);
+        }
+
+        .auth-title {
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-weight: 800;
+            font-size: 26px;
+        }
+
+        .form-label {
+            font-weight: 600;
+            color: #3a070d;
+            font-size: 14px;
+        }
+
+        .form-control {
+            border: 1px solid #d8cebc;
+            border-radius: 10px;
+            padding: 12px 16px;
+            background-color: #fdfbf7;
+            font-size: 14.5px;
+        }
+
+        .form-control:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 0.25rem rgba(212, 175, 55, 0.25);
+            background-color: #ffffff;
+        }
+
+        /* NÚT ĐĂNG NHẬP THEME HOÀNG GIA */
+        .btn-theme-login {
+            background: linear-gradient(135deg, #3a070d 0%, #8b0000 100%);
+            color: #ffc107;
+            border: 1px solid #d4af37;
+            font-weight: 600;
+            padding: 12px;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(58, 7, 13, 0.2);
+        }
+
+        .btn-theme-login:hover {
+            background: #ffc107;
+            color: #3a070d;
+            border-color: #3a070d;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(212, 175, 55, 0.4);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="auth-header navbar px-4">
+        <span class="navbar-brand mb-0 h1">
+            <i class="bi bi-shield-lock-fill me-2"></i>Sử Việt Anh Hùng - Quản Trị Hệ Thống
+        </span>
+    </header>
+
+    <main class="d-flex align-items-center justify-content-center" style="min-height: calc(100vh - 72px); padding: 20px;">
+        <form id="adminLoginForm" class="card p-4 p-md-5 auth-card">
+            <div class="text-center mb-4">
+                <i class="bi bi-journal-bookmark-fill text-danger fs-1 mb-2 d-inline-block"></i>
+                <h2 class="auth-title">Đăng Nhập Quản Trị</h2>
+                <p class="text-muted small">Cổng thông tin kiểm duyệt & vận hành hệ thống</p>
+            </div>
+
+            <div class="mb-3">
+                <label for="adminEmail" class="form-label">Email quản trị viên</label>
+                <input type="email" id="adminEmail" class="form-control" autocomplete="email" placeholder="admin@suviet.vn" required>
+            </div>
+
+            <div class="mb-3">
+                <label for="adminPassword" class="form-label">Mật khẩu bảo mật</label>
+                <input type="password" id="adminPassword" class="form-control" autocomplete="current-password" placeholder="••••••••" required>
+            </div>
+
+            <p id="loginErrorMessage" class="text-danger small mb-3 text-center fw-bold" aria-live="polite"></p>
+
+            <button type="submit" id="btnSubmitLogin" class="btn btn-theme-login w-100">Truy Cập Hệ Thống Quản Trị</button>
+        </form>
+    </main>
+
+    <!-- SCRIPT XỬ LÝ LOGIC ĐĂNG NHẬP ÉP CỨNG (HARDCODE) MẬT KHẨU TUNG2011@ -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const loginForm = document.getElementById("adminLoginForm");
+            const errorMessage = document.getElementById("loginErrorMessage");
+            const btnSubmit = document.getElementById("btnSubmitLogin");
+
+            loginForm.addEventListener("submit", function (e) {
+                e.preventDefault();
+                errorMessage.textContent = "";
+
+                const email = document.getElementById("adminEmail").value.trim();
+                const password = document.getElementById("adminPassword").value.trim();
+
+                btnSubmit.disabled = true;
+                btnSubmit.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Đang xác thực...`;
+
+                setTimeout(() => {
+                    // ÉP CỨNG ĐIỀU KIỆN MẬT KHẨU LÀ Tung2011@
+                    if (password === "Tung2011@") {
+                        // Lưu trạng thái đăng nhập vào bộ nhớ trình duyệt
+                        localStorage.setItem("adminLoggedIn", "true");
+                        localStorage.setItem("adminEmail", email || "admin@suviet.vn");
+                        
+                        alert("🎉 Đăng nhập quản trị thành công!");
+                        // Chuyển hướng mượt mà vào trang main_ad.html cùng thư mục
+                        window.location.href = "main_ad.html";
+                    } else {
+                        errorMessage.textContent = "❌ Mật khẩu không chính xác! (Mật khẩu đúng là: Tung2011@)";
+                        btnSubmit.disabled = false;
+                        btnSubmit.innerHTML = "Truy Cập Hệ Thống Quản Trị";
+                    }
+                }, 400);
+            });
+        });
+    </script>
+
+</body>
+
+</html>

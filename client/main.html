@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sử Việt Anh Hùng | Danh Nhân Lịch Sử</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        /* ================= MÀU NỀN CỔ ĐIỂN ================= */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f4ed;
+            color: #2c221e;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* ================= MAIN CONTENT ================= */
+        main.main-content {
+            flex: 1 0 auto;
+            padding-bottom: 60px;
+        }
+
+        /* THANH TÌM KIẾM HOÀNG GIA */
+        .search-section {
+            max-width: 650px;
+            margin: 40px auto 10px auto;
+            padding: 0 15px;
+        }
+
+        .search-box-wrapper {
+            position: relative;
+            box-shadow: 0 8px 25px rgba(58, 7, 13, 0.12);
+            border-radius: 35px;
+            overflow: hidden;
+            border: 2px solid #d4af37;
+            background: #ffffff;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 14px 20px 14px 50px;
+            border: none;
+            outline: none;
+            font-size: 15px;
+            background: transparent;
+            color: #3a070d;
+            font-weight: 500;
+        }
+
+        .search-icon-pos {
+            position: absolute;
+            top: 50%;
+            left: 18px;
+            transform: translateY(-50%);
+            color: #8b0000;
+            font-size: 18px;
+        }
+
+        /* TIÊU ĐỀ THỜI KỲ */
+        .era-title-container {
+            position: relative;
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 35px;
+        }
+
+        .era-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffc107;
+            background: #3a070d;
+            display: inline-block;
+            padding: 8px 30px;
+            border-radius: 30px;
+            border: 1px solid #ffc107;
+            box-shadow: 0 4px 12px rgba(58, 7, 13, 0.25);
+            position: relative;
+            z-index: 2;
+            letter-spacing: 1px;
+        }
+
+        .era-divider {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #d4af37;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        /* ================= CARD NHÂN VẬT THU NHỎ & TINH TẾ ================= */
+        .character-card {
+            background: #ffffff;
+            border: 1px solid #e8e2d5;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .character-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #3a070d, #ffc107);
+            opacity: 0;
+            transition: 0.3s;
+            z-index: 3;
+        }
+
+        .character-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 25px rgba(58, 7, 13, 0.12);
+            border-color: #d4af37;
+        }
+
+        .character-card:hover::before {
+            opacity: 1;
+        }
+
+        .image-wrapper {
+            position: relative;
+            overflow: hidden;
+            padding-top: 85%;
+            background: #11161b;
+        }
+
+        .image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .character-card:hover .image-wrapper img {
+            transform: scale(1.06);
+        }
+
+        /* Nút Youtube Video Xem Nhanh */
+        .youtube-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 42px;
+            height: 42px;
+            background: rgba(168, 28, 36, 0.9);
+            color: #ffffff !important;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            border: 1px solid rgba(255, 193, 7, 0.6);
+            cursor: pointer;
+            backdrop-filter: blur(3px);
+            transition: all 0.3s ease;
+            z-index: 2;
+            opacity: 0.9;
+        }
+
+        .youtube-btn:hover {
+            background: #a81c24;
+            color: #ffc107 !important;
+            transform: translate(-50%, -50%) scale(1.12);
+            opacity: 1;
+        }
+
+        .character-body {
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .character-body h5 {
+            font-family: 'Playfair Display', serif;
+            color: #3a070d;
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .character-body p {
+            font-size: 13px;
+            color: #554841;
+            line-height: 1.5;
+            margin-bottom: 16px;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .btn-more {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #fdfaf3;
+            color: #3a070d;
+            border: 1px solid #d4af37;
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+            text-decoration: none;
+        }
+
+        .btn-more:hover {
+            background: linear-gradient(135deg, #3a070d 0%, #8b0000 100%);
+            color: #ffc107;
+            border-color: #3a070d;
+        }
+
+        /* MODAL VIDEO */
+        .video-modal .modal-content {
+            background-color: #11161b;
+            border: 2px solid #ffc107;
+            border-radius: 16px;
+        }
+
+        .video-modal .modal-header {
+            border-bottom: 1px solid rgba(255, 193, 7, 0.2);
+        }
+
+        .video-modal .modal-title {
+            font-family: 'Playfair Display', serif;
+            color: #ffc107;
+            font-weight: bold;
+        }
+
+        .video-modal .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+
+        .ratio-16x9 {
+            border-radius: 8px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+
+<body data-page="main">
+
+    <!-- KHU VỰC NHÚNG HEADER & NAVBAR ĐỘNG -->
+    <div id="header-placeholder"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="container">
+
+            <!-- THANH TÌNH KIẾM NHÂN VẬT LỊCH SỬ -->
+            <div class="search-section">
+                <div class="search-box-wrapper">
+                    <i class="bi bi-search search-icon-pos"></i>
+                    <input type="text" id="characterSearchInput" class="search-input" placeholder="Tìm kiếm nhân vật, anh hùng lịch sử (VD: Quang Trung, Ngô Quyền, Bác Hồ)...">
+                </div>
+            </div>
+
+            <!-- THỜI KỲ 1: DỰNG NƯỚC -->
+            <section id="dung-nuoc" class="era-section">
+                <div class="era-title-container">
+                    <div class="era-divider"></div>
+                    <div class="era-title">THỜI KỲ DỰNG NƯỚC</div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6 character-item" data-name="kinh dương vương" data-desc="thủy tổ của dân tộc việt nam mở ra thời đại dựng nước ban sơ">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/kinh-duong-vuong-1.jpg" alt="Kinh Dương Vương" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/Td0mQuWAa7U', 'Lịch sử Kinh Dương Vương')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>Kinh Dương Vương</h5>
+                                <p>Thủy tổ của dân tộc Việt Nam, mở ra thời đại dựng nước ban sơ.</p>
+                                <a href="COTLOI/1kinhduongvuong.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 character-item" data-name="vua hùng" data-desc="các vị vua dựng nước văn lang gây dựng cội nguồn nền văn minh lúa nước">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/VVVV.jpg" alt="Vua Hùng" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/qvObPQcSCPY', 'Thời đại Hùng Vương')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>Vua Hùng</h5>
+                                <p>Các vị vua dựng nước Văn Lang, gây dựng cội nguồn nền văn minh lúa nước.</p>
+                                <a href="COTLOI/1vuahung.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 character-item" data-name="an dương vương" data-desc="lập nên nước âu lạc nổi tiếng với việc xây thành cổ loa và nỏ thần">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/ADV.jpg" alt="An Dương Vương" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/JrNE0164Q8g', 'Lịch sử An Dương Vương')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>An Dương Vương</h5>
+                                <p>Lập nên nước Âu Lạc, nổi tiếng với việc xây thành Cổ Loa và nỏ thần.</p>
+                                <a href="COTLOI/1ADV.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 character-item" data-name="triệu đà" data-desc="sáng lập nước nam việt có vai trò lớn trong giai đoạn giao thời âu lạc">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/td.jpg" alt="Triệu Đà" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/Ww11vTVYywc', 'Lịch sử Triệu Đà')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>Triệu Đà</h5>
+                                <p>Sáng lập nước Nam Việt, có vai trò lớn trong giai đoạn giao thời Âu Lạc.</p>
+                                <a href="COTLOI/1TD.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- THỜI KỲ 2: BẮC THUỘC -->
+            <section id="bac-thuoc" class="era-section">
+                <div class="era-title-container">
+                    <div class="era-divider"></div>
+                    <div class="era-title">THỜI KỲ BẮC THUỘC</div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6 character-item" data-name="hai bà trưng" data-desc="lãnh đạo khởi nghĩa năm 40 giành lại độc lập sau hơn 200 năm bắc thuộc">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/HBT.jpg" alt="Hai Bà Trưng" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/FC5Rf5daGz0', 'Cuộc khởi nghĩa Hai Bà Trưng')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>Hai Bà Trưng</h5>
+                                <p>Lãnh đạo khởi nghĩa năm 40, giành lại độc lập sau hơn 200 năm Bắc thuộc.</p>
+                                <a href="COTLOI/2HBT.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 character-item" data-name="bà triệu" data-desc="anh hùng triệu thị trinh phất cờ khởi nghĩa chống quân đông ngô năm 248">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/BT.jpg" alt="Bà Triệu" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/6SVQ12dXV3c', 'Lịch sử Bà Triệu')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>Bà Triệu</h5>
+                                <p>Anh hùng Triệu Thị Trinh phất cờ khởi nghĩa chống quân Đông Ngô năm 248.</p>
+                                <a href="COTLOI/2BT.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 character-item" data-name="lý nam đế" data-desc="sáng lập nước vạn xuân năm 544 khẳng định chủ quyền độc lập tự chủ">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/lynamde.jpg" alt="Lý Nam Đế" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/M_sVTmiOfuU', 'Lý Nam Đế và Nước Vạn Xuân')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>Lý Nam Đế</h5>
+                                <p>Sáng lập nước Vạn Xuân năm 544, khẳng định chủ quyền độc lập tự chủ.</p>
+                                <a href="COTLOI/2LND.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 character-item" data-name="triệu quang phục" data-desc="triệu việt vương lừng danh với chiến thuật du kích tại đầm dạ trạch">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/trieuquangphuc.jpg" alt="Triệu Quang Phục" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/9eP-kUslraA', 'Triệu Việt Vương - Triệu Quang Phục')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>Triệu Quang Phục</h5>
+                                <p>Triệu Việt Vương lừng danh với chiến thuật du kích tại đầm Dạ Trạch.</p>
+                                <a href="COTLOI/2TQP.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- THỜI KỲ 3: PHONG KIẾN -->
+            <section id="phong-kien" class="era-section">
+                <div class="era-title-container">
+                    <div class="era-divider"></div>
+                    <div class="era-title">THỜI KỲ PHONG KIẾN</div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6 character-item" data-name="ngô quyền" data-desc="chiến thắng bạch đằng năm 938 mở ra kỷ nguyên độc lập lâu dài">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/ngoquyen.jpg" alt="Ngô Quyền" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/EOXIbp5ux4w', 'Ngô Quyền đại phá quân Nam Hán')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>Ngô Quyền</h5>
+                                <p>Chiến thắng Bạch Đằng năm 938, mở ra kỷ nguyên độc lập lâu dài.</p>
+                                <a href="COTLOI/2NQ.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 character-item" data-name="trần hưng đạo" data-desc="anh hùng ba lần đánh bại quân nguyên mông bảo vệ vẹn toàn bờ cõi">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/tranhungdao.jpg" alt="Trần Hưng Đạo" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/G18c1CZdyFk', 'Hưng Đạo Đại Vương - Trần Quốc Tuấn')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>Trần Hưng Đạo</h5>
+                                <p>Anh hùng ba lần đánh bại quân Nguyên Mông bảo vệ vẹn toàn bờ cõi.</p>
+                                <a href="COTLOI/3THD.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 character-item" data-name="lê lợi" data-desc="lãnh đạo khởi nghĩa lam sơn đánh đuổi quân minh lập ra nhà hậu lê">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/leloi.jpg" alt="Lê Lợi" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/LLYz9UrC2JM', 'Bình Định Vương Lê Lợi')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>Lê Lợi</h5>
+                                <p>Lãnh đạo khởi nghĩa Lam Sơn đánh đuổi quân Minh, lập ra nhà Hậu Lê.</p>
+                                <a href="COTLOI/3LL.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 character-item" data-name="quang trung" data-desc="hoàng đế áo vải thần tốc đại phá 29 vạn quân thanh mùa xuân kỷ dậu 1789">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/quangtrung.webp" alt="Quang Trung" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/VWfgyq3l1_Y', 'Hoàng đế Quang Trung - Nguyễn Huệ')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>Quang Trung</h5>
+                                <p>Hoàng đế áo vải thần tốc đại phá 29 vạn quân Thanh mùa xuân Kỷ Dậu 1789.</p>
+                                <a href="COTLOI/3QT.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- THỜI KỲ 4: CẬN & HIỆN ĐẠI -->
+            <section id="hien-dai" class="era-section">
+                <div class="era-title-container">
+                    <div class="era-divider"></div>
+                    <div class="era-title">THỜI KỲ CẬN & HIỆN ĐẠI</div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6 character-item" data-name="hồ chí minh" data-desc="lãnh tụ vĩ đại khai sinh ra nước việt nam dân chủ cộng hòa năm 1945 bác hồ">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/hochiminh.jpg" alt="Hồ Chí Minh" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/R2hUzIzWYZE', 'Chủ tịch Hồ Chí Minh vĩ đại')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>Chủ tịch Hồ Chí Minh</h5>
+                                <p>Lãnh tụ vĩ đại khai sinh ra nước Việt Nam Dân chủ Cộng hòa năm 1945.</p>
+                                <a href="COTLOI/4HCM.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 character-item" data-name="võ nguyên giáp" data-desc="đại tướng huyền thoại chỉ huy chiến thắng điện biên phủ lừng lẫy năm 1954">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/vonguyengiap.jpg" alt="Võ Nguyên Giáp" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/0zSCp9xYacg', 'Đại tướng Võ Nguyên Giáp')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>Võ Nguyên Giáp</h5>
+                                <p>Đại tướng huyền thoại chỉ huy chiến thắng Điện Biên Phủ lừng lẫy năm 1954.</p>
+                                <a href="COTLOI/5VNG.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 character-item" data-name="nguyễn thị định" data-desc="nữ tướng anh hùng lãnh đạo phong trào đồng khởi bến tre vang dội">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/nguyenthidinh.jpg" alt="Nguyễn Thị Định" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/GUDuGotjPHI', 'Nữ tướng Nguyễn Thị Định')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>Nguyễn Thị Định</h5>
+                                <p>Nữ tướng anh hùng lãnh đạo phong trào Đồng Khởi Bến Tre vang dội.</p>
+                                <a href="COTLOI/5.NTD.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-3 col-md-6 character-item" data-name="nguyễn văn trỗi" data-desc="anh hùng liệt sĩ tuổi trẻ kiên trung biểu tượng của lòng yêu nước bất khuất">
+                        <div class="character-card">
+                            <div class="image-wrapper">
+                                <img src="./src/assets/img/nguyenvantroi.jpg" alt="Nguyễn Văn Trỗi" onerror="this.src='./src/assets/img/123.png'">
+                                <button type="button" class="youtube-btn" data-bs-toggle="modal" data-bs-target="#videoModal" onclick="moVideo('https://www.youtube.com/embed/UhiAlT4Xx4Q', 'Anh hùng Nguyễn Văn Trỗi')">
+                                    <i class="bi bi-play-fill"></i>
+                                </button>
+                            </div>
+                            <div class="character-body">
+                                <h5>Nguyễn Văn Trỗi</h5>
+                                <p>Anh hùng liệt sĩ tuổi trẻ kiên trung, biểu tượng của lòng yêu nước bất khuất.</p>
+                                <a href="COTLOI/5NVT.html" class="btn-more">
+                                    <span>Xem chi tiết</span> <i class="bi bi-arrow-right"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- VIDEO MODAL -->
+    <div class="modal fade video-modal" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="videoModalLabel">Xem Video Lịch Sử</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="tatVideo()"></button>
+                </div>
+                <div class="modal-body p-0">
+                    <div class="ratio ratio-16x9">
+                        <iframe id="videoIframe" src="" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- KHU VỰC NHÚNG FOOTER ĐỘNG -->
+    <div id="footer-placeholder"></div>
+
+    <!-- JS BOOTSTRAP & LAYOUT JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./layout.js"></script>
+
+    <script>
+        function moVideo(url, title) {
+            document.getElementById('videoModalLabel').innerText = title;
+            document.getElementById('videoIframe').src = url + "?autoplay=1";
+        }
+
+        function tatVideo() {
+            document.getElementById('videoIframe').src = "";
+        }
+
+        const videoModalEl = document.getElementById('videoModal');
+        if (videoModalEl) {
+            videoModalEl.addEventListener('hidden.bs.modal', function () {
+                tatVideo();
+            });
+        }
+
+        // ================= TÍNH NĂNG TÌM KIẾM NHÂN VẬT LỊCH SỬ =================
+        document.getElementById('characterSearchInput').addEventListener('input', function(e) {
+            const keyword = e.target.value.toLowerCase().trim();
+            // Bỏ dấu tiếng Việt để tìm kiếm không dấu linh hoạt hơn
+            const normalizedKeyword = keyword.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D");
+
+            const sections = document.querySelectorAll('.era-section');
+
+            sections.forEach(section => {
+                const cards = section.querySelectorAll('.character-item');
+                let hasVisibleCard = false;
+
+                cards.forEach(card => {
+                    const name = card.getAttribute('data-name') || "";
+                    const desc = card.getAttribute('data-desc') || "";
+                    
+                    const normalizedName = name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D");
+                    const normalizedDesc = desc.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D");
+
+                    if (normalizedName.includes(normalizedKeyword) || normalizedDesc.includes(normalizedKeyword)) {
+                        card.style.display = '';
+                        hasVisibleCard = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                // Nếu thời kỳ không có nhân vật nào khớp, ẩn luôn tiêu đề thời kỳ đó
+                if (hasVisibleCard) {
+                    section.style.display = '';
+                } else {
+                    section.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sử Việt Anh Hùng | Khơi Dậy Niềm Tự Hào Lịch Sử</title>
+
+    <!-- BOOTSTRAP CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        /* ================= MÀU NỀN CỔ ĐIỂN (TÔNG GIẤY CỔ SÁNG) ================= */
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7f4ed;
+            color: #2c221e;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* ================= MAIN CONTENT ================= */
+        main.main-content {
+            flex: 1 0 auto;
+        }
+
+        /* HERO SECTION */
+        .hero-section {
+            padding: 70px 0;
+            background: linear-gradient(180deg, #efebe0 0%, #f7f4ed 100%);
+            border-bottom: 1px solid #e2ded5;
+        }
+
+        .hero-badge-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(139, 0, 0, 0.08);
+            color: #8b0000;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            border: 1px solid rgba(139, 0, 0, 0.15);
+        }
+
+        .hero-text-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 40px;
+            font-weight: 800;
+            color: #3a070d;
+            line-height: 1.25;
+            margin-bottom: 16px;
+        }
+
+        .hero-text-box h2 span {
+            color: #b8860b;
+            display: block;
+            margin-top: 4px;
+            font-size: 38px;
+        }
+
+        .hero-text-box p {
+            color: #554841;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+            max-width: 90%;
+        }
+
+        /* Nút đơn duy nhất */
+        .btn-hero-single {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #3a070d 0%, #8b0000 100%);
+            color: #ffffff !important;
+            font-weight: 600;
+            font-size: 15px;
+            padding: 14px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(58, 7, 13, 0.25);
+            transition: all 0.3s ease;
+            border: 1px solid #d4af37;
+        }
+
+        .btn-hero-single i {
+            font-size: 18px;
+            color: #ffc107;
+            transition: transform 0.3s ease;
+        }
+
+        .btn-hero-single:hover {
+            transform: translateY(-3deg);
+            box-shadow: 0 10px 25px rgba(58, 7, 13, 0.35);
+            background: linear-gradient(135deg, #8b0000 0%, #3a070d 100%);
+        }
+
+        .btn-hero-single:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Khung Carousel / Slider */
+        .hero-img-card {
+            border-radius: 18px;
+            overflow: hidden;
+            border: 2px solid #d4af37;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+            background: #ffffff;
+            position: relative;
+        }
+
+        .hero-img-card img {
+            width: 100%;
+            height: 390px;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Mũi tên chuyển ảnh Trái / Phải */
+        .custom-nav-btn {
+            width: 48px;
+            height: 48px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0.85;
+            transition: all 0.3s ease;
+        }
+
+        .custom-nav-btn:hover {
+            opacity: 1;
+        }
+
+        .nav-btn-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(58, 7, 13, 0.75);
+            color: #ffc107;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            border: 1px solid rgba(255, 193, 7, 0.4);
+            backdrop-filter: blur(4px);
+            transition: all 0.2s ease;
+        }
+
+        .custom-nav-btn:hover .nav-btn-icon {
+            background: #3a070d;
+            color: #ffffff;
+            transform: scale(1.1);
+        }
+
+        .carousel-control-prev { left: 12px; }
+        .carousel-control-next { right: 12px; }
+
+        .custom-indicators {
+            margin-bottom: 12px;
+        }
+
+        .custom-indicators button {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            opacity: 0.5;
+            border: none;
+            margin: 0 4px;
+            transition: all 0.3s ease;
+        }
+
+        .custom-indicators button.active {
+            opacity: 1;
+            width: 24px;
+            border-radius: 10px;
+            background-color: #ffc107;
+        }
+
+        /* ================= 4 CÁI ELEMENT PHÍA DƯỚI ================= */
+        .features-section {
+            padding: 70px 0;
+            background-color: #f7f4ed;
+        }
+
+        .feature-card {
+            background: #ffffff;
+            border: 1px solid #e8e2d5;
+            border-radius: 18px;
+            padding: 32px 24px;
+            height: 100%;
+            position: relative;
+            transition: all 0.35s cubic-bezier(0.165, 0.84, 0.44, 1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #3a070d, #ffc107);
+            opacity: 0;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(58, 7, 13, 0.12);
+            border-color: #d4af37;
+        }
+
+        .feature-card:hover::before {
+            opacity: 1;
+        }
+
+        .feature-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            border-radius: 14px;
+            background: #fdfaf3;
+            border: 1px solid #e2ded5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 26px;
+            color: #8b0000;
+            margin-bottom: 20px;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover .feature-icon-wrapper {
+            background: #3a070d;
+            color: #ffc107;
+            border-color: #3a070d;
+        }
+
+        .feature-card h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #3a070d;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            color: #665a52;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        @media(max-width: 991px) {
+            .hero-text-box { margin-bottom: 35px; }
+            .hero-text-box h2 { font-size: 32px; }
+            .hero-img-card img { height: 260px; }
+        }
+    </style>
+</head>
+
+<body data-page="index">
+
+    <!-- NƠI TỰ ĐỘNG CHÈN HEADER VÀ NAVBAR TỪ LAYOUT.HTML -->
+    <div id="header-placeholder"></div>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- HERO / BANNER SECTION -->
+        <section class="hero-section">
+            <div class="container">
+                <div class="row align-items-center g-5">
+                    
+                    <!-- CỘT BÊN TRÁI: TIÊU ĐỀ & 1 NÚT BẤM -->
+                    <div class="col-lg-6 hero-text-box">
+                        <div class="hero-badge-tag">
+                            <i class="bi bi-compass-fill"></i> Trang Thông Tin Lịch Sử
+                        </div>
+                        <h2>Hào Khí Ngàn Năm
+                            <span>Sử Việt Anh Hùng</span>
+                        </h2>
+                        <p>Nơi dòng chảy thời gian tái hiện trọn vẹn những chiến công hiển hách, những vị trung thần nghĩa sĩ đã xả thân giữ vững bờ cõi giang sơn Việt Nam.</p>
+                        
+                        <div class="hero-btn-group">
+                            <a href="./main.html" class="btn-hero-single">
+                                <span>Khám Phá Lịch Sử Ngay</span>
+                                <i class="bi bi-arrow-right-circle-fill"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- CỘT BÊN PHẢI: BANNER SLIDER CÓ NÚT CHUYỂN BẰNG TAY -->
+                    <div class="col-lg-6">
+                        <div class="hero-img-card">
+                            <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="4000">
+                                
+                                <!-- Chỉ số trang (Dấu chấm) -->
+                                <div class="carousel-indicators custom-indicators">
+                                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                                    <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                                </div>
+
+                                <!-- Danh sách ảnh Banner -->
+                                <div class="carousel-inner">
+                                    <div class="carousel-item active">
+                                        <img src="./src/assets/img/123.png" alt="Sử Việt 1" onerror="this.src='/src/assets/IMG/1o.png'">
+                                    </div>
+                                    <div class="carousel-item">
+                                        <img src="./src/assets/img/cbd.jpg" alt="Sử Việt 2" onerror="this.src='/src/assets/IMG/1o.png'">
+                                    </div>
+                                    <div class="carousel-item">
+                                        <img src="./src/assets/img/bbg.png" alt="Sử Việt 3" onerror="this.src='/src/assets/IMG/1o.png'">
+                                    </div>
+                                </div>
+
+                                <!-- Nút mũi tên Trái / Phải để người dùng tự chuyển ảnh -->
+                                <button class="carousel-control-prev custom-nav-btn" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+                                    <span class="nav-btn-icon"><i class="bi bi-chevron-left"></i></span>
+                                    <span class="visually-hidden">Previous</span>
+                                </button>
+                                <button class="carousel-control-next custom-nav-btn" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+                                    <span class="nav-btn-icon"><i class="bi bi-chevron-right"></i></span>
+                                    <span class="visually-hidden">Next</span>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 4 CÁI ELEMENT PHÍA DƯỚI (FEATURES) -->
+        <section class="features-section">
+            <div class="container">
+                <div class="row g-4">
+                    <div class="col-lg-3 col-md-6">
+                        <div class="feature-card">
+                            <div class="feature-icon-wrapper">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+                            <h4>Tư Liệu Xác Thực</h4>
+                            <p>Thông tin tra cứu chuẩn xác, trích dẫn nghiêm túc từ các bộ đại việt sử ký chính thống.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="feature-card">
+                            <div class="feature-icon-wrapper">
+                                <i class="bi bi-display"></i>
+                            </div>
+                            <h4>Giao Diện Trực Quan</h4>
+                            <p>Thiết kế tinh gọn, chuẩn tương thích trên điện thoại, máy tính bảng và máy tính.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="feature-card">
+                            <div class="feature-icon-wrapper">
+                                <i class="bi bi-journal-bookmark-fill"></i>
+                            </div>
+                            <h4>Kho Sách Sử Ký</h4>
+                            <p>Tổng hợp kho tư liệu, bản đồ cổ và các tác phẩm văn học sử thi đồ sộ.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6">
+                        <div class="feature-card">
+                            <div class="feature-icon-wrapper">
+                                <i class="bi bi-fire"></i>
+                            </div>
+                            <h4>Lan Tỏa Yêu Nước</h4>
+                            <p>Khơi dậy lòng tự hào dân tộc qua những câu chuyện anh hùng truyền cảm hứng.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- NƠI TỰ ĐỘNG CHÈN FOOTER TỪ LAYOUT.HTML -->
+    <div id="footer-placeholder"></div>
+
+    <!-- JS BOOTSTRAP & LAYOUT SCRIPT -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./layout.js"></script>
+</body>
+
+</html>
