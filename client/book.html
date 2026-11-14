@@ -334,198 +334,205 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="./layout.js"></script>
 
-    <!-- TÍCH HỢP FIREBASE V10 REALTIME CHO TỪNG CARD SÁCH VÀ ĐÁNH GIÁ -->
     <script type="module">
-        import { db } from "./src/js/config/firebase-config.js";
-        import { collection, addDoc, doc, updateDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+    import { db } from "./src/js/config/firebase-config.js";
+    import { collection, addDoc, doc, updateDoc, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-        let bookModalInstance = null;
-        const bookCache = new Map(); // Map lưu trữ dữ liệu an toàn
+    let bookModalInstance = null;
+    const bookCache = new Map();
 
-        document.addEventListener("DOMContentLoaded", function () {
-            bookModalInstance = new bootstrap.Modal(document.getElementById('bookModal'));
-            const container = document.getElementById('id_client_books_list');
+    document.addEventListener("DOMContentLoaded", function () {
+        bookModalInstance = new bootstrap.Modal(document.getElementById('bookModal'));
+        const container = document.getElementById('id_client_books_list');
 
-            // Lắng nghe realtime danh sách sách từ Firebase Firestore
-            onSnapshot(collection(db, "products"), (snapshot) => {
-                if (snapshot.empty) {
-                    container.innerHTML = `<div class="col-12 text-center py-4 text-muted">Chưa có tác phẩm nào trên hệ thống.</div>`;
-                    return;
-                }
+        onSnapshot(collection(db, "products"), (snapshot) => {
+            if (snapshot.empty) {
+                container.innerHTML = `<div class="col-12 text-center py-4 text-muted">Chưa có tác phẩm nào trên hệ thống.</div>`;
+                return;
+            }
 
-                // Kiểm tra trạng thái đăng nhập
-                const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+            const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+            container.innerHTML = "";
+            bookCache.clear();
 
-                container.innerHTML = "";
-                bookCache.clear();
+            snapshot.forEach((docSnap) => {
+                const book = docSnap.data();
+                const bookId = docSnap.id;
+                const title = book.name || "Chưa có tên";
+                const descText = book.price || "Đang cập nhật...";
+                const imgSrc = book.imageUrl || "./src/assets/img/123.png";
 
-                snapshot.forEach((docSnap) => {
-                    const book = docSnap.data();
-                    const bookId = docSnap.id;
-                    const title = book.name || "Chưa có tên";
-                    const descText = book.price || "Đang cập nhật...";
-                    const imgSrc = book.imageUrl || "./src/assets/img/123.png";
+                bookCache.set(bookId, { id: bookId, title, descText, imgSrc });
 
-                    // Lưu dữ liệu vào Map để truy xuất an toàn
-                    bookCache.set(bookId, { id: bookId, title, descText, imgSrc });
-
-                    let reviewBoxContent = "";
-                    if (!currentUser) {
-                        reviewBoxContent = `
-                            <div class="text-center py-2 text-danger fw-bold" style="font-size: 12px;">
-                                <i class="bi bi-lock-fill me-1"></i> Vui lòng <a href="login.html" class="text-dark text-decoration-underline">đăng nhập</a> để đánh giá tác phẩm này.
-                            </div>
-                        `;
-                    } else {
-                        reviewBoxContent = `
-                            <form class="submit-book-review-form" data-book-id="${bookId}">
-                                <div class="d-flex justify-content-between align-items-center mb-1">
-                                    <span class="fw-bold text-dark" style="font-size: 11.5px;">Đánh giá 5 sao:</span>
-                                    <div class="star-rating-interactive" data-selected="5">
-                                        <i class="bi bi-star-fill" data-val="1"></i>
-                                        <i class="bi bi-star-fill" data-val="2"></i>
-                                        <i class="bi bi-star-fill" data-val="3"></i>
-                                        <i class="bi bi-star-fill" data-val="4"></i>
-                                        <i class="bi bi-star-fill" data-val="5"></i>
-                                    </div>
-                                </div>
-                                <div class="input-group input-group-sm mb-2">
-                                    <input type="text" class="form-control review-comment-input" placeholder="Viết cảm nhận của bạn..." required style="font-size: 12px;">
-                                    <button class="btn btn-danger fw-bold" type="submit" style="background: #3a070d; font-size: 11.5px;">Gửi</button>
-                                </div>
-                            </form>
-                        `;
-                    }
-
-                    const cardCol = document.createElement("div");
-                    cardCol.className = "col-lg-4 col-md-6 book-card-item";
-                    cardCol.innerHTML = `
-                        <div class="book-card">
-                            <div class="book-img-wrapper btn-trigger-modal" data-id="${bookId}">
-                                <img src="${imgSrc}" alt="Bìa sách" class="book-cover" onerror="this.src='./src/assets/img/123.png'">
-                            </div>
-                            <div class="book-body">
-                                <div>
-                                    <span class="book-badge">Tác phẩm lịch sử</span>
-                                    <h5 class="book-title btn-trigger-modal" data-id="${bookId}"></h5>
-                                    <p class="book-author"></p>
-                                </div>
-                                <button type="button" class="btn-read-more mt-2 btn-trigger-modal" data-id="${bookId}">
-                                    <i class="bi bi-journal-open"></i> Đọc giới thiệu chi tiết
-                                </button>
-                            </div>
-                            <div class="book-card-review-box">
-                                ${reviewBoxContent}
-                            </div>
+                let reviewBoxContent = "";
+                if (!currentUser) {
+                    reviewBoxContent = `
+                        <div class="text-center py-2 text-danger fw-bold" style="font-size: 12px;">
+                            <i class="bi bi-lock-fill me-1"></i> Vui lòng <a href="login.html" class="text-dark text-decoration-underline">đăng nhập</a> để đánh giá.
                         </div>
                     `;
+                } else {
+                    reviewBoxContent = `
+                        <form class="submit-book-review-form" data-book-id="${bookId}">
+                            <div class="d-flex justify-content-between align-items-center mb-1">
+                                <span class="fw-bold text-dark" style="font-size: 11.5px;">Đánh giá 5 sao:</span>
+                                <div class="star-rating-interactive" data-selected="5">
+                                    <i class="bi bi-star-fill" data-val="1"></i>
+                                    <i class="bi bi-star-fill" data-val="2"></i>
+                                    <i class="bi bi-star-fill" data-val="3"></i>
+                                    <i class="bi bi-star-fill" data-val="4"></i>
+                                    <i class="bi bi-star-fill" data-val="5"></i>
+                                </div>
+                            </div>
+                            <div class="input-group input-group-sm mb-2">
+                                <input type="text" class="form-control review-comment-input" placeholder="Viết cảm nhận, góp ý..." required style="font-size: 12px;">
+                                <button class="btn btn-danger fw-bold" type="submit" style="background: #3a070d; font-size: 11.5px;">Gửi</button>
+                            </div>
+                        </form>
+                    `;
+                }
 
-                    // Gán textContent an toàn để không bị vỡ do ký tự đặc biệt
-                    cardCol.querySelector('.book-title').textContent = title;
-                    cardCol.querySelector('.book-author').textContent = descText;
+                const cardCol = document.createElement("div");
+                cardCol.className = "col-lg-4 col-md-6 book-card-item";
+                cardCol.innerHTML = `
+                    <div class="book-card">
+                        <div class="book-img-wrapper btn-trigger-modal" data-id="${bookId}">
+                            <img src="${imgSrc}" alt="Bìa sách" class="book-cover" onerror="this.src='./src/assets/img/123.png'">
+                        </div>
+                        <div class="book-body">
+                            <div>
+                                <span class="book-badge">Tác phẩm lịch sử</span>
+                                <h5 class="book-title btn-trigger-modal" data-id="${bookId}"></h5>
+                                <p class="book-author"></p>
+                            </div>
+                            <button type="button" class="btn-read-more mt-2 btn-trigger-modal" data-id="${bookId}">
+                                <i class="bi bi-journal-open"></i> Đọc giới thiệu chi tiết
+                            </button>
+                        </div>
+                        <div class="book-card-review-box">
+                            ${reviewBoxContent}
+                        </div>
+                    </div>
+                `;
 
-                    container.appendChild(cardCol);
+                cardCol.querySelector('.book-title').textContent = title;
+                cardCol.querySelector('.book-author').textContent = descText;
+                container.appendChild(cardCol);
+            });
+
+            container.querySelectorAll('.btn-trigger-modal').forEach(el => {
+                el.addEventListener('click', function() {
+                    const id = this.getAttribute('data-id');
+                    const item = bookCache.get(id);
+                    if (item) openBookModal(item);
                 });
+            });
 
-                // Đăng ký sự kiện mở Modal an toàn bằng Event Delegation
-                container.querySelectorAll('.btn-trigger-modal').forEach(el => {
-                    el.addEventListener('click', function() {
-                        const id = this.getAttribute('data-id');
-                        const item = bookCache.get(id);
-                        if (item) {
-                            openBookModal(item);
+            initInteractiveReviews();
+        });
+    });
+
+    function openBookModal(item) {
+        document.getElementById('modalTitle').textContent = item.title;
+        document.getElementById('modalAuthor').textContent = 'Thông tin chi tiết tác phẩm';
+        document.getElementById('modalImg').src = item.imgSrc;
+        document.getElementById('modalDesc').textContent = item.descText;
+        bookModalInstance.show();
+    }
+
+    function initInteractiveReviews() {
+        document.querySelectorAll('.star-rating-interactive').forEach(starContainer => {
+            const stars = starContainer.querySelectorAll('i');
+            stars.forEach((star, index) => {
+                star.addEventListener('click', function() {
+                    const val = index + 1;
+                    starContainer.setAttribute('data-selected', val);
+                    stars.forEach((s, i) => {
+                        if (i < val) {
+                            s.classList.remove('bi-star');
+                            s.classList.add('bi-star-fill');
+                        } else {
+                            s.classList.remove('bi-star-fill');
+                            s.classList.add('bi-star');
                         }
                     });
                 });
-
-                initInteractiveReviews();
             });
         });
 
-        // Hàm mở modal chi tiết sách
-        function openBookModal(item) {
-            document.getElementById('modalTitle').textContent = item.title;
-            document.getElementById('modalAuthor').textContent = 'Thông tin chi tiết tác phẩm';
-            document.getElementById('modalImg').src = item.imgSrc;
-            document.getElementById('modalDesc').textContent = item.descText;
+        document.querySelectorAll('.submit-book-review-form').forEach(form => {
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault();
 
-            bookModalInstance.show();
-        }
+                const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+                if (!currentUser) {
+                    alert("Vui lòng đăng nhập!");
+                    return;
+                }
 
-        // Xử lý sự kiện tương tác chọn sao và gửi đánh giá
-        function initInteractiveReviews() {
-            document.querySelectorAll('.star-rating-interactive').forEach(starContainer => {
-                const stars = starContainer.querySelectorAll('i');
-                stars.forEach((star, index) => {
-                    star.addEventListener('click', function() {
-                        const val = index + 1;
-                        starContainer.setAttribute('data-selected', val);
-                        stars.forEach((s, i) => {
-                            if (i < val) {
-                                s.classList.remove('bi-star');
-                                s.classList.add('bi-star-fill');
-                            } else {
-                                s.classList.remove('bi-star-fill');
-                                s.classList.add('bi-star');
-                            }
-                        });
-                    });
-                });
-            });
+                const bookId = form.getAttribute('data-book-id');
+                const bookItem = bookCache.get(bookId);
+                const bookTitle = bookItem ? bookItem.title : "Tác phẩm lịch sử";
 
-            document.querySelectorAll('.submit-book-review-form').forEach(form => {
-                form.addEventListener('submit', async function(e) {
-                    e.preventDefault();
+                const rating = parseInt(form.querySelector('.star-rating-interactive').getAttribute('data-selected')) || 5;
+                const comment = form.querySelector('.review-comment-input').value.trim();
+                if (!comment) return;
 
-                    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
-                    if (!currentUser) {
-                        alert("Vui lòng đăng nhập!");
-                        return;
-                    }
+                const reviewData = {
+                    userName: currentUser.fullName || currentUser.name || "Độc giả",
+                    userEmail: currentUser.email || "",
+                    targetName: bookTitle,
+                    rating: rating,
+                    tag: "Góp ý",
+                    comment: comment,
+                    createdAt: new Date().toLocaleDateString('vi-VN')
+                };
 
-                    const bookId = form.getAttribute('data-book-id');
-                    const bookItem = bookCache.get(bookId);
-                    const bookTitle = bookItem ? bookItem.title : "Tác phẩm lịch sử";
+                try {
+                    // 1. GỬI LÊN FIRESTORE CHUNG (Cho phép hàng nghìn tài khoản gửi hàng loạt)
+                    await addDoc(collection(db, "reviews"), reviewData);
 
-                    const rating = parseInt(form.querySelector('.star-rating-interactive').getAttribute('data-selected')) || 5;
-                    const comment = form.querySelector('.review-comment-input').value.trim();
+                    // 2. LƯU SONG SONG VÀO LOCALSTORAGE (Đảm bảo trang admin hiển thị tức thì không bị lỗi tải)
+                    let localReviews = JSON.parse(localStorage.getItem("USER_REVIEWS")) || [];
+                    localReviews.unshift(reviewData);
+                    localStorage.setItem("USER_REVIEWS", JSON.stringify(localReviews));
 
-                    if (!comment) return;
+                    // 3. CỘNG TRỰC TIẾP +50 ĐIỂM HÀO KHÍ (XP) VÀO TÀI KHOẢN
+                    let currentXp = Number(currentUser.xp || currentUser.haoKhi || 0) + 50;
+                    currentUser.xp = currentXp;
+                    currentUser.haoKhi = currentXp;
+                    localStorage.setItem("currentUser", JSON.stringify(currentUser));
 
-                    try {
-                        await addDoc(collection(db, "reviews"), {
-                            userName: currentUser.fullName || "Độc giả",
-                            userEmail: currentUser.email || "",
-                            targetName: bookTitle,
-                            rating: rating,
-                            tag: "Đánh giá sách",
-                            comment: comment,
-                            createdAt: new Date().toLocaleDateString('vi-VN')
-                        });
-
-                        let newXp = (currentUser.xp || 0) + 50;
-                        currentUser.xp = newXp;
-                        localStorage.setItem("currentUser", JSON.stringify(currentUser));
-
-                        if (currentUser.uid || currentUser.id) {
-                            const userDocId = currentUser.uid || currentUser.id;
-                            try {
-                                await updateDoc(doc(db, "users", userDocId), {
-                                    xp: increment(50)
-                                });
-                            } catch(err) { console.log("Cập nhật XP Firestore:", err); }
+                    const userDocId = currentUser.uid || currentUser.id;
+                    if (userDocId) {
+                        try {
+                            await updateDoc(doc(db, "users", userDocId), {
+                                xp: increment(50),
+                                haoKhi: increment(50)
+                            });
+                        } catch(err) {
+                            console.log("Cập nhật XP Firestore:", err);
                         }
-
-                        alert(`🎉 Gửi đánh giá thành công! Bạn nhận được +50 XP Hào Khí.`);
-                        form.reset();
-
-                    } catch (error) {
-                        alert("❌ Có lỗi xảy ra: " + error.message);
                     }
-                });
+
+                    let usersList = JSON.parse(localStorage.getItem("USERS_LIST")) || [];
+                    const userIndex = usersList.findIndex(u => u.email === currentUser.email);
+                    if (userIndex !== -1) {
+                        usersList[userIndex].xp = currentXp;
+                        usersList[userIndex].haoKhi = currentXp;
+                        localStorage.setItem("USERS_LIST", JSON.stringify(usersList));
+                    }
+
+                    alert(`🎉 Gửi góp ý thành công! Bạn nhận được +50 điểm Hào Khí.`);
+                    window.location.href = "index.html";
+
+                } catch (error) {
+                    alert("❌ Có lỗi xảy ra: " + error.message);
+                }
             });
-        }
-    </script>
+        });
+    }
+</script>
 </body>
 
 </html>

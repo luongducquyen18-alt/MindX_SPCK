@@ -131,12 +131,12 @@
             background: #fdf5e6;
             color: #8b0000;
             border: 1px solid #d4af37;
-            padding: 5px 12px;
+            padding: 6px 14px;
             border-radius: 8px;
             font-size: 13px;
             font-weight: 600;
             text-decoration: none;
-            margin-top: 8px;
+            margin-top: 10px;
             transition: 0.2s;
         }
 
@@ -284,27 +284,27 @@
                 <!-- Lịch sử trò chuyện -->
                 <div class="ai-chat-body" id="aiChatMessages">
                     <div class="chat-bubble ai">
-                        <strong>Trợ Lý AI:</strong> Chào bạn! Mình là trợ lý AI chuyên về lịch sử nước nhà trong dự án <strong>Sử Việt Anh Hùng</strong>. Bạn muốn trò chuyện, chào hỏi hay tìm hiểu chi tiết về các vị anh hùng như <em>Trần Hưng Đạo, Bác Hồ, Đại tướng Võ Nguyên Giáp</em> hoặc các danh nhân khác không? Cứ hỏi mình nhé!
+                        <strong>Trợ Lý AI:</strong> Chào bạn! Mình là trợ lý AI chuyên về lịch sử nước nhà trong dự án <strong>Sử Việt Anh Hùng</strong>. Mình thông thạo mọi nhân vật lịch sử, biết hướng dẫn đăng nhập, đăng ký, chơi game tích điểm và giới thiệu sách sử. Bạn muốn tìm hiểu về vị anh hùng nào hôm nào?
                     </div>
                 </div>
 
                 <!-- Gợi ý câu hỏi nhanh -->
                 <div class="quick-chips-wrapper">
-                    <button class="chip-btn" onclick="askQuick('Hi bạn ơi, chào cậu!')">👋 Chào hỏi làm quen</button>
-                    <button class="chip-btn" onclick="askQuick('Kể chi tiết về Trần Hưng Đạo')">⚔️ Trần Hưng Đạo (3THD)</button>
-                    <button class="chip-btn" onclick="askQuick('Kể về Chủ tịch Hồ Chí Minh')">⭐ Chủ tịch Hồ Chí Minh (4HCM)</button>
-                    <button class="chip-btn" onclick="askQuick('Kể về Đại tướng Võ Nguyên Giáp')">🎖️ Đại tướng Võ Nguyên Giáp (5VNG)</button>
-                    <button class="chip-btn" onclick="askQuick('Vua Hùng dựng nước')">⛰️ Vua Hùng (1vuahung)</button>
-                    <button class="chip-btn" onclick="askQuick('An Dương Vương và Cổ Loa')">🏰 An Dương Vương (1ADV)</button>
-                    <button class="chip-btn" onclick="askQuick('Hai Bà Trưng khởi nghĩa')">🌸 Hai Bà Trưng (2HBT)</button>
-                    <button class="chip-btn" onclick="askQuick('Ngô Quyền chiến thắng Bạch Đằng')">🌊 Ngô Quyền (2NQ)</button>
-                    <button class="chip-btn" onclick="askQuick('Lê Lợi và khởi nghĩa Lam Sơn')">🦅 Lê Lợi (3LL)</button>
-                    <button class="chip-btn" onclick="askQuick('Quang Trung đại phá quân Thanh')">⚡ Quang Trung (3QT)</button>
+                    <button class="chip-btn" onclick="askQuick('Hi bạn ơi')">👋 Chào hỏi</button>
+                    <button class="chip-btn" onclick="askQuick('Hướng dẫn cách chơi game')">🎮 Hướng dẫn chơi</button>
+                    <button class="chip-btn" onclick="askQuick('Sách lịch sử')">📚 Sách lịch sử</button>
+                    <button class="chip-btn" onclick="askQuick('Trần Hưng Đạo')">⚔️ Trần Hưng Đạo</button>
+                    <button class="chip-btn" onclick="askQuick('Bác Hồ')">⭐ Bác Hồ</button>
+                    <button class="chip-btn" onclick="askQuick('Võ Nguyên Giáp')">🎖️ Võ Nguyên Giáp</button>
+                    <button class="chip-btn" onclick="askQuick('Vua Hùng')">👑 Vua Hùng</button>
+                    <button class="chip-btn" onclick="askQuick('An Dương Vương')">🏰 An Dương Vương</button>
+                    <button class="chip-btn" onclick="askQuick('Hai Bà Trưng')">🌸 Hai Bà Trưng</button>
+                    <button class="chip-btn" onclick="askQuick('Ngô Quyền')">🌊 Ngô Quyền</button>
                 </div>
 
                 <!-- Ô nhập tin nhắn -->
                 <div class="ai-chat-footer">
-                    <input type="text" id="aiUserInput" class="ai-input" placeholder="Nhập lời chào, thắc mắc hoặc tên anh hùng bạn muốn tìm..." onkeypress="handleAIKeyPress(event)">
+                    <input type="text" id="aiUserInput" class="ai-input" placeholder="Nhập tên nhân vật, câu hỏi sử học, hướng dẫn chơi..." onkeypress="handleAIKeyPress(event)">
                     <button class="ai-send-btn" onclick="sendAIPrompt()">
                         <i class="bi bi-send-fill"></i> Gửi
                     </button>
@@ -321,7 +321,7 @@
     <script src="./src/js/shared/vendor.js"></script>
     <script src="./layout.js"></script>
 
-    <!-- LOGIC XỬ LÝ TRỢ LÝ AI -->
+    <!-- LOGIC BỘ NÃO TRỢ LÝ AI (ĐỒNG BỘ 100% VỚI WIDGET GÓC PHẢI) -->
     <script>
         function handleAIKeyPress(event) {
             if (event.key === 'Enter') {
@@ -338,7 +338,7 @@
             const msgContainer = document.getElementById('aiChatMessages');
             msgContainer.innerHTML = `
                 <div class="chat-bubble ai">
-                    <strong>Trợ Lý AI:</strong> Đã làm mới cuộc trò chuyện! Bạn muốn đàm đạo về vị anh hùng nào tiếp theo?
+                    <strong>Trợ Lý AI:</strong> Đã làm mới cuộc trò chuyện! Bạn muốn tìm hiểu về vị anh hùng hay chủ đề nào tiếp theo?
                 </div>
             `;
         }
@@ -363,62 +363,108 @@
             `;
             msgContainer.scrollTop = msgContainer.scrollHeight;
 
-            // Phản hồi thông minh sau 0.7 giây
+            // Phản hồi thông minh sau 0.6 giây
             setTimeout(() => {
                 const typingEl = document.getElementById(typingId);
                 if (typingEl) typingEl.remove();
 
-                let reply = "";
-                const lower = query.toLowerCase();
-
-                // 1. Chào hỏi thông thường
-                if (lower.includes('hi') || lower.includes('chào') || lower.includes('hello') || lower.includes('alo') || lower.includes('hey')) {
-                    reply = "Chào bạn! Mình rất sẵn sàng trò chuyện cùng bạn. Bạn muốn tìm hiểu sâu về danh nhân nào hôm nay? Cứ hỏi mình về Trần Hưng Đạo, Bác Hồ, Đại tướng Võ Nguyên Giáp hoặc các vị anh hùng giữ nước nhé!";
-                }
-                // 2. Trần Hưng Đạo
-                else if (lower.includes('trần hưng đạo') || lower.includes('trần quốc tuấn') || lower.includes('3thd')) {
-                    reply = "⚔️ <strong>Hưng Đạo Đại Vương Trần Quốc Tuấn (? - 1300)</strong> là bậc thiên tài quân sự kiệt xuất bậc nhất trong lịch sử Việt Nam và thế giới. Ngài là tổng tư lệnh chỉ huy quân dân Đại Việt ba lần đánh tan đế quốc Nguyên - Mông hùng mạnh (1258, 1285, 1288). <br><br>• Những tác phẩm và lời dạy bất hủ của ngài như <em>'Hịch tướng sĩ'</em>, <em>'Binh thư yếu lược'</em> mãi là kim chỉ nam về tinh thần yêu nước và nghệ thuật quân sự nhân dân.<br>• Tư tưởng cốt lõi của ngài trong kế sách giữ nước là <em>'khoan thư sức dân làm kế sâu rễ bền gốc'</em>.<br><a href='3THD.html' class='hero-link-badge'><i class='bi bi-book'></i> Xem chi tiết file 3THD.html</a>";
-                }
-                // 3. Chủ tịch Hồ Chí Minh
-                else if (lower.includes('hồ chí minh') || lower.includes('bác hồ') || lower.includes('4hcm')) {
-                    reply = "⭐ <strong>Chủ tịch Hồ Chí Minh (1890 - 1969)</strong> - Vị lãnh tụ thiên tài, anh hùng giải phóng dân tộc Việt Nam, danh nhân văn hóa thế giới. Người đã bôn ba khắp năm châu tìm ra con đường cứu nước đúng đắn cho dân tộc, sáng lập Đảng Cộng sản Việt Nam, lãnh đạo nhân dân ta giành chính quyền trong Cách mạng Tháng Tám 1945 và khai sinh ra nước Việt Nam Dân chủ Cộng hòa.<br><br>• Câu nói lịch sử của Người: <em>'Không có gì quý hơn độc lập, tự do'</em> đã trở thành chân lý sáng ngời của thời đại.<br><a href='4HCM.html' class='hero-link-badge'><i class='bi bi-book'></i> Xem chi tiết file 4HCM.html</a>";
-                }
-                // 4. Đại tướng Võ Nguyên Giáp
-                else if (lower.includes('võ nguyên giáp') || lower.includes('5vng') || lower.includes('đại tướng')) {
-                    reply = "🎖️ <strong>Đại tướng Võ Nguyên Giáp (1911 - 2013)</strong> - Người anh cả của Quân đội nhân dân Việt Nam, thiên tài quân sự lớn của thế giới trong thế kỷ XX. Dưới sự chỉ huy tài tình của Đại tướng, quân và dân ta đã lập nên chiến thắng lịch sử Điện Biên Phủ <em>'lừng lẫy năm châu, chấn động địa cầu'</em> (1954) và đỉnh cao là Đại thắng mùa Xuân 1975, giải phóng hoàn toàn miền Nam, thống nhất đất nước.<br><br>• Ngài là học trò xuất sắc của Chủ tịch Hồ Chí Minh, bậc thầy về nghệ thuật chiến tranh nhân dân và chiến lược chiến tranh du kích.<br><a href='5VNG.html' class='hero-link-badge'><i class='bi bi-book'></i> Xem chi tiết file 5VNG.html</a>";
-                }
-                // 5. Vua Hùng
-                else if (lower.includes('vua hùng') || lower.includes('1vuahung') || lower.includes('văn lang')) {
-                    reply = "⛰️ <strong>Các Vua Hùng</strong> là các thủ lĩnh tối cao của nhà nước Văn Lang, đặt nền móng dựng nước đầu tiên cho dân tộc ta. Dù đi đâu, người Việt Nam luôn nhớ về cội nguồn qua câu ca dao: <em>'Dù ai đi ngược về xuôi / Nhớ ngày Giỗ Tổ mùng mười tháng ba'</em>.<br><a href='1vuahung.html' class='hero-link-badge'><i class='bi bi-book'></i> Xem chi tiết file 1vuahung.html</a>";
-                }
-                // 6. An Dương Vương
-                else if (lower.includes('an dương vương') || lower.includes('thục phán') || lower.includes('1adv')) {
-                    reply = "🏰 <strong>An Dương Vương (Thục Phán)</strong> là người thống nhất Âu Lạc, xây dựng Thành Cổ Loa kiên cố và gắn liền với truyền thuyết nỏ thần bắn một phát trăm tên.<br><a href='1ADV.html' class='hero-link-badge'><i class='bi bi-book'></i> Xem chi tiết file 1ADV.html</a>";
-                }
-                // 7. Hai Bà Trưng
-                else if (lower.includes('hai bà trưng') || lower.includes('trưng trắc') || lower.includes('2hbt')) {
-                    reply = "🌸 <strong>Hai Bà Trưng (Trưng Trắc, Trưng Nhị)</strong> phất cờ khởi nghĩa năm 40 công nguyên, đánh đuổi ách thống trị tàn bạo của nhà Đông Hô, khôi phục độc lập tự chủ cho đất nước.<br><a href='2HBT.html' class='hero-link-badge'><i class='bi bi-book'></i> Xem chi tiết file 2HBT.html</a>";
-                }
-                // 8. Ngô Quyền
-                else if (lower.includes('ngô quyền') || lower.includes('2nq') || lower.includes('bạch đằng')) {
-                    reply = "🌊 <strong>Ngô Quyền</strong> với thiên tài quân sự lỗi lạc đã lập ra trận địa cọc ngầm trên sông Bạch Đằng năm 938, đánh tan quân Nam Hán, mở ra kỷ nguyên độc lập lâu dài cho dân tộc.<br><a href='2NQ.html' class='hero-link-badge'><i class='bi bi-book'></i> Xem chi tiết file 2NQ.html</a>";
-                }
-                // 9. Lê Lợi
-                else if (lower.includes('lê lợi') || lower.includes('3ll') || lower.includes('lam sơn')) {
-                    reply = "🦅 <strong>Bình Định vương Lê Lợi</strong> lãnh đạo khởi nghĩa Lam sơn nếm mật nằm gai 10 năm, toàn thắng trước 20 vạn quân Minh xâm lược, lập ra nhà Hậu Lê.<br><a href='3LL.html' class='hero-link-badge'><i class='bi bi-book'></i> Xem chi tiết file 3LL.html</a>";
-                }
-                // 10. Quang Trung
-                else if (lower.includes('quang trung') || lower.includes('nguyễn huệ') || lower.includes('3qt')) {
-                    reply = "⚡ <strong>Hoàng đế Quang Trung (Nguyễn Huệ)</strong> với cuộc hành quân thần tốc mùa xuân Kỷ Tỵ 1789 đã đại phá 29 vạn quân Thanh xâm lược.<br><a href='3QT.html' class='hero-link-badge'><i class='bi bi-book'></i> Xem chi tiết file 3QT.html</a>";
-                }
-                // Mặc định
-                else {
-                    reply = `Mình đã ghi nhận câu hỏi về <em>"${query}"</em>. Bạn có thể hỏi thêm về Trần Hưng Đạo, Bác Hồ, Đại tướng Võ Nguyên Giáp, Vua Hùng hoặc các vị anh hùng khác trong hệ thống Sử Việt Anh Hùng nhé!`;
-                }
-
+                let reply = analyzeAIResponse(query);
                 msgContainer.innerHTML += `<div class="chat-bubble ai"><strong>Trợ Lý AI:</strong> ${reply}</div>`;
                 msgContainer.scrollTop = msgContainer.scrollHeight;
-            }, 700);
+            }, 600);
+        }
+
+        // Bộ não xử lý thông tin thông minh
+        function analyzeAIResponse(inputStr) {
+            const q = inputStr.toLowerCase();
+
+            // 1. Chào hỏi thông thường
+            if (q.includes('hi') || q.includes('chào') || q.includes('hello') || q.includes('alo')) {
+                return "Chào bạn! Mình là Trợ lý AI của <strong>Sử Việt Anh Hùng</strong>. Mình nắm rõ mọi nhân vật lịch sử, hướng dẫn cách chơi game, đăng nhập/đăng ký và giới thiệu sách sử. Bạn muốn tìm hiểu vị anh hùng nào?";
+            }
+
+            // 2. Phạm vi lịch sử của web
+            if (q.includes('phạm vi') || q.includes('web có gì') || q.includes('nội dung gì') || q.includes('trang web')) {
+                return "📜 <strong>Phạm vi lịch sử trên Web:</strong> Website tập trung số hóa toàn bộ lịch sử Việt Nam qua các thời kỳ lớn:<br>- Thời kỳ Dựng nước[cite: 15]<br>- Thời kỳ Bắc thuộc[cite: 17]<br>- Thời kỳ Phong kiến[cite: 16]<br>- Thời kỳ Cận & Hiện đại[cite: 18]<br>Kèm theo minigame tích điểm Hào Khí và Tủ sách sử phong phú!";
+            }
+
+            // 3. Hướng dẫn đăng nhập, đăng ký và chơi game
+            if (q.includes('đăng nhập') || q.includes('đăng ký') || q.includes('tài khoản') || q.includes('chơi game') || q.includes('cách chơi') || q.includes('thăng cấp')) {
+                return "🎮 <strong>Hướng dẫn sử dụng & Chơi game:</strong><br>1. <strong>Đăng ký/Đăng nhập:</strong> Bấm vào nút 'Tài khoản' góc trên bên phải để tạo tài khoản hoặc đăng nhập.<br>2. <strong>Tích điểm Hào Khí & Thăng cấp:</strong> Truy cập vào trang <em>Hồ sơ cá nhân</em> hoặc mục <em>Tủ sách sử</em> để làm trắc nghiệm lịch sử và viết đánh giá (nhận ngay +50 XP Hào Khí) để mở khóa các khung vương miện hoàng gia từ Sĩ Tử đến Đại Tướng Quân!";
+            }
+
+            // ==========================================
+            // 4. TOÀN BỘ NHÂN VẬT LỊCH SỬ (ĐÚNG ĐƯỜNG DẪN THƯ MỤC COTLOI/)
+            // ==========================================
+            
+            // --- Thời kỳ Dựng Nước ---
+            if (q.includes('kinh dương vương')) {
+                return `👑 <strong>Kinh Dương Vương:</strong> Thủy tổ của dân tộc Việt Nam, mở ra thời kỳ dựng nước ban sơ[cite: 15].<br><a href="./COTLOI/1kinhduongvuong.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+            if (q.includes('vua hùng')) {
+                return `👑 <strong>Vua Hùng:</strong> Các vị vua có công dựng nước Văn Lang, gây dựng cội nguồn nền văn minh lúa nước[cite: 15].<br><a href="./COTLOI/1vuahung.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+            if (q.includes('an dương vương')) {
+                return `👑 <strong>An Dương Vương (Thục Phán):</strong> Người thống nhất Âu Lạc, xây dựng Thành Cổ Loa kiên cố và gắn liền với truyền thuyết nỏ thần bắn một phát trăm tên[cite: 15].<br><a href="./COTLOI/1ADV.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+            if (q.includes('triệu đà')) {
+                return `👑 <strong>Triệu Đà:</strong> Sáng lập nước Nam Việt, có vai trò lớn trong giai đoạn giao thời Âu Lạc[cite: 15].<br><a href="./COTLOI/1TD.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+
+            // --- Thời kỳ Bắc Thuộc ---
+            if (q.includes('hai bà trưng') || q.includes('trưng trắc') || q.includes('trưng nhị')) {
+                return `⚔️ <strong>Hai Bà Trưng:</strong> Lãnh đạo cuộc khởi nghĩa năm 40 CN, giành lại độc lập sau hơn 200 năm Bắc thuộc[cite: 17].<br><a href="./COTLOI/2HBT.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+            if (q.includes('bà triệu') || q.includes('triệu thị trinh')) {
+                return `⚔️ <strong>Bà Triệu (Triệu Thị Trinh):</strong> Nữ anh hùng phất cờ khởi nghĩa chống quân Đông Ngô năm 248[cite: 17].<br><a href="./COTLOI/2BT.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+            if (q.includes('lý nam đế')) {
+                return `⚔️ <strong>Lý Nam Đế:</strong> Sáng lập nước Vạn Xuân năm 544, khẳng định chủ quyền độc lập tự chủ[cite: 17].<br><a href="./COTLOI/2LND.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+            if (q.includes('triệu quang phục')) {
+                return `⚔️ <strong>Triệu Quang Phục:</strong> Triệu Việt Vương lừng danh với chiến thuật du kích tài tình tại đầm Dạ Trạch[cite: 17].<br><a href="./COTLOI/2TQP.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+
+            // --- Thời kỳ Phong Kiến ---
+            if (q.includes('ngô quyền')) {
+                return `🗡️ <strong>Ngô Quyền:</strong> Chiến thắng Bạch Đằng năm 938, mở ra kỷ nguyên độc lập lâu dài cho dân tộc[cite: 16].<br><a href="./COTLOI/2NQ.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+            if (q.includes('trần hưng đạo') || q.includes('trần quốc tuấn')) {
+                return `🗡️ <strong>Trần Hưng Đạo:</strong> Vị anh hùng kiệt xuất ba lần lãnh đạo đánh bại quân Nguyên - Mông bảo vệ vẹn toàn bờ cõi[cite: 16].<br><a href="./COTLOI/3THD.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+            if (q.includes('lê lợi')) {
+                return `🗡️ <strong>Lê Lợi:</strong> Lãnh đạo khởi nghĩa Lam Sơn đánh đuổi quân Minh, lập ra nhà Hậu Lê[cite: 16].<br><a href="./COTLOI/3LL.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+            if (q.includes('quang trung') || q.includes('nguyễn huệ')) {
+                return `🗡️ <strong>Vua Quang Trung (Nguyễn Huệ):</strong> Hoàng đế áo vải thần tốc đại phá 29 vạn quân Thanh mùa xuân Kỷ Dậu 1789[cite: 16].<br><a href="./COTLOI/3QT.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+
+            // --- Thời kỳ Cận & Hiện đại ---
+            if (q.includes('hồ chí minh') || q.includes('bác hồ')) {
+                return `⭐ <strong>Chủ tịch Hồ Chí Minh:</strong> Lãnh tụ vĩ đại khai sinh ra nước Việt Nam Dân chủ Cộng hòa năm 1945[cite: 18].<br><a href="./COTLOI/4HCM.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+            if (q.includes('võ nguyên giáp')) {
+                return `⭐ <strong>Đại tướng Võ Nguyên Giáp:</strong> Đại tướng huyền thoại trực tiếp chỉ huy chiến thắng Điện Biên Phủ lừng lẫy năm 1954[cite: 18].<br><a href="./COTLOI/5VNG.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+            if (q.includes('nguyễn thị định')) {
+                return `⭐ <strong>Nguyễn Thị Định:</strong> Nữ tướng anh hùng lãnh đạo phong trào Đồng Khởi Bến Tre vang dội[cite: 18].<br><a href="./COTLOI/5.NTD.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+            if (q.includes('nguyễn văn trỗi')) {
+                return `⭐ <strong>Liệt sĩ Nguyễn Văn Trỗi:</strong> Anh hùng liệt sĩ tuổi trẻ kiên trung, biểu tượng của lòng yêu nước bất khuất[cite: 18].<br><a href="./COTLOI/5NVT.html" class="hero-link-badge"><i class="bi bi-book"></i> Xem chi tiết</a>`;
+            }
+
+            // 5. Giới thiệu sách lịch sử nổi tiếng
+            if (q.includes('sách') || q.includes('đọc sách') || q.includes('tài liệu') || q.includes('tủ sách')) {
+                return "📚 <strong>Một số cuốn sách lịch sử nổi tiếng:</strong><br>- <em>Đại Việt Sử Ký Toàn Thư</em> (Bộ chính sử kinh điển từ thời khởi thủy đến nhà Lê).<br>- <em>Lược Khảo Lịch Sử Việt Nam</em>.<br>- <em>Việt Nam Sử Lược</em> của tác giả Trần Trọng Kim.<br>👉 Bạn có thể ghé mục <strong>Tủ Sách Sử</strong> trên website để đọc thêm và viết đánh giá nhận điểm Hào Khí nhé!";
+            }
+
+            // 6. Những câu hỏi ngoài phạm vi -> Báo chưa nâng cấp
+            if (q.includes('thời tiết') || q.includes('bóng đá') || q.includes('toán học') || q.includes('lập trình') || q.includes('code') || q.includes('nhạc') || q.includes('phim') || q.includes('bitcoin') || q.includes('ai')) {
+                return "🤖 Tính năng này <strong>chưa được nâng cấp</strong> trong phiên bản hiện tại! Mình hiện chỉ hỗ trợ giải đáp về lịch sử Việt Nam, giới thiệu nhân vật, sách sử và hướng dẫn sử dụng web <em>Sử Việt Anh Hùng</em> thôi nhé.";
+            }
+
+            // Phản hồi mặc định khi không khớp từ khóa
+            return "Cảm ơn câu hỏi của bạn! Mình là Trợ lý AI chuyên về lịch sử Việt Nam trong web <strong>Sử Việt Anh Hùng</strong>. Bạn có thể hỏi về các nhân vật như <em>Vua Hùng, An Dương Vương, Hai Bà Trưng, Ngô Quyền, Trần Hưng Đạo, Bác Hồ, Võ Nguyên Giáp</em>... hoặc hỏi cách chơi game, đăng nhập và tìm sách sử nhé!";
         }
     </script>
 </body>

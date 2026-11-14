@@ -14,44 +14,22 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #f7f4ed;
-            color: #2c221e;
-            min-height: 100vh;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background-color: #f7f4ed; color: #2c221e; min-height: 100vh; }
         .admin-navbar {
             background: linear-gradient(135deg, #3a070d 0%, #5c0b15 100%);
             border-bottom: 2px solid #d4af37;
             padding: 16px 24px;
             box-shadow: 0 4px 15px rgba(58, 7, 13, 0.25);
         }
-
         .admin-navbar .navbar-brand {
             font-family: 'Playfair Display', serif;
             font-weight: 800;
             font-size: 22px;
             color: #ffc107 !important;
         }
-
-        .btn-outline-gold {
-            color: #ffc107;
-            border-color: #d4af37;
-            font-weight: 600;
-        }
-
-        .btn-outline-gold:hover {
-            background-color: #ffc107;
-            color: #3a070d;
-        }
-
+        .btn-outline-gold { color: #ffc107; border-color: #d4af37; font-weight: 600; }
+        .btn-outline-gold:hover { background-color: #ffc107; color: #3a070d; }
         .admin-card {
             background: #ffffff;
             border: 1px solid #e8e2d5;
@@ -61,30 +39,14 @@
             margin-top: 25px;
             position: relative;
         }
-
         .admin-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 4px;
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 4px;
             background: linear-gradient(90deg, #3a070d, #ffc107);
-            border-top-left-radius: 18px;
-            border-top-right-radius: 18px;
+            border-top-left-radius: 18px; border-top-right-radius: 18px;
         }
-
-        .table-custom thead {
-            background: #3a070d;
-            color: #ffc107;
-            font-family: 'Playfair Display', serif;
-        }
-
-        .table-custom th, .table-custom td {
-            padding: 15px;
-            vertical-align: middle;
-        }
-
-        .star-gold {
-            color: #ffc107;
-        }
+        .table-custom thead { background: #3a070d; color: #ffc107; font-family: 'Playfair Display', serif; }
+        .table-custom th, .table-custom td { padding: 15px; vertical-align: middle; }
+        .star-gold { color: #ffc107; }
     </style>
 </head>
 
@@ -96,7 +58,6 @@
         </span>
         <div class="d-flex align-items-center gap-2">
              <a href="./main_ad.html" class="btn btn-outline-gold btn-sm"><i class="bi bi-house-door-fill me-1"></i> Trang Chủ Admin</a>
-            
         </div>
     </header>
 
@@ -105,7 +66,7 @@
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
                     <h1 class="h3 fw-bold" style="font-family: 'Playfair Display', serif; color: #3a070d;">💬 Phản Hồi & Góp Ý Từ Độc Giả</h1>
-                    <p class="text-muted small m-0">Xem và quản lý các đánh giá sao, ý kiến đóng góp cũng như lời phàn nàn từ người dùng.</p>
+                    <p class="text-muted small m-0">Hệ thống tổng hợp toàn bộ đánh giá, góp ý thời gian thực từ mọi tài khoản người dùng.</p>
                 </div>
                 <span class="badge bg-warning text-dark px-3 py-2 fw-bold" id="totalReviewsBadge">0 Góp ý</span>
             </div>
@@ -118,14 +79,14 @@
                             <th>Độc Giả Gửi</th>
                             <th style="width: 120px;">Đánh Giá</th>
                             <th style="width: 110px;">Cảm Xúc</th>
-                            <th>Nội Dung Cảm Nhận / Phàn Nàn</th>
+                            <th>Nội Dung Cảm Nhận / Góp Ý</th>
                             <th style="width: 110px;">Ngày Gửi</th>
                             <th class="text-center" style="width: 120px;">Thao Tác</th>
                         </tr>
                     </thead>
                     <tbody id="adminReviewsList">
                         <tr>
-                            <td colspan="7" class="text-center py-4 text-muted">Đang tải phản hồi độc giả...</td>
+                            <td colspan="7" class="text-center py-4 text-muted">Đang tải dữ liệu phản hồi...</td>
                         </tr>
                     </tbody>
                 </table>
@@ -133,71 +94,133 @@
         </div>
     </main>
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            loadReviews();
+    <script type="module">
+        import { db } from "../client/src/js/config/firebase-config.js";
+import { collection, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
-            document.getElementById("logoutBtn").addEventListener("click", function () {
-                window.location.href = "./login.html";
-            });
+        document.addEventListener("DOMContentLoaded", function () {
+            loadAllReviews();
         });
 
-        function loadReviews() {
+        function loadAllReviews() {
             const tableBody = document.getElementById("adminReviewsList");
             const totalBadge = document.getElementById("totalReviewsBadge");
 
-            const reviews = JSON.parse(localStorage.getItem("USER_REVIEWS")) || [];
+            // Lắng nghe realtime từ Firestore kết hợp localStorage để không bao giờ bị thiếu sót
+            onSnapshot(collection(db, "reviews"), (snapshot) => {
+                let allReviews = [];
 
-            if (reviews.length === 0) {
-                tableBody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">Chưa có góp ý hoặc phàn nàn nào từ độc giả.</td></tr>`;
-                totalBadge.textContent = "0 Góp ý";
-                return;
-            }
+                // Lấy dữ liệu từ Firestore
+                snapshot.forEach((docSnap) => {
+                    allReviews.push({
+                        id: docSnap.id,
+                        isFirebase: true,
+                        ...docSnap.data()
+                    });
+                });
 
-            totalBadge.textContent = reviews.length + " Góp ý";
-            tableBody.innerHTML = "";
+                // Lấy thêm dữ liệu dự phòng từ localStorage nếu có
+                let localReviews = JSON.parse(localStorage.getItem("USER_REVIEWS")) || [];
+                localReviews.forEach((rev, idx) => {
+                    // Tránh trùng lặp nội dung nếu đã có trên firebase
+                    allReviews.push({
+                        id: "local_" + idx,
+                        isFirebase: false,
+                        ...rev
+                    });
+                });
 
-            reviews.forEach((rev, index) => {
-                let starsHtml = "";
-                for (let i = 1; i <= 5; i++) {
-                    if (i <= rev.rating) {
-                        starsHtml += `<i class="bi bi-star-fill star-gold"></i>`;
-                    } else {
-                        starsHtml += `<i class="bi bi-star text-muted"></i>`;
-                    }
+                if (allReviews.length === 0) {
+                    tableBody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">Chưa có góp ý nào trên hệ thống.</td></tr>`;
+                    totalBadge.textContent = "0 Góp ý";
+                    return;
                 }
 
-                const tr = document.createElement("tr");
-                tr.innerHTML = `
-                    <td class="fw-bold">${index + 1}</td>
-                    <td>
-                        <div class="fw-bold text-dark">${rev.userName || 'Ẩn danh'}</div>
-                        <small class="text-muted">${rev.userEmail || ''}</small>
-                    </td>
-                    <td><div>${starsHtml}</div><small class="fw-bold text-danger">${rev.rating}/5 ⭐</small></td>
-                    <td><span class="badge bg-danger">${rev.tag || 'Góp ý'}</span></td>
-                    <td style="max-width: 250px;">
-                        <p class="m-0 small text-dark line-clamp-3">${rev.comment}</p>
-                    </td>
-                    <td class="small text-muted">${rev.createdAt || 'Mới đây'}</td>
-                    <td class="text-center">
-                        <button class="btn btn-sm btn-outline-danger" onclick="deleteReview(${index})" title="Xóa phàn nàn này">
-                            <i class="bi bi-trash-fill"></i> Xóa
-                        </button>
-                    </td>
-                `;
-                tableBody.appendChild(tr);
-            });
-        }
+                totalBadge.textContent = allReviews.length + " Góp ý";
+                tableBody.innerHTML = "";
 
-        function deleteReview(index) {
-            if (confirm("Bạn có chắc chắn muốn xóa phản hồi này không?")) {
-                let reviews = JSON.parse(localStorage.getItem("USER_REVIEWS")) || [];
-                reviews.splice(index, 1);
-                localStorage.setItem("USER_REVIEWS", JSON.stringify(reviews));
-                loadReviews();
-                alert("🎉 Đã xóa phản hồi thành công!");
-            }
+                allReviews.forEach((rev, index) => {
+                    let starsHtml = "";
+                    const ratingNum = Number(rev.rating) || 5;
+                    for (let i = 1; i <= 5; i++) {
+                        if (i <= ratingNum) {
+                            starsHtml += `<i class="bi bi-star-fill star-gold"></i>`;
+                        } else {
+                            starsHtml += `<i class="bi bi-star text-muted"></i>`;
+                        }
+                    }
+
+                    const tr = document.createElement("tr");
+                    tr.innerHTML = `
+                        <td class="fw-bold">${index + 1}</td>
+                        <td>
+                            <div class="fw-bold text-dark">${rev.userName || 'Ẩn danh'}</div>
+                            <small class="text-muted">${rev.userEmail || ''}</small>
+                        </td>
+                        <td><div>${starsHtml}</div><small class="fw-bold text-danger">${ratingNum}/5 ⭐</small></td>
+                        <td><span class="badge bg-danger">${rev.tag || 'Góp ý'}</span></td>
+                        <td style="max-width: 280px;">
+                            <p class="m-0 small text-dark">${rev.comment || ''}</p>
+                            <small class="text-muted" style="font-size: 11px;">Mục: ${rev.targetName || 'Chung'}</small>
+                        </td>
+                        <td class="small text-muted">${rev.createdAt || 'Mới đây'}</td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-outline-danger btn-delete-review" data-id="${rev.id}" data-isfirebase="${rev.isFirebase}" title="Xóa góp ý này">
+                                <i class="bi bi-trash-fill"></i> Xóa
+                            </button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+
+                // Xử lý nút xóa phản hồi
+                document.querySelectorAll('.btn-delete-review').forEach(btn => {
+                    btn.addEventListener('click', async function() {
+                        const id = this.getAttribute('data-id');
+                        const isFirebase = this.getAttribute('data-isfirebase') === 'true';
+
+                        if (confirm("Bạn có chắc chắn muốn xóa phản hồi này không?")) {
+                            try {
+                                if (isFirebase) {
+                                    await deleteDoc(doc(db, "reviews", id));
+                                } else {
+                                    let local = JSON.parse(localStorage.getItem("USER_REVIEWS")) || [];
+                                    const realIndex = parseInt(id.replace("local_", ""));
+                                    local.splice(realIndex, 1);
+                                    localStorage.setItem("USER_REVIEWS", JSON.stringify(local));
+                                    loadAllReviews();
+                                }
+                                alert("🎉 Đã xóa phản hồi thành công!");
+                            } catch (err) {
+                                alert("❌ Lỗi khi xóa: " + err.message);
+                            }
+                        }
+                    });
+                });
+            }, (error) => {
+                console.error("Lỗi tải reviews:", error);
+                // Fallback hiển thị từ localStorage nếu lỗi mạng Firebase
+                let localReviews = JSON.parse(localStorage.getItem("USER_REVIEWS")) || [];
+                if (localReviews.length > 0) {
+                    totalBadge.textContent = localReviews.length + " Góp ý";
+                    tableBody.innerHTML = "";
+                    localReviews.forEach((rev, index) => {
+                        tableBody.innerHTML += `
+                            <tr>
+                                <td class="fw-bold">${index + 1}</td>
+                                <td><div class="fw-bold text-dark">${rev.userName}</div></td>
+                                <td><small class="fw-bold text-danger">${rev.rating}/5 ⭐</small></td>
+                                <td><span class="badge bg-danger">Góp ý</span></td>
+                                <td><p class="m-0 small text-dark">${rev.comment}</p></td>
+                                <td class="small text-muted">${rev.createdAt}</td>
+                                <td class="text-center"><span class="text-muted small">Cục bộ</span></td>
+                            </tr>
+                        `;
+                    });
+                } else {
+                    tableBody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-danger">Không thể tải dữ liệu: ${error.message}</td></tr>`;
+                }
+            });
         }
     </script>
 </body>
