@@ -37,18 +37,15 @@
         </a>
         <div class="d-flex align-items-center gap-2">
             <a href="./main_ad.html" class="btn btn-outline-gold btn-sm"><i class="bi bi-house-door-fill me-1"></i> Trang Chủ Admin</a>
-            
-            
         </div>
     </header>
 
     <main class="container py-4">
-       
         <div class="admin-card">
             <div class="d-flex justify-content-between align-items-center mb-4">
                 <div>
                     <h1 class="h3 fw-bold" style="font-family: 'Playfair Display', serif; color: #3a070d;">👥 Quản Lý Danh Sách Tài Khoản Độc Giả</h1>
-                    <p class="text-muted small m-0">Hiển thị thông tin định danh và lời giới thiệu của thành viên.</p>
+                    <p class="text-muted small m-0">Hiển thị thông tin định danh, lời giới thiệu và cập nhật mật khẩu mới của thành viên.</p>
                 </div>
                 <span class="badge bg-danger text-light px-3 py-2 fw-bold" id="totalUsersBadge">0 Thành viên</span>
             </div>
@@ -62,12 +59,13 @@
                             <th>Email Đăng Ký</th>
                             <th>Số Điện Thoại / Chi Tiết</th>
                             <th>Lời Giới Thiệu Bản Thân</th>
+                            <th class="text-center">Mật Khẩu</th>
                             <th class="text-center" style="width: 130px;">Thao Tác</th>
                         </tr>
                     </thead>
                     <tbody id="adminUsersList">
                         <tr>
-                            <td colspan="6" class="text-center py-4 text-muted">Đang tải danh sách tài khoản realtime...</td>
+                            <td colspan="7" class="text-center py-4 text-muted">Đang tải danh sách tài khoản realtime...</td>
                         </tr>
                     </tbody>
                 </table>
@@ -124,10 +122,9 @@
             const tableBody = document.getElementById("adminUsersList");
             const totalBadge = document.getElementById("totalUsersBadge");
 
-            // LẮNG NGHE REALTIME COLLECTION "users" TRÊN FIREBASE
             onSnapshot(collection(db, "users"), (snapshot) => {
                 if (snapshot.empty) {
-                    tableBody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">Chưa có tài khoản nào đăng ký trên hệ thống.</td></tr>`;
+                    tableBody.innerHTML = `<tr><td colspan="7" class="text-center py-4 text-muted">Chưa có tài khoản nào đăng ký trên hệ thống.</td></tr>`;
                     totalBadge.textContent = "0 Thành viên";
                     return;
                 }
@@ -145,6 +142,11 @@
                     const age = data.age || "N/A";
                     const gender = data.gender || "N/A";
                     const intro = data.intro || "Chưa có lời giới thiệu";
+                    const currentPass = data.lastPasswordReset || data.password || "";
+
+                    const passwordCell = currentPass
+                        ? `<span class="badge bg-warning text-dark"><i class="bi bi-key-fill me-1"></i>${currentPass}</span>`
+                        : `<span class="text-muted">Chưa có</span>`;
 
                     const tr = document.createElement("tr");
                     tr.innerHTML = `
@@ -154,9 +156,10 @@
                         </td>
                         <td class="small text-muted">${email}</td>
                         <td class="small">${phone}<br><span class="text-secondary">Tuổi: ${age} | GT: ${gender}</span></td>
-                        <td class="small text-muted" style="max-width: 250px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${intro}">
+                        <td class="small text-muted" style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;" title="${intro}">
                             ${intro}
                         </td>
+                        <td class="small text-center">${passwordCell}</td>
                         <td class="text-center">
                             <button class="btn btn-sm btn-outline-primary me-1" onclick="window.openEditModal('${id}', '${fullName.replace(/'/g, "\\'")}', '${phone}', '${intro.replace(/'/g, "\\'")}')">
                                 <i class="bi bi-pencil-fill"></i> Sửa
@@ -170,7 +173,6 @@
                 });
             });
 
-            // XỬ LÝ LƯU FORM CHỈNH SỬA TÀI KHOẢN
             const editForm = document.getElementById("editUserForm");
             editForm.addEventListener("submit", async function (e) {
                 e.preventDefault();

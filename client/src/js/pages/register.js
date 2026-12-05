@@ -7,9 +7,6 @@ import {
     setDoc 
 } from '../config/firebase-config.js';
 
-// ===============================
-// HÀM KIỂM TRA EMAIL & MẬT KHẨU
-// ===============================
 function checkEmail(email) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(email);
@@ -29,17 +26,11 @@ function checkPassword(password) {
     return hasUpper && hasLower && hasNumber && hasSpecial;
 }
 
-// ===============================
-// HÀM HIỂN THỊ POPUP THÔNG BÁO (MODAL)
-// ===============================
 function showStatusModal(type, title, message) {
     const modalElement = document.getElementById('statusModal');
-    
-    // Kiểm tra và lấy Bootstrap Modal an toàn từ window scope
     const bootstrapModal = window.bootstrap ? window.bootstrap.Modal : null;
     
     if (!modalElement || !bootstrapModal) {
-        // Fallback nếu Bootstrap Modal chưa load xong
         alert(`${title}: ${message}`);
         return;
     }
@@ -73,9 +64,6 @@ function showStatusModal(type, title, message) {
     statusModal.show();
 }
 
-// ===============================
-// XỬ LÝ SỰ KIỆN ĐĂNG KÝ FORM
-// ===============================
 document.addEventListener("DOMContentLoaded", () => {
     const registerForm = document.getElementById("registerForm");
     const registerBtn = document.getElementById("registerBtn");
@@ -85,7 +73,6 @@ document.addEventListener("DOMContentLoaded", () => {
     registerForm.addEventListener("submit", async function (e) {
         e.preventDefault();
 
-        // Lấy dữ liệu từ Form
         const fullName = document.getElementById("fullName")?.value.trim() || "";
         const age = document.getElementById("age")?.value.trim() || "";
         const email = document.getElementById("registerEmail")?.value.trim() || "";
@@ -103,7 +90,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }
 
-        // 1. KIỂM TRA ĐẦU VÀO FORM
         if (!fullName || !age || !gender || !email || !password || !confirmPassword) {
             showStatusModal('error', 'Chưa hoàn tất', 'Vui lòng nhập đầy đủ thông tin bắt buộc!');
             return;
@@ -124,27 +110,23 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        // 2. HIỆN BOX ĐANG TẠO TÀI KHOẢN
         showStatusModal('loading', 'Đang xử lý...', 'Đang gửi thông tin tạo tài khoản lên hệ thống...');
 
-        // 3. XỬ LÝ FIREBASE
         try {
             if (registerBtn) registerBtn.disabled = true;
 
-            // Tạo Auth User
             const userCredential = await createUserWithEmailAndPassword(auth, email, password);
             const user = userCredential.user;
 
-            // Cập nhật Profile
             await updateProfile(user, { displayName: fullName });
 
-            // Cấu hình dữ liệu user ban đầu (XP = 0, Cấp bậc = Sĩ Tử)
             const initialUserData = {
                 uid: user.uid,
                 fullName: fullName,
                 age: Number(age),
                 gender: gender,
                 email: email,
+                password: password,
                 phone: phone,
                 intro: intro,
                 xp: 0,
@@ -154,16 +136,11 @@ document.addEventListener("DOMContentLoaded", () => {
                 createdAt: new Date().toISOString()
             };
 
-            // Lưu dữ liệu vào Firebase Firestore
             await setDoc(doc(db, "users", user.uid), initialUserData);
-
-            // Lưu trước vào localStorage để khi đăng nhập lập tức có thông tin chuẩn
             localStorage.setItem("currentUser", JSON.stringify(initialUserData));
 
-            // HIỆN BOX THÀNH CÔNG
             showStatusModal('success', 'Đăng ký thành công!', 'Tài khoản của bạn đã được khởi tạo. Đang chuyển hướng sang trang đăng nhập...');
 
-            // CHUYỂN HƯỚNG CHUẨN XÁC SANG LOGIN.HTML (Nằm cùng cấp thư mục với register.html)
             setTimeout(() => {
                 const loginUrl = new URL('login.html', window.location.href).href;
                 window.location.assign(loginUrl);
@@ -173,7 +150,6 @@ document.addEventListener("DOMContentLoaded", () => {
             console.error("Lỗi đăng ký Firebase:", error);
             if (registerBtn) registerBtn.disabled = false;
 
-            // HIỆN BOX THẤT BẠI
             let errorMsg = "Có lỗi xảy ra, vui lòng thử lại!";
             if (error.code === "auth/email-already-in-use") {
                 errorMsg = "Email này đã được đăng ký trên hệ thống!";

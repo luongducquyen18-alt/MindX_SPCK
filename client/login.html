@@ -40,7 +40,7 @@
             background: #11161b;
             display: flex;
             align-items: center;
-            justify-content: space-between; /* Đẩy logo qua trái và nút admin qua phải */
+            justify-content: space-between;
             padding: 0 60px;
             border-bottom: 3px solid #3a070d;
             flex-shrink: 0; 
@@ -416,7 +416,7 @@
                             <input class="form-check-input" type="checkbox" id="rememberMe">
                             <label class="form-check-label text-secondary" for="rememberMe" style="font-size: 13px;">Ghi nhớ tôi</label>
                         </div>
-                        <a href="#" class="text-decoration-none text-danger fw-semibold" style="font-size: 13px;">Quên mật khẩu?</a>
+                        <a href="#" class="text-decoration-none text-danger fw-semibold" style="font-size: 13px;" data-bs-toggle="modal" data-bs-target="#forgotPasswordModal">Quên mật khẩu?</a>
                     </div>
 
                     <button type="submit" id="loginBtn">
@@ -431,6 +431,36 @@
             </div>
         </div>
     </main>
+
+    <!-- MODAL QUÊN MẬT KHẨU / ĐỔI MẬT KHẨU -->
+    <div class="modal fade" id="forgotPasswordModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 15px; border: 2px solid #3a070d;">
+                <div class="modal-header" style="background: #3a070d; color: #ffc107;">
+                    <h5 class="modal-title fw-bold"><i class="bi bi-key-fill me-2"></i>Khôi Phục / Đổi Mật Khẩu</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="forgotPasswordForm">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Email tài khoản</label>
+                            <input type="email" id="forgotEmail" class="form-control" placeholder="nhapemail@gmail.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Mật khẩu mới</label>
+                            <input type="password" id="forgotNewPassword" class="form-control" placeholder="Tối thiểu 8 ký tự" required>
+                        </div>
+                        <div class="text-end">
+                            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Hủy</button>
+                            <button type="submit" id="submitForgotBtn" class="btn btn-danger fw-bold" style="background: linear-gradient(135deg, #3a070d 0%, #8b0000 100%);">
+                                Cập Nhật Mật Khẩu
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- FOOTER -->
     <footer class="footer-modern">

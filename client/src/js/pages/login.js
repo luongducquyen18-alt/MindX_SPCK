@@ -1,9 +1,13 @@
-import { auth, signInWithEmailAndPassword } from '../config/firebase-config.js';
+import { db } from '../config/firebase-config.js';
+import { collection, query, where, getDocs, updateDoc, doc } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 document.addEventListener("DOMContentLoaded", () => {
     const loginForm = document.querySelector("form") || document.getElementById("loginForm");
     const loginBtn = document.getElementById("loginBtn");
 
+    // ==========================================
+    // 1. ĐĂNG NHẬP (KIỂM TRA EMAIL + MẬT KHẨU TRÊN FIRESTORE)
+    // ==========================================
     if (loginForm) {
         loginForm.addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -30,67 +34,132 @@ document.addEventListener("DOMContentLoaded", () => {
                     loginBtn.innerText = "⏳ Đang xử lý...";
                 }
 
-                // 1. Đăng nhập qua Firebase Auth
-                const userCredential = await signInWithEmailAndPassword(auth, email, password);
-                const user = userCredential.user;
+                const q = query(collection(db, "users"), where("email", "==", email));
+                const snapshot = await getDocs(q);
 
-                // 2. LẤY HOẶC KHỞI TẠO DỮ LIỆU TÀI KHOẢN (MẶC ĐỊNH: 0 XP, SĨ TỬ)
-                let existingUser = JSON.parse(localStorage.getItem("currentUser"));
-                
+                if (snapshot.empty) {
+                    alert("Email hoặc mật khẩu không chính xác!");
+                    if (loginBtn) {
+                        loginBtn.disabled = false;
+                        loginBtn.innerHTML = '<i class="bi bi-box-arrow-in-right me-1"></i> ĐĂNG NHẬP';
+                    }
+                    return;
+                }
+
+                let matchedDoc = null;
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    if (data.password === password) {
+                        matchedDoc = { id: docSnap.id, ...data };
+                    }
+                });
+
+                if (!matchedDoc) {
+                    alert("Email hoặc mật khẩu không chính xác!");
+                    if (loginBtn) {
+                        loginBtn.disabled = false;
+                        loginBtn.innerHTML = '<i class="bi bi-box-arrow-in-right me-1"></i> ĐĂNG NHẬP';
+                    }
+                    return;
+                }
+
+                const existingUser = JSON.parse(localStorage.getItem("currentUser"));
                 const userData = {
-                    fullName: (existingUser && existingUser.email === user.email && existingUser.fullName) 
-                              ? existingUser.fullName 
-                              : (user.displayName || email.split('@')[0]),
-                    email: user.email,
-                    phone: (existingUser && existingUser.email === user.email && existingUser.phone) 
-                           ? existingUser.phone 
-                           : (user.phoneNumber || "Chưa cập nhật"),
-                    age: (existingUser && existingUser.email === user.email) ? existingUser.age : "",
-                    gender: (existingUser && existingUser.email === user.email) ? existingUser.gender : "Nam",
-                    intro: (existingUser && existingUser.email === user.email) ? existingUser.intro : "",
-                    xp: (existingUser && existingUser.email === user.email && existingUser.xp !== undefined) 
-                        ? existingUser.xp 
-                        : 0,
-                    badgeTitle: (existingUser && existingUser.email === user.email && existingUser.badgeTitle) 
-                                ? existingUser.badgeTitle 
-                                : "📜 Sĩ Tử",
-                    avatar: (existingUser && existingUser.email === user.email && existingUser.avatar) 
-                            ? existingUser.avatar 
-                            : (user.photoURL || "./src/assets/img/logo.png")
+                    uid: matchedDoc.uid || matchedDoc.id,
+                    fullName: matchedDoc.fullName || email.split('@')[0],
+                    email: matchedDoc.email,
+                    phone: matchedDoc.phone || "Chưa cập nhật",
+                    age: matchedDoc.age || "",
+                    gender: matchedDoc.gender || "Nam",
+                    intro: matchedDoc.intro || "",
+                    xp: matchedDoc.xp !== undefined ? matchedDoc.xp : (existingUser?.xp || 0),
+                    badgeTitle: matchedDoc.badgeTitle || existingUser?.badgeTitle || "📜 Sĩ Tử",
+                    avatar: matchedDoc.avatar || existingUser?.avatar || "./src/assets/img/logo.png"
                 };
 
                 localStorage.setItem("currentUser", JSON.stringify(userData));
-
                 alert(`Đăng nhập thành công! Chào mừng ${userData.fullName}`);
 
-                // 3. CHUYỂN HƯỚNG VỀ TRANG CHỦ INDEX.HTML
                 const targetUrl = new URL('index.html', window.location.href).href;
                 window.location.assign(targetUrl);
 
             } catch (error) {
                 console.error("Lỗi đăng nhập:", error);
-                
                 if (loginBtn) {
                     loginBtn.disabled = false;
-                    loginBtn.innerText = "🔓 ĐĂNG NHẬP";
+                    loginBtn.innerHTML = '<i class="bi bi-box-arrow-in-right me-1"></i> ĐĂNG NHẬP';
+                }
+                alert("Đăng nhập thất bại: " + error.message);
+            }
+        });
+    }
+
+    // ==========================================
+    // 2. QUÊN MẬT KHẨU -> ĐỔI LUÔN KHÔNG CẦN XÁC NHẬN -> ĐỒNG BỘ ADMIN
+    // ==========================================
+    const forgotForm = document.getElementById("forgotPasswordForm");
+    if (forgotForm) {
+        forgotForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const email = document.getElementById("forgotEmail").value.trim();
+            const newPassword = document.getElementById("forgotNewPassword").value.trim();
+            const submitForgotBtn = document.getElementById("submitForgotBtn");
+
+            if (!email || !newPassword) {
+                alert("Vui lòng nhập đầy đủ Email và Mật khẩu mới!");
+                return;
+            }
+
+            try {
+                if (submitForgotBtn) {
+                    submitForgotBtn.disabled = true;
+                    submitForgotBtn.innerText = "⏳ Đang đổi mật khẩu...";
                 }
 
-                switch (error.code) {
-                    case "auth/invalid-credential":
-                    case "auth/user-not-found":
-                    case "auth/wrong-password":
-                        alert("Email hoặc mật khẩu không chính xác!");
-                        break;
-                    case "auth/invalid-email":
-                        alert("Định dạng email không hợp lệ!");
-                        break;
-                    case "auth/too-many-requests":
-                        alert("Tài khoản bị tạm khóa do nhập sai nhiều lần. Hãy thử lại sau!");
-                        break;
-                    default:
-                        alert("Đăng nhập thất bại: " + error.message);
+                const q = query(collection(db, "users"), where("email", "==", email));
+                const querySnapshot = await getDocs(q);
+
+                if (querySnapshot.empty) {
+                    alert("❌ Email này chưa đăng ký trên hệ thống!");
+                    return;
+                }
+
+                const updates = [];
+                querySnapshot.forEach((docSnap) => {
+                    updates.push(
+                        updateDoc(doc(db, "users", docSnap.id), {
+                            password: newPassword,
+                            lastPasswordReset: newPassword,
+                            updatedAt: new Date().toISOString()
+                        })
+                    );
+                });
+                await Promise.all(updates);
+
+                // Tự điền sẵn email và mật khẩu mới ra ngoài form đăng nhập cho tiện test
+                const loginEmailEl = document.getElementById("loginEmail");
+                const loginPassEl = document.getElementById("loginPassword");
+                if (loginEmailEl) loginEmailEl.value = email;
+                if (loginPassEl) loginPassEl.value = newPassword;
+
+                forgotForm.reset();
+
+                const modalEl = document.getElementById('forgotPasswordModal');
+                const modalInstance = window.bootstrap?.Modal?.getInstance(modalEl);
+                if (modalInstance) modalInstance.hide();
+
+                alert("🎉 Đổi mật khẩu thành công! Admin đã thấy mật khẩu mới, bạn có thể đăng nhập ngay.");
+
+            } catch (error) {
+                console.error("Lỗi đổi mật khẩu:", error);
+                alert("❌ Có lỗi xảy ra: " + error.message);
+            } finally {
+                if (submitForgotBtn) {
+                    submitForgotBtn.disabled = false;
+                    submitForgotBtn.innerText = "Cập Nhật Mật Khẩu";
                 }
             }
         });
     }
 });
+
